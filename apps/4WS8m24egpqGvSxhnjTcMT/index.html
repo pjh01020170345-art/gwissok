@@ -1,0 +1,526 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>영디슨 질문법 레벨 테스트</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one dark-navy "전자칠판" board centered on a grid ground; status bar on top like the lectures, answer area below. Single dark look by choice. */
+:root{
+  color-scheme: dark;
+  --ground:#0b1324; --board:#13213d; --board-2:#192a4c; --grid:rgba(140,170,230,.07);
+  --line:#2b3f68; --ink:#eef2fb; --muted:#93a3c4; --core:#7fb0ff; --en:#b9f26d;
+  --ok:#5fd68a; --no:#ff7a7a; --accent:#ffd43b;
+  --q-mwoga:#7fb0ff; --q-mwonde:#ff6b6b; --q-eottae:#ffa94d; --q-mwol:#ffd43b; --q-mwoege:#5fd68a;
+  --q-eotteoke:#4dd4f0; --q-eotteon:#c49bff; --q-wae:#ff8fc8; --q-eodi:#2ecfb0; --q-eonje:#f2dfa8; --q-sh:#aab8cf;
+  --len-s:#4dd4f0; --len-m:#ffd43b; --len-l:#ff6b6b;
+  --f-display:"Black Han Sans","IBM Plex Sans KR",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.board{background:var(--board);border:1px solid var(--line);border-radius:14px;padding:22px clamp(16px,4vw,32px);box-shadow:0 20px 50px -20px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:18px;min-width:0}
+h1,h2,h3{text-wrap:balance;margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.display{font-family:var(--f-display);font-weight:400;letter-spacing:.01em}
+
+/* chips */
+.ql{font-family:var(--f-body);font-weight:700;font-size:.82em;white-space:nowrap}
+.q-mwoga{color:var(--q-mwoga)}.q-mwonde{color:var(--q-mwonde)}.q-eottae{color:var(--q-eottae)}.q-mwol{color:var(--q-mwol)}.q-mwoege{color:var(--q-mwoege)}
+.q-eotteoke{color:var(--q-eotteoke)}.q-eotteon{color:var(--q-eotteon)}.q-wae{color:var(--q-wae)}.q-eodi{color:var(--q-eodi)}.q-eonje{color:var(--q-eonje)}.q-sh{color:var(--q-sh)}
+.qchip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid currentColor;border-radius:999px;padding:4px 12px;font-weight:700;font-size:15px;background:transparent}
+.qchip small{font-family:var(--f-mono);font-size:11px;opacity:.7;font-weight:500}
+
+/* intro */
+.hero{display:flex;flex-direction:column;gap:10px}
+.hero h1{font-size:clamp(34px,7vw,52px);line-height:1.1}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{margin:0;color:var(--muted);max-width:60ch}
+.blueprint{border:1px dashed var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--board-2)}
+.blueprint .row{display:flex;flex-wrap:wrap;gap:8px}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.stage-card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.stage-card b{font-size:15px}
+.stage-card span{color:var(--muted);font-size:13.5px;line-height:1.5}
+.types{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:14px;margin:0;padding:0;list-style:none}
+.types li::before{content:"▸ ";color:var(--accent)}
+.start-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.field{flex:1 1 200px;min-width:0;background:var(--board-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);font:inherit}
+.btn{border-radius:10px;padding:12px 20px;font-weight:700;border:1px solid var(--line);background:var(--board-2)}
+.btn.primary{background:var(--accent);color:#1a1606;border-color:var(--accent)}
+.btn.primary:disabled{opacity:.35;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--muted)}
+.btn:hover:not(:disabled){filter:brightness(1.08)}
+.last{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.last b{color:var(--ink)}
+
+/* status bar */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar .sec{font-weight:700;font-size:15px}
+.bar .sec small{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;color:var(--muted);font-weight:500}
+.battery{display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cells{display:flex;gap:3px;border:1.5px solid var(--muted);border-radius:4px;padding:2px;position:relative}
+.cells::after{content:"";position:absolute;right:-5px;top:30%;width:3px;height:40%;background:var(--muted);border-radius:0 2px 2px 0}
+.cell{width:18px;height:12px;border-radius:2px;background:rgba(255,255,255,.06);position:relative;overflow:hidden}
+.cell i{position:absolute;inset:0 auto 0 0;background:var(--en);transition:width .4s}
+.prog{height:4px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);transition:width .35s}
+
+/* question */
+.kind{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--muted)}
+.tag.new{color:var(--accent);border-color:var(--accent)}
+.prompt{font-size:clamp(19px,3.4vw,23px);font-weight:700;line-height:1.4}
+.ko{font-size:clamp(20px,4vw,26px);font-weight:600;line-height:1.45}
+.ko-sub{color:var(--muted);font-size:15px}
+.en-big{font-family:var(--f-mono);color:var(--en);font-size:clamp(20px,4vw,27px);font-weight:600;line-height:1.5;word-break:keep-all}
+.hl{color:#14203a;background:var(--accent);border-radius:4px;padding:0 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.label{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:2px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{border:1.5px solid currentColor;background:transparent;border-radius:12px;padding:12px 22px;font-size:18px;font-weight:700;min-width:84px}
+.opt:hover:not(:disabled){background:rgba(255,255,255,.05)}
+.opt.picked{background:currentColor}
+.opt.picked span{color:#14203a}
+.opt:disabled{cursor:default}
+.opt.dim{opacity:.35}
+.gauge{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gauge .opt{border-radius:8px;padding:14px 8px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.gauge .opt small{font-size:12px;font-weight:500;opacity:.8}
+.len-s{color:var(--len-s)}.len-m{color:var(--len-m)}.len-l{color:var(--len-l)}
+
+/* 영한어 line */
+.yh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 4px;font-size:clamp(17px,3.4vw,21px);line-height:1.5}
+.ck{display:inline-flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+.ct.core{color:var(--core);font-weight:600}
+.sl{color:var(--muted);padding:0 4px}
+.slot-btn{border:1.5px dashed var(--muted);background:var(--board-2);border-radius:8px;padding:2px 10px;min-width:66px;font-weight:700;font-size:.85em;line-height:1.5}
+.slot-btn.active{border-style:solid;border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,212,59,.18)}
+.slot-btn.right{border-style:solid;border-color:var(--ok)}
+.slot-btn.wrong{border-style:solid;border-color:var(--no);text-decoration:line-through}
+.fix{font-size:.78em;font-weight:700;margin-left:2px}
+.palette{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--board-2)}
+.palette .qchip{font-size:16px;padding:6px 14px}
+.palette .qchip:hover{background:rgba(255,255,255,.06)}
+
+/* ordering */
+.tray{min-height:58px;border:1.5px dashed var(--line);border-radius:10px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tray.empty::before{content:attr(data-ph);color:var(--muted);font-size:14px}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.blk{border:1px solid var(--line);background:var(--board-2);border-radius:8px;padding:8px 14px;font-size:17px;font-weight:600}
+.blk.en{font-family:var(--f-mono);color:var(--en)}
+.blk.used{visibility:hidden}
+.tray .blk{border-color:var(--muted)}
+.tray.right .blk{border-color:var(--ok)}
+.tray.wrong .blk{border-color:var(--no)}
+
+.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.fb{border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);background:var(--board-2)}
+.fb.ok{border-color:color-mix(in srgb,var(--ok) 60%,var(--line))}
+.fb.no{border-color:color-mix(in srgb,var(--no) 60%,var(--line))}
+.fb .verdict{font-family:var(--f-display);font-size:24px;font-weight:400}
+.fb.ok .verdict{color:var(--ok)} .fb.no .verdict{color:var(--no)} .fb.half .verdict{color:var(--accent)}
+.fb .en-line{font-family:var(--f-mono);color:var(--en);font-size:18px;font-weight:600}
+.fb .why{margin:0;color:var(--ink);font-size:15px;opacity:.9}
+.fb .nextrow{display:flex;justify-content:flex-end}
+.kbd{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+
+/* results */
+.lv{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.lv-badge{width:110px;height:110px;border-radius:50%;border:3px solid var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
+.lv-badge b{font-family:var(--f-display);font-size:44px;line-height:1;color:var(--accent);font-weight:400}
+.lv-badge span{font-family:var(--f-mono);font-size:12px;color:var(--muted);letter-spacing:.1em}
+.lv-text{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.lv-text h2{font-size:clamp(24px,5vw,32px)}
+.lv-text p{margin:0;color:var(--muted)}
+.score{font-family:var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.next{border:1px solid var(--accent);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.next .label{color:var(--accent)}
+.next b{font-size:17px}
+.sect h3{font-size:16px;margin-bottom:10px}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar-row{display:grid;grid-template-columns:minmax(0,150px) 1fr 52px;gap:10px;align-items:center;font-size:14.5px}
+.bar-row .track{height:12px;border-radius:6px;background:rgba(255,255,255,.07);position:relative;overflow:hidden}
+.bar-row .track i{position:absolute;inset:0 auto 0 0;border-radius:6px}
+.bar-row .track .pass{position:absolute;left:70%;top:-2px;bottom:-2px;width:2px;background:var(--muted);opacity:.7}
+.bar-row .pct{font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right}
+.legend{font-size:12.5px;color:var(--muted);margin-top:6px}
+.tagrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.tg{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.tg b{font-size:15px}
+.tg span{font-family:var(--f-mono);font-size:13px;font-variant-numeric:tabular-nums}
+.tg.weak{border-color:var(--no)}
+.tg.weak span{color:var(--no)}
+.review{display:flex;flex-direction:column;gap:12px}
+.rv{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.rv .top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.rv .k{font-weight:600}
+.rv .yh{font-size:16px}
+.rv .en-line{font-family:var(--f-mono);color:var(--en);font-weight:600}
+.rv .why{margin:0;font-size:14px;color:var(--muted)}
+.rv .mine{font-size:13.5px;color:var(--no)}
+.toast{font-size:13px;color:var(--ok);min-height:1em}
+@media (max-width:480px){.bar-row{grid-template-columns:96px 1fr 44px}.opt{padding:10px 16px;font-size:17px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes pop{from{transform:translateY(4px);opacity:.4}to{transform:none;opacity:1}}
+.board.fresh{animation:pop .25s ease-out}
+</style>
+
+<div class="wrap" id="app"></div>
+
+<script>
+const QK={"뭐가":"mwoga","뭔데":"mwonde","어때":"eottae","뭘":"mwol","뭐에게":"mwoege","어떻게":"eotteoke","어떤":"eotteon","왜":"wae","어디":"eodi","언제":"eonje"};
+const ORDER10=["뭐가","뭔데","어때","뭘","뭐에게","어떤","왜","어떻게","어디","언제"];
+const LEN={"짧게":{c:"len-s",d:"명사류"},"중간":{c:"len-m",d:"서술류·동사 덩어리"},"길게":{c:"len-l",d:"절류·문장 덩어리"}};
+const TYPE={pick:"질문 고르기",len:"길이 판단",brackets:"빈 괄호 채우기",order:"영한어 순서 배열",english:"영어 블록 조립"};
+
+const STAGES=[
+ {n:1,title:"1강 · 문장 맨 앞 「뭐가」",what:"주어 자리의 짧게·중간·길게, 가주어",palette:["뭐가","뭔데","어때","뭘","어떻게"]},
+ {n:2,title:"2강 · 서술어 뒤 질문",what:"뭔데·어때·뭘·뭐에게·어떻게",palette:["뭔데","어때","뭘","뭐에게","어떻게"]},
+ {n:3,title:"3강 · 명사 뒤 「어떤」",what:"전치사·동사 덩어리·문장 꼬리",palette:["뭔데","어때","뭘","뭐에게","어떻게","어떤"]},
+ {n:4,title:"4강 · 문장 끝 덧붙이기",what:"왜·어떻게·어디·언제",palette:["뭔데","어때","뭘","뭐에게","어떻게","어떤","왜","어디","언제"]},
+];
+
+const LEVELS=[
+ {name:"번역 습관 단계",desc:"아직 우리말 문장을 다 만든 뒤 단어만 바꾸는 습관이 남아 있어요. 문장 맨 앞에서 「뭐가」로 주어부터 세우는 연습이 먼저입니다.",next:"질문법 1강 · 문장 맨 앞에서 「뭐가」 질문하기"},
+ {name:"주어 설계 단계",desc:"주어 자리에 짧은·중간·긴 덩어리를 넣을 수 있어요. 이제 서술어 뒤에서 뭔데·어때·뭘·뭐에게·어떻게로 뼈대를 이어 갈 차례입니다.",next:"질문법 2강 · 서술어 뒤에서 질문하기"},
+ {name:"뼈대 설계 단계",desc:"주어와 서술어 뒤 필수 질문까지 잡혔어요. 명사 뒤에 꼬리를 붙이는 「어떤」을 익히면 문장이 훨씬 구체적이 됩니다.",next:"질문법 3강 · 명사 뒤에서 「어떤」 질문하기"},
+ {name:"꼬리 연결 단계",desc:"명사 꼬리까지 자유롭게 붙여요. 마지막으로 문장 끝에 왜·어떻게·어디·언제를 덧붙이면 10가지 질문이 완성됩니다.",next:"질문법 4강 · 문장 끝에서 덧붙이는 질문하기"},
+ {name:"영어뇌 완성 단계",desc:"10가지 질문으로 문장을 설계할 수 있어요. 오늘 있었던 일 하나를 골라 영어 어순 한국어로 말하고, 바로 영어로 옮기는 프리토킹 훈련으로 넘어가세요.",next:"실전 미션 · 오늘 있었던 일을 10가지 질문으로 말하기"},
+];
+
+/* 문제은행: yh = 영한어 덩어리 [질문, 덩어리]. 모든 예문은 강의 대본에 없는 새 문장 */
+const ITEMS=[
+ // ── 1강
+ {s:1,t:"len",ctx:"뭐가",en:"My best friend is funny.",target:"My best friend",ask:"주어 My best friend의 길이는?",a:"짧게",ko:"내 가장 친한 친구는 웃겨.",
+  yh:[["뭐가","내 가장 친한 친구는"],[null,"이다"],["어때","웃긴"]],why:"이름을 붙이는 명사 덩어리예요. 꾸밈말이 붙어도 짧게."},
+ {s:1,t:"len",ctx:"뭐가",en:"Listening to music is relaxing.",target:"Listening to music",ask:"주어 Listening to music의 길이는?",a:"중간",ko:"음악 듣는 건 마음을 편하게 해 줘.",
+  yh:[["뭐가","듣는 것은"],["뭘","음악을"],[null,"이다"],["어때","편안하게 해 주는"]],why:"「듣는 것」은 동사 덩어리예요. 길이는 글자 수가 아니라 역할로 정하니까 중간."},
+ {s:1,t:"len",ctx:"뭐가",en:"What I need is a long vacation.",target:"What I need",ask:"주어 What I need의 길이는?",a:"길게",ko:"내게 필요한 건 긴 휴가야.",
+  yh:[["뭐가","내가 필요한 것은"],[null,"이다"],["뭔데","긴 휴가"]],why:"「내가 필요하다」처럼 주어와 서술어가 든 문장 덩어리라서 길게."},
+ {s:1,t:"pick",en:"It is important to drink water.",target:"to drink water",ask:"to drink water 앞에 숨은 질문은?",opts:["뭐가","뭘","어떻게","왜"],a:"뭐가",ko:"물을 마시는 건 중요해.",
+  yh:[["뭐가","그것은"],[null,"이다"],["어때","중요한"],["뭐가","마시는 것은"],["뭘","물을"]],why:"가주어 문장이에요. 그것은(It)으로 먼저 시작하고, 「뭐가」를 한 번 더 던져 진짜 주어를 뒤에 붙여요."},
+ {s:1,t:"order",ko:"그 선수는 공을 찼다.",en:"The player kicked the ball.",
+  yh:[["뭐가","그 선수는"],[null,"찼다"],["뭘","그 공을"]],why:"뭐가 → 어쨌다 → 뭘. 행동(찼다)이 주어 바로 뒤에 와요."},
+ {s:1,t:"brackets",ko:"혼자 여행하는 건 신나.",en:"Traveling alone is exciting.",
+  yh:[["뭐가","여행하는 것은"],["어떻게","혼자"],[null,"이다"],["어때","신나는"]],why:"뭐가 신나? 여행하는 것은. 어떻게? 혼자. 동사 덩어리라 중간 주어예요."},
+ {s:1,t:"brackets",ko:"그가 만든 건 정말 맛있었어.",en:"What he made was really delicious.",
+  yh:[["뭐가","그가 만든 것은"],[null,"이었다"],["어때","정말 맛있는"]],why:"「그가 만들었다」는 문장이 통째로 주어 자리에 들어간 긴 주어. 이다 뒤 상태는 어때."},
+ {s:1,t:"english",ko:"외국어를 배우는 건 쉽지 않아.",en:"It isn't easy to learn a foreign language.",blocks:["It","isn't","easy","to","learn","a","foreign","language"],
+  yh:[["뭐가","그것은"],[null,"이지 않다"],["어때","쉬운"],["뭐가","배우는 것은"],["뭘","외국어를"]],why:"주어가 길면 It으로 짧게 시작하고, 진짜 주어 to learn a foreign language는 뒤로 보내요."},
+ // ── 2강
+ {s:2,t:"pick",en:"My brother became a teacher.",target:"a teacher",ask:"a teacher 앞의 질문은?",opts:["뭔데","뭘","어때","어떻게"],a:"어떻게",ko:"우리 형은 선생님이 됐어.",
+  yh:[[null,"우리 형은"],[null,"되었다"],["어떻게","선생님"]],why:"되다 뒤는 명사가 와도 어떻게. 이다 뒤의 명사만 뭔데예요."},
+ {s:2,t:"pick",en:"This soup tastes great.",target:"great",ask:"great 앞의 질문은?",opts:["어때","어떻게","뭘","뭔데"],a:"어떻게",ko:"이 수프 맛이 끝내줘.",
+  yh:[[null,"이 수프는"],[null,"맛이 난다"],["어떻게","끝내주게"]],why:"보인다·들린다·맛이 난다 같은 감각 동사 뒤는 어떻게. 영어는 great를 쓰지만 질문은 어떻게예요."},
+ {s:2,t:"pick",en:"She sent her friend a card.",target:"her friend",ask:"her friend 앞의 질문은?",opts:["뭘","뭐에게","뭔데","어떻게"],a:"뭐에게",ko:"그녀는 친구에게 카드를 보냈어.",
+  yh:[[null,"그녀는"],[null,"보냈다"],["뭐에게","그녀의 친구에게"],["뭘","카드를"]],why:"주다·보내다 종류는 뭐에게를 먼저, 뭘을 그다음에."},
+ {s:2,t:"pick",en:"The news made everyone sad.",target:"sad",ask:"sad 앞의 질문은?",opts:["어때","어떻게","뭔데","뭘"],a:"어떻게",ko:"그 소식은 모두를 슬프게 만들었어.",
+  yh:[[null,"그 소식은"],[null,"만들었다"],["뭘","모두를"],["어떻게","슬프게"]],why:"만들다 뒤에는 뭘 + 어떻게. 누구를 어떻게 만드는지 물어요."},
+ {s:2,t:"len",ctx:"뭘",en:"I enjoy cooking.",target:"cooking",ask:"뭘의 답 cooking의 길이는?",a:"중간",ko:"나는 요리하는 걸 즐겨.",
+  yh:[[null,"나는"],[null,"즐긴다"],["뭘","요리하는 것을"]],why:"「요리하는 것」은 동사 덩어리. 한 단어라도 중간이에요."},
+ {s:2,t:"brackets",ko:"코치는 우리에게 더 빨리 달리라고 했다.",en:"The coach told us to run faster.",
+  yh:[[null,"코치는"],[null,"말했다"],["뭐에게","우리에게"],["뭘","달리라고"],["어떻게","더 빨리"]],why:"말하다 뒤 뭐에게(우리에게) + 뭘(달리라고). 달리는 걸 어떻게? 더 빨리."},
+ {s:2,t:"brackets",ko:"그녀의 꿈은 우주 비행사가 되는 거야.",en:"Her dream is to become an astronaut.",
+  yh:[[null,"그녀의 꿈은"],[null,"이다"],["뭔데","되는 것"],["어떻게","우주 비행사"]],why:"이다 뒤 뭔데 → 되는 것. 되다 뒤에는 어떻게 → 우주 비행사."},
+ {s:2,t:"order",ko:"그는 우리에게 자기 사진을 보여 줬어.",en:"He showed us his photos.",
+  yh:[[null,"그는"],[null,"보여 줬다"],["뭐에게","우리에게"],["뭘","그의 사진들을"]],why:"보여 주다는 주다 종류라서 뭐에게 → 뭘 순서."},
+ {s:2,t:"english",ko:"나는 네가 옳다는 걸 알아.",en:"I know that you are right.",blocks:["I","know","that","you","are","right"],
+  yh:[[null,"나는"],[null,"안다"],["뭘","네가 옳다는 것을"]],why:"뭘의 답이 문장 덩어리(길게)일 때는 꼬리표 that을 붙여 통째로 넣어요."},
+ // ── 3강
+ {s:3,t:"len",ctx:"어떤",en:"the key under the mat",target:"under the mat",ask:"꼬리 under the mat의 길이는?",a:"짧게",ko:"매트 밑의 열쇠",
+  yh:[[null,"그 열쇠"],["어떤","그 매트 밑의"]],why:"전치사 + 명사 꼬리라서 짧게."},
+ {s:3,t:"len",ctx:"어떤",en:"a boy wearing a red cap",target:"wearing a red cap",ask:"꼬리 wearing a red cap의 길이는?",a:"중간",ko:"빨간 모자를 쓰고 있는 남자아이",
+  yh:[[null,"한 남자아이"],["어떤","쓰고 있는"],["뭘","빨간 모자를"]],why:"「하고 있는」 동사 덩어리 꼬리라서 중간."},
+ {s:3,t:"len",ctx:"어떤",en:"the movie that we watched",target:"that we watched",ask:"꼬리 that we watched의 길이는?",a:"길게",ko:"우리가 본 영화",
+  yh:[[null,"그 영화"],["어떤","우리가 본"]],why:"주어(we)와 서술어(watched)가 있는 문장 꼬리라서 길게."},
+ {s:3,t:"pick",en:"I bought a bag made in Italy.",target:"made in Italy",ask:"made in Italy 앞의 질문은?",opts:["어떤","어떻게","어디","뭘"],a:"어떤",ko:"나는 이탈리아에서 만든 가방을 샀어.",
+  yh:[[null,"나는"],[null,"샀다"],["뭘","가방을"],["어떤","만들어진"],["어디","이탈리아에서"]],why:"in Italy만 보면 어디 같지만, made in Italy 전체가 가방을 꾸미는 꼬리예요. 명사 뒤 꼬리의 질문은 어떤."},
+ {s:3,t:"order",ko:"피아노를 치고 있는 그 소녀는 내 사촌이야.",en:"The girl playing the piano is my cousin.",
+  yh:[[null,"그 소녀는"],["어떤","치고 있는"],["뭘","피아노를"],[null,"이다"],["뭔데","나의 사촌"]],why:"우리말은 꾸밈말이 앞에 오지만, 영어는 명사(그 소녀는) 먼저, 꼬리는 바로 뒤에 와요."},
+ {s:3,t:"brackets",ko:"나는 앉을 의자가 필요해.",en:"I need a chair to sit on.",
+  yh:[[null,"나는"],[null,"필요하다"],["뭘","의자가"],["어떤","앉을"]],why:"뭘 필요해? 의자. 어떤 의자? 앉을. 「할」 꼬리는 to + 동사."},
+ {s:3,t:"brackets",ko:"이게 내가 쓴 편지야.",en:"This is the letter that I wrote.",
+  yh:[[null,"이것이"],[null,"이다"],["뭔데","그 편지"],["어떤","내가 쓴"]],why:"이다 뒤 정체는 뭔데. 어떤 편지? 내가 쓴. 문장 꼬리라서 that을 붙여요."},
+ {s:3,t:"english",ko:"나는 중국어를 하는 친구가 있어.",en:"I have a friend who speaks Chinese.",blocks:["I","have","a","friend","who","speaks","Chinese"],
+  yh:[[null,"나는"],[null,"가진다"],["뭘","한 친구를"],["어떤","그가 말한다"],["뭘","중국어를"]],why:"사람 명사 뒤에 문장 꼬리를 붙일 때는 who."},
+ // ── 4강
+ {s:4,t:"pick",en:"She went out to buy milk.",target:"to buy milk",ask:"to buy milk 앞의 질문은?",opts:["왜","어디","언제","어떻게"],a:"왜",ko:"그녀는 우유를 사러 나갔어.",
+  yh:[[null,"그녀는"],[null,"나갔다"],["왜","사려고"],["뭘","우유를"]],why:"목적(~하려고)은 왜."},
+ {s:4,t:"pick",en:"I go to school by bus.",target:"by bus",ask:"by bus 앞의 질문은?",opts:["어떻게","어디","왜","언제"],a:"어떻게",ko:"나는 버스로 학교에 가.",
+  yh:[[null,"나는"],[null,"간다"],["어디","학교에"],["어떻게","버스로"]],why:"수단·방법은 어떻게."},
+ {s:4,t:"pick",en:"We waited at the station.",target:"at the station",ask:"at the station 앞의 질문은?",opts:["언제","어디","어떻게","왜"],a:"어디",ko:"우리는 역에서 기다렸어.",
+  yh:[[null,"우리는"],[null,"기다렸다"],["어디","그 역에서"]],why:"장소는 어디."},
+ {s:4,t:"pick",en:"I read books before bed.",target:"before bed",ask:"before bed 앞의 질문은?",opts:["언제","어디","어떻게","왜"],a:"언제",ko:"나는 자기 전에 책을 읽어.",
+  yh:[[null,"나는"],[null,"읽는다"],["뭘","책들을"],["언제","자기 전에"]],why:"시간은 언제."},
+ {s:4,t:"pick",en:"I'll stay home if it rains.",target:"if it rains",ask:"if it rains 앞의 질문은?",opts:["언제","어디","왜","어떻게"],a:"언제",ko:"비가 오면 나는 집에 있을 거야.",
+  yh:[[null,"나는"],[null,"머물 거다"],["어디","집에"],["언제","비가 오면"]],why:"조건(~라면)이나 양보(~인데도)는 언제."},
+ {s:4,t:"len",ctx:"왜",en:"School was closed because of the snow.",target:"because of the snow",ask:"왜의 답 because of the snow의 길이는?",a:"짧게",ko:"눈 때문에 학교가 문을 닫았어.",
+  yh:[[null,"학교는"],[null,"이었다"],["어때","닫힌"],["왜","그 눈 때문에"]],why:"because of + 명사는 짧게. because + 문장이면 길게가 돼요."},
+ {s:4,t:"brackets",ko:"그녀는 기차를 놓쳐서 속상했다.",en:"She was upset because she missed the train.",
+  yh:[[null,"그녀는"],[null,"이었다"],["어때","속상한"],["왜","그녀가 놓쳤기 때문에"],["뭘","그 기차를"]],why:"이다 뒤 상태는 어때. 왜? 그녀가 놓쳤기 때문에. 뭘? 그 기차를."},
+ {s:4,t:"brackets",ko:"우리는 점심 먹고 공원에서 축구를 했어.",en:"We played soccer in the park after lunch.",
+  yh:[[null,"우리는"],[null,"했다"],["뭘","축구를"],["어디","공원에서"],["언제","점심 후에"]],why:"필수요소(뭘)를 다 말한 뒤 어디 → 언제 순서로 꼬리를 붙여요."},
+ {s:4,t:"order",ko:"그녀는 작년에 파리에서 그를 만났다.",en:"She met him in Paris last year.",
+  yh:[[null,"그녀는"],[null,"만났다"],["뭘","그를"],["어디","파리에서"],["언제","작년에"]],why:"뭘(그를)까지 말한 뒤 어디 → 언제. 우리말의 「작년에」가 맨 뒤로 가요."},
+ {s:4,t:"english",ko:"비가 왔는데도 우리는 밖에서 놀았어.",en:"We played outside even though it rained.",blocks:["We","played","outside","even though","it","rained"],
+  yh:[[null,"우리는"],[null,"놀았다"],["어디","밖에서"],["언제","비가 왔는데도"]],why:"~인데도는 언제. even though + 문장으로 맨 뒤에 덧붙여요."},];
+
+const LS_KEY="yeongdison-qtest-v1";
+function lsGet(){try{return JSON.parse(localStorage.getItem(LS_KEY)||"null")}catch(e){return null}}
+function lsSet(v){try{localStorage.setItem(LS_KEY,JSON.stringify(v))}catch(e){}}
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const qc=q=>"q-"+QK[q];
+function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}
+  if(b.length>1&&b.every((x,i)=>x===a[i]))return shuffle(a);return b}
+
+function yhHTML(yh,opt={}){
+  return '<div class="yh">'+yh.map(([q,txt],i)=>{
+    let lab="";
+    if(opt.slots&&q){const v=opt.slots[i],st=opt.graded?(v===q?" right":" wrong"):"",act=!opt.graded&&opt.active===i?" active":"";
+      lab=`<button class="slot-btn${act}${st} ${v?qc(v):""}" data-slot="${i}" ${opt.graded?"disabled":""} aria-label="괄호 ${i+1}">(${v?esc(v):"&nbsp;&nbsp;?&nbsp;&nbsp;"})</button>`+
+        (opt.graded&&v!==q?`<span class="fix ${qc(q)}">→ ${esc(q)}</span>`:"");
+    } else if(q){lab=`<span class="ql ${qc(q)}">(${esc(q)})</span>`}
+    return `<span class="ck">${lab}<span class="ct${q?"":" core"}">${esc(txt)}</span></span>`;
+  }).join('<span class="sl">/</span>')+'</div>';
+}
+function enHL(en,target){const i=en.indexOf(target);if(i<0)return esc(en);return esc(en.slice(0,i))+`<span class="hl">${esc(target)}</span>`+esc(en.slice(i+target.length))}
+
+/* ── state ── */
+let S={phase:"intro",i:0,res:[],name:""};
+let W=null; // working state for current item
+const app=document.getElementById("app");
+
+function itemTags(it){
+  if(it.t==="pick")return[it.a];
+  if(it.t==="len")return[it.ctx];
+  return[...new Set(it.yh.map(c=>c[0]).filter(Boolean))];
+}
+function initWork(){
+  const it=ITEMS[S.i];W={graded:false,choice:null,slots:{},active:null,tray:[],pool:null};
+  if(it.t==="brackets"){W.active=it.yh.findIndex(c=>c[0])}
+  if(it.t==="order")W.pool=shuffle(it.yh.map(c=>c[1]));
+  if(it.t==="english")W.pool=shuffle(it.blocks);
+}
+
+function render(){
+  if(S.phase==="intro")return renderIntro();
+  if(S.phase==="test")return renderTest();
+  return renderResult();
+}
+
+function renderIntro(){
+  const last=lsGet();
+  app.innerHTML=`
+  <section class="board">
+    <div class="hero">
+      <div class="eyebrow">영디슨 영어회화 · 질문법 진단</div>
+      <h1 class="display">영디슨 질문법 <em>레벨 테스트</em></h1>
+      <p>우리말 문장에 숨은 질문을 찾아 영어 어순으로 설계할 수 있는지 확인합니다. 질문법 1~4강 내용을 단계별로 풀고 나면 지금 레벨과 다음에 들을 강의를 알려 드려요.</p>
+    </div>
+    <div class="blueprint" aria-label="10가지 질문 순서">
+      <div class="label">영어 문장의 설계도 · 10가지 질문</div>
+      <div class="row">${ORDER10.map(q=>`<span class="qchip ${qc(q)}">${q}</span>`).join("")}</div>
+    </div>
+    <div class="stages">${STAGES.map(s=>{const n=ITEMS.filter(x=>x.s===s.n).length;return `<div class="stage-card"><b>${esc(s.title)}</b><span>${esc(s.what)} · ${n}문제</span></div>`}).join("")}</div>
+    <ul class="types">${Object.values(TYPE).map(t=>`<li>${t}</li>`).join("")}</ul>
+    <div class="start-row">
+      <input class="field" id="nm" placeholder="이름 (선택)" maxlength="20" value="${esc(S.name)}" aria-label="이름">
+      <button class="btn primary" id="go">테스트 시작 · ${ITEMS.length}문제 약 10분</button>
+    </div>
+    ${last?`<div class="last">지난 결과 · ${esc(last.date)} · <b>Lv.${last.level} ${esc(LEVELS[last.level].name)}</b> · ${last.score}점 (1강 ${last.stages[0]}% · 2강 ${last.stages[1]}% · 3강 ${last.stages[2]}% · 4강 ${last.stages[3]}%)</div>`:""}
+  </section>`;
+  document.getElementById("go").onclick=()=>{S.name=document.getElementById("nm").value.trim();S.phase="test";S.i=0;S.res=[];initWork();render();window.scrollTo(0,0)};
+}
+
+function stageProgress(){
+  return STAGES.map(s=>{const all=ITEMS.filter(x=>x.s===s.n).length;const done=S.res.filter(r=>ITEMS[r.i].s===s.n).length;return done/all});
+}
+
+function renderTest(){
+  const it=ITEMS[S.i],st=STAGES[it.s-1];
+  const firstOfStage=S.i===0||ITEMS[S.i-1].s!==it.s;
+  const sp=stageProgress();
+  let body="";
+  if(it.t==="pick"||it.t==="len"){
+    body+=`<div><div class="en-big">${enHL(it.en,it.target)}</div><div class="ko-sub">${esc(it.ko)}</div></div>`;
+    if(it.t==="pick"){
+      body+=`<div class="opts">${it.opts.map(o=>{const cls=W.graded?(o===it.a?" picked":(o===W.choice?"":" dim")):"";
+        return `<button class="opt ${qc(o)}${cls}" data-opt="${esc(o)}" ${W.graded?"disabled":""}><span>${esc(o)}</span></button>`}).join("")}</div>`;
+    } else {
+      body+=`<div class="gauge">${Object.keys(LEN).map(o=>{const cls=W.graded?(o===it.a?" picked":(o===W.choice?"":" dim")):"";
+        return `<button class="opt ${LEN[o].c}${cls}" data-opt="${o}" ${W.graded?"disabled":""}><span>${o}</span><small><span>${LEN[o].d}</span></small></button>`}).join("")}</div>`;
+    }
+  }
+  if(it.t==="brackets"){
+    body+=`<div><div class="label">우리말</div><div class="ko">${esc(it.ko)}</div></div>
+    <div><div class="label">영한어</div>${yhHTML(it.yh,{slots:W.slots,active:W.active,graded:W.graded})}</div>`;
+    if(!W.graded)body+=`<div class="palette" role="group" aria-label="질문 고르기">${st.palette.map(q=>`<button class="qchip ${qc(q)}" data-q="${q}">${q}</button>`).join("")}</div>`;
+  }
+  if(it.t==="order"||it.t==="english"){
+    const isEn=it.t==="english";
+    body+=`<div><div class="label">우리말</div><div class="ko">${esc(it.ko)}</div></div>`;
+    if(isEn)body+=`<div><div class="label">영한어</div>${yhHTML(it.yh)}</div>`;
+    const right=W.graded?(W.score===1?" right":" wrong"):"";
+    body+=`<div><div class="label">${isEn?"영어":"영한어 순서"}</div><div class="tray${W.tray.length?"":" empty"}${right}" data-ph="아래 블록을 순서대로 누르세요">${W.tray.map((k,j)=>`<button class="blk${isEn?" en":""}" data-tray="${j}" ${W.graded?"disabled":""}>${esc(W.pool[k])}</button>`).join("")}</div></div>`;
+    if(!W.graded)body+=`<div class="pool">${W.pool.map((b,k)=>`<button class="blk${isEn?" en":""}${W.tray.includes(k)?" used":""}" data-pool="${k}">${esc(b)}</button>`).join("")}</div>`;
+  }
+  const ready=it.t==="brackets"?it.yh.every((c,i)=>!c[0]||W.slots[i]):(it.t==="order"||it.t==="english")?W.tray.length===W.pool.length:false;
+  const needsBtn=it.t!=="pick"&&it.t!=="len";
+  app.innerHTML=`
+  <header class="bar">
+    <div class="sec"><small>STAGE ${it.s} / 4</small>${esc(st.title)}</div>
+    <div class="battery"><div class="cells" aria-hidden="true">${sp.map(p=>`<div class="cell"><i style="width:${Math.round(p*100)}%"></i></div>`).join("")}</div>${S.i+1} / ${ITEMS.length}</div>
+  </header>
+  <div class="prog"><i style="width:${(S.i/ITEMS.length)*100}%"></i></div>
+  <section class="board fresh" aria-live="polite">
+    <div class="kind"><span class="tag">${TYPE[it.t]}</span>${firstOfStage&&!W.graded?`<span class="tag new">새 단계 · ${esc(st.what)}</span>`:""}</div>
+    <h2 class="prompt">${esc(promptOf(it))}</h2>
+    ${body}
+    ${W.graded?feedbackHTML(it):`<div class="actions"><button class="btn ghost" id="skip">모르겠어요</button>${needsBtn?`<button class="btn primary" id="check" ${ready?"":"disabled"}>채점하기</button>`:""}</div>`}
+  </section>`;
+  bindTest(it);
+}
+function promptOf(it){
+  if(it.t==="pick"||it.t==="len")return it.ask;
+  if(it.t==="brackets")return "빈 괄호에 들어갈 질문을 고르세요";
+  if(it.t==="order")return "영어 어순(영한어)대로 덩어리를 배열하세요";
+  return "영한어를 보고 영어 블록을 순서대로 조립하세요";
+}
+function feedbackHTML(it){
+  const sc=W.score,cls=sc===1?"ok":sc>0?"no half":"no",v=sc===1?"정답!":sc>0?"부분 정답":(W.skipped?"넘어갔어요":"아쉬워요");
+  let ans="";
+  if(it.t==="pick")ans=`<div>정답 <span class="qchip ${qc(it.a)}">${it.a}</span></div>`;
+  if(it.t==="len")ans=`<div>정답 <b class="${LEN[it.a].c}">${it.a}</b> <span class="kbd">(${LEN[it.a].d})</span></div>`;
+  return `<div class="fb ${cls}">
+    <div class="verdict">${v}</div>${ans}
+    <div><div class="label">영한어</div>${yhHTML(it.yh)}</div>
+    <div class="en-line">${esc(it.en)}</div>
+    <p class="why">${esc(it.why)}</p>
+    <div class="nextrow"><button class="btn primary" id="next">${S.i+1<ITEMS.length?"다음 문제 →":"결과 보기 →"}</button></div>
+  </div>`;
+}
+function bindTest(it){
+  app.querySelectorAll("[data-opt]").forEach(b=>b.onclick=()=>{W.choice=b.dataset.opt;grade(it)});
+  app.querySelectorAll("[data-slot]").forEach(b=>b.onclick=()=>{W.active=+b.dataset.slot;renderTest()});
+  app.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{
+    if(W.active==null||W.active<0)return;W.slots[W.active]=b.dataset.q;
+    const idx=it.yh.map((c,i)=>i).filter(i=>it.yh[i][0]);const nx=idx.find(i=>i>W.active&&!W.slots[i])??idx.find(i=>!W.slots[i]);
+    W.active=nx??W.active;renderTest()});
+  app.querySelectorAll("[data-pool]").forEach(b=>b.onclick=()=>{const k=+b.dataset.pool;if(!W.tray.includes(k)){W.tray.push(k);renderTest()}});
+  app.querySelectorAll("[data-tray]").forEach(b=>b.onclick=()=>{W.tray.splice(+b.dataset.tray,1);renderTest()});
+  const c=document.getElementById("check");if(c)c.onclick=()=>grade(it);
+  const sk=document.getElementById("skip");if(sk)sk.onclick=()=>{W.skipped=true;grade(it,true)};
+  const nx=document.getElementById("next");if(nx){nx.onclick=next;nx.focus({preventScroll:true})}
+}
+function grade(it,skip){
+  let score=0,detail={};
+  if(it.t==="pick"||it.t==="len"){score=!skip&&W.choice===it.a?1:0;detail.mine=skip?"모르겠어요":W.choice;
+    detail.tags={[it.t==="pick"?it.a:it.ctx]:score}}
+  if(it.t==="brackets"){const idx=it.yh.map((c,i)=>i).filter(i=>it.yh[i][0]);let ok=0;detail.tags={};
+    idx.forEach(i=>{const r=!skip&&W.slots[i]===it.yh[i][0]?1:0;ok+=r;const q=it.yh[i][0];detail.tags[q]=detail.tags[q]||[];detail.tags[q].push(r)});
+    for(const q in detail.tags){const a=detail.tags[q];detail.tags[q]=a.reduce((x,y)=>x+y,0)/a.length}
+    score=ok/idx.length;detail.mine=skip?"모르겠어요":idx.map(i=>W.slots[i]||"?").join(" · ")}
+  if(it.t==="order"||it.t==="english"){const want=it.t==="order"?it.yh.map(c=>c[1]):it.blocks;const got=W.tray.map(k=>W.pool[k]);
+    score=!skip&&got.length===want.length&&got.every((x,i)=>x===want[i])?1:0;detail.mine=skip?"모르겠어요":got.join(it.t==="order"?" / ":" ");
+    detail.tags={};itemTags(it).forEach(q=>detail.tags[q]=score)}
+  W.graded=true;W.score=score;
+  S.res=S.res.filter(r=>r.i!==S.i);S.res.push({i:S.i,score,...detail});
+  renderTest();
+}
+function next(){
+  if(S.i+1<ITEMS.length){S.i++;initWork();renderTest();window.scrollTo({top:0})}
+  else{S.phase="result";saveResult();render();window.scrollTo({top:0})}
+}
+document.addEventListener("keydown",e=>{
+  if(S.phase!=="test"||!W)return;
+  if(e.key==="Enter"){const nx=document.getElementById("next");if(nx&&document.activeElement!==nx){e.preventDefault();nx.click()}}
+});
+
+/* ── results ── */
+function compute(){
+  const by=(f)=>{const m={};S.res.forEach(r=>{const k=f(r);if(k==null)return;m[k]=m[k]||{s:0,n:0};m[k].s+=r.score;m[k].n++});return m};
+  const stage=STAGES.map(s=>{const rs=S.res.filter(r=>ITEMS[r.i].s===s.n);return rs.length?Math.round(rs.reduce((a,r)=>a+r.score,0)/rs.length*100):0});
+  const type=by(r=>ITEMS[r.i].t);
+  const tags={};S.res.forEach(r=>{for(const q in r.tags){tags[q]=tags[q]||{s:0,n:0};tags[q].s+=r.tags[q];tags[q].n++}});
+  const lens=by(r=>ITEMS[r.i].t==="len"?ITEMS[r.i].a:null);
+  const total=Math.round(S.res.reduce((a,r)=>a+r.score,0)/ITEMS.length*100);
+  let level=0;for(const p of stage){if(p>=70)level++;else break}
+  return{stage,type,tags,lens,total,level};
+}
+function saveResult(){
+  const c=compute();const d=new Date();
+  lsSet({date:`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`,level:c.level,score:c.total,stages:c.stage});
+}
+const pct=o=>Math.round(o.s/o.n*100);
+function barRow(label,p,color){return `<div class="bar-row"><span>${label}</span><div class="track"><i style="width:${p}%;background:${color}"></i><span class="pass"></span></div><span class="pct">${p}%</span></div>`}
+function renderResult(){
+  const c=compute(),L=LEVELS[c.level];
+  const weak=Object.keys(c.tags).filter(q=>pct(c.tags[q])<70).sort((a,b)=>pct(c.tags[a])-pct(c.tags[b]));
+  const wrong=S.res.filter(r=>r.score<1).sort((a,b)=>a.i-b.i);
+  const stageCol=["var(--q-mwoga)","var(--q-mwol)","var(--q-eotteon)","var(--q-wae)"];
+  const order=["뭐가","뭔데","어때","뭘","뭐에게","어떻게","어떤","왜","어디","언제"];
+  app.innerHTML=`
+  <section class="board">
+    <div class="eyebrow">${S.name?esc(S.name)+" 님의 ":""}질문법 진단 결과</div>
+    <div class="lv">
+      <div class="lv-badge"><span>LEVEL</span><b>${c.level}</b></div>
+      <div class="lv-text"><h2 class="display">${esc(L.name)}</h2><p>${esc(L.desc)}</p><div class="score">총점 ${c.total} / 100</div></div>
+    </div>
+    <div class="next"><span class="label">다음에 들을 강의</span><b>${esc(L.next)}</b></div>
+    ${weak.length?`<div><div class="label">먼저 보강할 질문</div><div class="row" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">${weak.slice(0,4).map(q=>`<span class="qchip ${qc(q)}">${q}<small>${pct(c.tags[q])}%</small></span>`).join("")}</div></div>`:""}
+    <div class="start-row"><button class="btn primary" id="again">다시 풀기</button><button class="btn" id="copy">결과 복사</button><span class="toast" id="toast" role="status"></span></div>
+  </section>
+
+  <section class="board sect">
+    <h3>단계별 점수</h3>
+    <div class="bars">${STAGES.map((s,i)=>barRow(s.title,c.stage[i],stageCol[i])).join("")}</div>
+    <div class="legend">세로선 70% = 통과 기준. 1강부터 차례로 통과한 단계 수가 레벨이 됩니다.</div>
+  </section>
+
+  <section class="board sect">
+    <h3>질문별 정확도</h3>
+    <div class="tagrid">${order.filter(q=>c.tags[q]).map(q=>`<div class="tg${pct(c.tags[q])<70?" weak":""}"><b class="${qc(q)}">${q}</b><span>${pct(c.tags[q])}%</span></div>`).join("")}</div>
+  </section>
+
+  <section class="board sect">
+    <h3>문제 유형별</h3>
+    <div class="bars">${Object.keys(TYPE).filter(t=>c.type[t]).map(t=>barRow(TYPE[t],pct(c.type[t]),"var(--accent)")).join("")}</div>
+    ${Object.keys(c.lens).length?`<div class="legend">길이 판단 · ${["짧게","중간","길게"].filter(k=>c.lens[k]).map(k=>`${k} ${pct(c.lens[k])}%`).join(" · ")}</div>`:""}
+  </section>
+
+  <section class="board sect">
+    <h3>오답 노트 · ${wrong.length}문제</h3>
+    ${wrong.length?`<div class="review">${wrong.map(r=>{const it=ITEMS[r.i];return `<div class="rv">
+      <div class="top"><span>${r.i+1}번 · ${esc(STAGES[it.s-1].title)}</span><span>${TYPE[it.t]}${r.score>0?" · 부분 정답":""}</span></div>
+      <div class="k">${esc(it.ko)}</div>
+      ${it.t==="pick"||it.t==="len"?`<div class="mine">내 답: ${esc(r.mine||"-")} → 정답: ${esc(it.a)} (${esc(it.target)})</div>`:`<div class="mine">내 답: ${esc(r.mine||"-")}</div>`}
+      ${yhHTML(it.yh)}
+      <div class="en-line">${esc(it.en)}</div>
+      <p class="why">${esc(it.why)}</p></div>`}).join("")}</div>`:`<p class="why" style="margin:0">모든 문제를 맞혔어요. 이제 매일 있었던 일 하나를 10가지 질문으로 말해 보세요.</p>`}
+  </section>`;
+  document.getElementById("again").onclick=()=>{S={phase:"intro",i:0,res:[],name:S.name};W=null;render();window.scrollTo(0,0)};
+  document.getElementById("copy").onclick=()=>{
+    const txt=`[영디슨 질문법 레벨 테스트]${S.name?" "+S.name:""}\nLv.${c.level} ${L.name} · ${c.total}점\n${STAGES.map((s,i)=>`${s.n}강 ${c.stage[i]}%`).join(" · ")}\n${weak.length?"보강할 질문: "+weak.slice(0,4).join(", ")+"\n":""}다음 강의: ${L.next}`;
+    const t=document.getElementById("toast");
+    const fallback=()=>{t.textContent="복사가 막혀 있어요. 아래 내용을 길게 눌러 복사하세요.";t.style.whiteSpace="pre-line";t.style.color="var(--ink)";t.textContent+="\n"+txt};
+    try{navigator.clipboard.writeText(txt).then(()=>{t.textContent="복사했어요."},fallback)}catch(e){fallback()}
+  };
+}
+
+/* hot reload: keep progress across republish */
+function start(data){
+  if(data&&data.S&&data.S.i<ITEMS.length&&!(data.S.res||[]).some(r=>r.i>=ITEMS.length)){S=data.S;if(S.phase==="test")initWork()}
+  render();
+}
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+
+</body></html>

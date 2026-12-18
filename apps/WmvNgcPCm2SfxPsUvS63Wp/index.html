@@ -1,0 +1,764 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>영디슨 총영한법 테스트</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Nanum+Pen+Script&display=swap">
+<style>
+/* Layout: one narrow column on graph paper (모눈 노트) — the lab notebook; result ends in a clinic Rx slip */
+:root{
+  --paper:#F5F8FC; --grid:rgba(48,94,170,.09); --card:#FFFFFF; --ink:#18212F; --ink2:#556275; --line:#D8E0EC;
+  --blue:#1F5BE0; --blue-ink:#FFFFFF; --marker:#FFE066; --marker-ink:#2B2300;
+  --good:#1E8A4C; --good-bg:#E3F4EA; --bad:#C8332B; --bad-bg:#FBE7E5; --warn:#B7791F; --warn-bg:#FDF2DC;
+  --rx:#FFFDF7; --rx-line:#C9B98F;
+  --f-display:"Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-hand:"Nanum Pen Script","IBM Plex Sans KR",cursive;
+  --t-red:#E53935; --t-orange:#F57C00; --t-yellow:#C99A00; --t-green:#43A047; --t-blue:#1E88E5;
+  --t-purple:#8E24AA; --t-pink:#D81B60; --t-teal:#00897B; --t-brown:#6D4C41; --t-slate:#455A64;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0E1420; --grid:rgba(120,160,230,.08); --card:#172031; --ink:#E7EDF6; --ink2:#9AA8BC; --line:#2A3650;
+  --blue:#5B8CFF; --blue-ink:#0B1322; --marker:#E9C53A; --marker-ink:#231C00;
+  --good:#58C98A; --good-bg:#16301F; --bad:#FF7A70; --bad-bg:#3A1A18; --warn:#E8B04B; --warn-bg:#33270F;
+  --rx:#1B2232; --rx-line:#6E6450; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#0E1420; --grid:rgba(120,160,230,.08); --card:#172031; --ink:#E7EDF6; --ink2:#9AA8BC; --line:#2A3650;
+  --blue:#5B8CFF; --blue-ink:#0B1322; --marker:#E9C53A; --marker-ink:#231C00;
+  --good:#58C98A; --good-bg:#16301F; --bad:#FF7A70; --bad-bg:#3A1A18; --warn:#E8B04B; --warn-bg:#33270F;
+  --rx:#1B2232; --rx-line:#6E6450; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;}
+.wrap{max-width:760px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,7vw,3.1rem)}
+h2{font-size:1.6rem}
+h3{font-size:1.2rem}
+p{margin:0}
+.eyebrow{font-size:.8rem;letter-spacing:.08em;color:var(--ink2);font-weight:700}
+.muted{color:var(--ink2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn{border:0;border-radius:10px;padding:12px 18px;font-weight:700;background:var(--blue);color:var(--blue-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mark{background:linear-gradient(transparent 55%,var(--marker) 55%);color:inherit;padding:0 2px}
+
+/* hero */
+.hero{display:flex;flex-direction:column;gap:12px;padding-top:8px}
+.hero .lead{font-size:1.08rem;max-width:58ch}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700}
+.flow span{padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+.flow span.yh{font-family:var(--f-hand);font-size:1.35rem;font-weight:400;background:var(--marker);color:var(--marker-ink);border-color:transparent;padding:0 10px}
+.flow span.en{background:var(--blue);color:var(--blue-ink);border-color:transparent}
+.cover{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cover div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.cover b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.05rem}
+.cover small{color:var(--ink2);font-size:.8rem}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mode{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px;color:var(--ink)}
+.mode:hover{border-color:var(--blue)}
+.mode .n{font-family:var(--f-display);font-size:1.5rem}
+.mode.primary{border-color:var(--blue)}
+.resume{border:2px dashed var(--blue)}
+@media (max-width:560px){.cover{grid-template-columns:1fr 1fr}.modes{grid-template-columns:1fr}}
+
+/* tags */
+.tag{display:inline-block;font-family:var(--f-body);font-size:.72em;font-weight:700;color:#fff;border-radius:6px;padding:1px 6px;margin-right:4px;vertical-align:.12em;line-height:1.4}
+.legend{display:flex;gap:4px;flex-wrap:wrap;font-size:1.1rem}
+
+/* quiz */
+.qtop{display:flex;flex-direction:column;gap:8px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--paper);padding-block:8px;z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .3s}
+.qmeta{display:flex;justify-content:space-between;gap:8px;font-size:.85rem;color:var(--ink2);font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-size:.78rem;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:2px 10px;background:var(--card);color:var(--ink2)}
+.ko{font-size:1.45rem;font-weight:700;line-height:1.4}
+.step{display:flex;flex-direction:column;gap:10px}
+.step-h{font-weight:700;font-size:.95rem;display:flex;gap:8px;align-items:center}
+.step-h .num{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:inline-grid;place-items:center;font-size:.8rem;flex:none}
+.slots{min-height:58px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.slots .ph{color:var(--ink2);font-size:.9rem;padding:4px}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.chunk{font-family:var(--f-hand);font-size:1.45rem;line-height:1.15;background:var(--marker);color:var(--marker-ink);border:0;border-radius:8px;padding:6px 12px;text-align:left;max-width:100%}
+.chunk.placed{background:var(--card);color:var(--ink);border:1.5px solid var(--ink2)}
+.chunk.used{visibility:hidden}
+.chunk .tag{font-size:.55em}
+.slots.ok{border-color:var(--good);background:var(--good-bg)}
+.slots.no{border-color:var(--bad);background:var(--bad-bg)}
+.answer-line{font-family:var(--f-hand);font-size:1.4rem;line-height:1.3}
+.answer-line .sep{color:var(--ink2);margin:0 4px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font-weight:500}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.en{font-size:1.05rem}
+.opt.ok{border-color:var(--good);background:var(--good-bg)}
+.opt.no{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.fb{border-radius:10px;padding:12px 14px;font-size:.95rem;display:flex;flex-direction:column;gap:6px}
+.fb.ok{background:var(--good-bg)}
+.fb.no{background:var(--bad-bg)}
+.fb b.lbl{font-weight:700}
+.fb.ok b.lbl{color:var(--good)} .fb.no b.lbl{color:var(--bad)}
+.enblock{display:inline-block;background:var(--blue);color:var(--blue-ink);border-radius:6px;padding:2px 8px;font-weight:700}
+.qnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* results */
+.grade{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.lv{width:112px;height:112px;border-radius:50%;border:4px solid var(--ink);display:grid;place-items:center;text-align:center;background:var(--card)}
+.lv b{font-family:var(--f-display);font-weight:400;font-size:2.4rem;line-height:1}
+.lv small{font-size:.72rem;font-weight:700;letter-spacing:.06em;color:var(--ink2)}
+.lvname{font-family:var(--f-display);font-size:1.9rem;line-height:1.15}
+.ladder{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.ladder div{font-size:.7rem;text-align:center;padding:6px 2px;border-radius:6px;background:var(--line);color:var(--ink2);line-height:1.25}
+.ladder div.on{background:var(--ink);color:var(--card);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.meter{display:flex;flex-direction:column;gap:4px;min-width:0}
+.meter .top{display:flex;justify-content:space-between;font-size:.9rem;gap:8px}
+.meter .top b{font-variant-numeric:tabular-nums}
+.meter .bar i.g{background:var(--good)} .meter .bar i.w{background:var(--warn)} .meter .bar i.b{background:var(--bad)}
+@media (max-width:560px){.stats{grid-template-columns:1fr}.grade{grid-template-columns:1fr;justify-items:start}}
+.map{display:flex;flex-direction:column;gap:12px}
+.mapsec{display:flex;flex-direction:column;gap:6px}
+.mapsec h4{margin:0;font-size:.85rem;color:var(--ink2)}
+.cells{display:flex;flex-wrap:wrap;gap:5px}
+.cell{min-width:40px;height:34px;padding:0 6px;border-radius:7px;display:grid;place-items:center;font-size:.78rem;font-weight:700;font-variant-numeric:tabular-nums;border:1.5px solid transparent;background:var(--line);color:var(--ink2)}
+.cell.g{background:var(--good-bg);color:var(--good);border-color:var(--good)}
+.cell.w{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+.cell.b{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.keys{display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--ink2)}
+.keys span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;background:var(--line)}
+.keys .g::before{background:var(--good)} .keys .w::before{background:var(--warn)} .keys .b::before{background:var(--bad)}
+
+/* Rx slip */
+.rx{background:var(--rx);border:1.5px solid var(--rx-line);border-radius:6px;padding:22px;display:flex;flex-direction:column;gap:16px;
+  background-image:repeating-linear-gradient(transparent 0 31px,color-mix(in srgb,var(--rx-line) 30%,transparent) 31px 32px)}
+.rx-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:10px;flex-wrap:wrap}
+.rx-head .sym{font-family:Georgia,"Times New Roman",serif;font-size:2.6rem;font-style:italic;line-height:1}
+.rx-who{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.92rem}
+.rx-who dt{color:var(--ink2)} .rx-who dd{margin:0;font-weight:700}
+.rx-who input{font:inherit;font-weight:700;border:0;border-bottom:1.5px solid var(--ink2);background:transparent;color:var(--ink);width:100%;max-width:200px;padding:0 2px}
+.dose{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.dose .no{font-family:var(--f-display);font-size:1.8rem;line-height:1;text-align:center}
+.dose .no small{display:block;font-family:var(--f-body);font-size:.62rem;font-weight:700;margin-top:4px;letter-spacing:.04em}
+.dose .body{display:flex;flex-direction:column;gap:6px;min-width:0}
+.dose .title{font-weight:700;font-size:1.08rem}
+.dose .pill{font-size:.72rem;font-weight:700;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:.15em}
+.pill.must{background:var(--bad-bg);color:var(--bad)} .pill.plus{background:var(--warn-bg);color:var(--warn)} .pill.keep{background:var(--good-bg);color:var(--good)}
+.dose ul{margin:0;padding-left:18px;font-size:.92rem}
+.dose a{color:var(--blue);font-weight:700}
+.rx-foot{border-top:1px dashed var(--rx-line);padding-top:12px;font-size:.9rem;display:flex;flex-direction:column;gap:6px}
+.review{display:flex;flex-direction:column;gap:10px}
+.rv{border-left:4px solid var(--bad);padding:6px 0 6px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.rv .k{font-weight:700}
+.rv .y{font-family:var(--f-hand);font-size:1.3rem;line-height:1.25}
+.rv .e{font-weight:700;color:var(--blue)}
+.rv .w{font-size:.82rem;color:var(--ink2)}
+details summary{cursor:pointer;font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--card);padding:10px 16px;border-radius:10px;font-size:.9rem;z-index:20}
+textarea.copybox{width:100%;min-height:160px;font:inherit;font-size:.85rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* ============================================================
+   영상 링크 설정 — 실제 유튜브 주소로 바꾸면 처방전 링크가 그 영상으로 연결됩니다.
+   비워 두면 영상 제목으로 유튜브 검색이 열립니다.
+   ============================================================ */
+const CHANNEL = "영디슨의 영어뇌 연구소";
+const VIDEO_URLS = { B1:"", B2:"", S1:"", S2:"", S3:"" };
+
+/* ---------- 질문 딱지 ---------- */
+const TAGS = {"뭐가":"--t-red","뭔데":"--t-orange","어때":"--t-yellow","뭐에게":"--t-green","뭘":"--t-blue","어떤":"--t-purple","왜":"--t-pink","어떻게":"--t-teal","어디":"--t-brown","언제":"--t-slate"};
+
+/* ---------- 구역 / 법칙 ---------- */
+const SECTIONS = [
+  {id:"B", name:"영한법 기본 · 7계명", short:"7계명", video:"B1"},
+  {id:"S1", name:"심화 시즌 1 · 법칙 1~13", short:"시즌 1", sub:"영어뇌 개조 공사 현장", video:"S1"},
+  {id:"S2", name:"심화 시즌 2 · 법칙 14~25", short:"시즌 2", sub:"영어뇌 조율실", video:"S2"},
+  {id:"S3", name:"심화 시즌 3 · 법칙 26~33 + 보강", short:"시즌 3", sub:"영어뇌 환승역", video:"S3"},
+];
+const ZONES = {
+  B:[{n:"7계명 1~4",laws:["B1","B2","B3","B4"]},{n:"7계명 5~7",laws:["B5","B6","B7"]}],
+  S1:[{n:"1구역 가지고 주고 받는 영어",laws:["1","2","3"]},{n:"2구역 물건과 그림의 영어",laws:["4","5","11"]},{n:"3구역 누구 쪽에서 보나",laws:["6","7","9"]},{n:"4구역 쉽고 거꾸로",laws:["8","10","12","13"]}],
+  S2:[{n:"1구역 주인공과 짧기",laws:["14","15","24"]},{n:"2구역 시간",laws:["16","17","18"]},{n:"3구역 마음",laws:["19","20","21"]},{n:"4구역 빈틈과 상태",laws:["22","23","25"]}],
+  S3:[{n:"1구역 주인공 갈아타기",laws:["26","27","28"]},{n:"2구역 큰 그릇과 다이어트",laws:["29-1","29-2","30"]},{n:"3구역 꾸밈말 변신",laws:["31","32","33"]},{n:"4구역 보강 네 개",laws:["R1","R4","R15","R10"]}],
+};
+const LAWS = {
+  B1:["B","주어의 법칙","사람(주인공)을 찾아라 — 우리말은 주어를 빼거나 상황을 주어로 쓰지만, 영어는 책임지는 주인공이 나온다"],
+  B2:["B","서술어의 법칙","기본 동사 5개로 천하통일 — 어려운 동사 대신 have · get · take · make · put과 be"],
+  B3:["B","구조의 법칙","부사+동사 → 형용사+명사 — ‘많이 아프다’를 ‘끔찍한 복통을 가지다’로"],
+  B4:["B","필수요소의 법칙","누구 것? 특정? 몇 개? — 명사 앞에 my · the · a를 챙기고 단수·복수를 밝힌다"],
+  B5:["B","표현의 법칙","유치원생도 알게 풀어라 — 딱 맞는 단어 대신 쉬운 우리말로 먼저 푼다"],
+  B6:["B","수식어 압축의 법칙","주인공 먼저, 꾸밈은 뒤에 — 꾸미는 말은 전치사로 줄여 뒤에 붙인다"],
+  B7:["B","부가어 압축의 법칙","접속사 대신 전치사로 퉁치기 — ‘~해서, ~하니까’를 because of · to · with 하나로"],
+  "1":["S1","있다는 가지다","있다 · 없다는 ‘가지고 있다’로, 수는 꼭 센다"],
+  "2":["S1","주고 · 취하고 · 얻는 동작","동작을 물건처럼 주고(give) · 취하고(take) · 얻는다(get)"],
+  "3":["S1","하다는 만들다","사귀다 · 정하다 · 하다는 ‘만들다’로"],
+  "4":["S1","물건이 주인공","물건이 사람을 데려가고 만든다"],
+  "5":["S1","상태는 위치 조각","곤란 · 위험 · 사랑 같은 상태는 ‘~ 안에’"],
+  "6":["S1","내 쪽에서 본 순서","‘먼저 가세요’ → 나는 당신 뒤에"],
+  "7":["S1","직접 했나, 시켰나","남이 해 준 일은 가졌다 + 물건 + 된"],
+  "8":["S1","어린이에게 설명하듯","어려운 말은 쉬운 우리말로 먼저 풀기 (출근 → 일하러 가다)"],
+  "9":["S1","사람 먼저, 부위는 뒤에","사람을 치고, 부위는 위치 조각으로"],
+  "10":["S1","부정과 긍정 뒤집기","‘잊지 마’ → 기억해"],
+  "11":["S1","어떻게는 동사, 결과는 방향","‘뛰어서 갔다’ → 뛰었다 + 방향 단어"],
+  "12":["S1","잘한다는 좋은 ○○","‘잘하다’ → 좋은 ~하는 사람"],
+  "13":["S1","묻는 말이 다르다","‘뭐라고’ → 어떻게 · 가리키는 말 바꾸기"],
+  "14":["S2","물건도 말하고 본다","안내문 · 책 · 영화관이 말하고(say) 담는다(hold)"],
+  "15":["S2","꾸밈은 명사 조각","‘조심해서’ → 조심과 함께 · ‘서둘러’ → 서두름 안에"],
+  "16":["S2","현재는 넓다","우리말 ‘해’ → 지금 하는 중 · 늘 한다"],
+  "17":["S2","했어는 세 갈래","했다 · 한 상태를 가진다 · 하는 중이었다"],
+  "18":["S2","미래는 세 얼굴","할게 · 할 거야 · 하기로 했어"],
+  "19":["S2","조동사는 마음 온도계","틀림없이(must) > 아마(should) > 혹시(might)"],
+  "20":["S2","존댓말은 거리","조동사를 한 칸 뒤로 = 한 걸음 멀리 = 공손"],
+  "21":["S2","가능성 손잡이","만약에: 일어날 일은 그대로, 상상은 한 칸 뒤로"],
+  "22":["S2","했다 → 되어 있다","우리말은 동작, 영어는 상태로"],
+  "23":["S2","빈자리 채우기","우리말은 빼고, 영어는 그렇게 · 아니기를 · 것 · 나도로 채운다"],
+  "24":["S2","길게를 짧게로 (압축하기)","‘~해서 · ~때문에’ 문장을 명사 조각 하나로"],
+  "25":["S2","동작 두 개를 한 줄로","큰 동작 + 어떻게 하면서"],
+  "26":["S3","사람이 주인공","‘시간 돼? · 정신없어’ → 사람을 맨 앞에 세운다"],
+  "27":["S3","너는 모두의 이름","주인공 없는 규칙 · 안내 → ‘너는’으로 세운다"],
+  "28":["S3","있다 · 간다 · 왔다는 이다 하나","간다 · 왔다 · 돌아온다 → ‘어디에 있다’ 하나로"],
+  "29-1":["S3","큰 그릇 동사 · 놓다","쓰다 · 끼다 · 입다 · 신다 → 위에 놓는다 (벗다는 가져가 뗀다)"],
+  "29-2":["S3","큰 그릇 동사 · 놀다","축구를 하다 · 가야금을 타다 · 바둑을 두다 → 논다 하나"],
+  "30":["S3","군더더기 빼기","‘결정을 내리다 · 청소를 하다’ → 동사 하나로 짧게"],
+  "31":["S3","꾸밈말을 동사로","‘혹시 · 우연히’ → 마침 되다(동사)"],
+  "32":["S3","꾸밈말을 ‘나는 ~’ 문장으로","‘분명히 · 아쉽게도’ → 나는 확신한다 · 나는 걱정이다"],
+  "33":["S3","동사를 방향 단어로","켜졌다 · 꺼졌다 · 끝났다 → 이다 + 방향 단어"],
+  R1:["S3","보강 1 · 몸 · 성격도 가진다","‘마음씨가 착하다’ → 따뜻한 마음을 가지고 있다"],
+  R4:["S3","보강 4 · 감정은 원인이 주인공","‘놀랐어’ → 그 원인이 나를 놀라게 했다"],
+  R15:["S3","보강 15 · 입은 · 낀은 함께","‘안경 낀 · 모자 쓴’ → 어떤 ~와 함께인"],
+  R10:["S3","보강 10 · 칭찬도 뒤집어서","‘꽤 괜찮네’ → 나쁘지 않은"],
+};
+function lawLabel(id){ const L=LAWS[id]; if(!L) return ""; if(id[0]==="B") return "7계명 "+id.slice(1)+" "+L[1]; if(id[0]==="R") return L[1]; return "법칙 "+id+" "+L[1]; }
+function lawShort(id){ if(id[0]==="B") return "계명"+id.slice(1); if(id[0]==="R") return "보강"+id.slice(1); return id; }
+
+/* ---------- 변환 문제: [id, 법칙들, 우리말, 영한어(/로 나눔, ^는 딱지 아님), 영어, [틀린 영어 2개]] ---------- */
+const ITEMS = [
+ // 7계명 한 장 요약
+ ["b01",["B1"],"(너) 머리 예쁜데?","나는 / 좋아한다 / 뭘 너의 헤어스타일을","I like your hairstyle.",["Your hair is pretty?","Hair is pretty to you."]],
+ ["b02",["B2"],"나 감기 걸렸어.","나는 / 가지고 있다 / 뭘 감기 하나를","I have a cold.",["I am a cold.","Cold hung on me."]],
+ ["b03",["B3"],"배가 많이 아파.","나는 / 가지고 있다 / 뭘 끔찍한 복통을","I have a terrible stomachache.",["My stomach is very sick.","Stomach very hurts."]],
+ ["b04",["B4"],"차 대놓고 올게.","나는 / 주차할 것이다 / 뭘 나의 차를","I will park my car.",["I will park car.","Car park and come."]],
+ ["b05",["B5"],"김 대리 오늘 외근이야.","그는 / 있다 / 어디 사무실 밖에 / 언제 오늘","He is out of the office today.",["He is external work today.","Mr. Kim does outside work job today."]],
+ ["b06",["B6"],"청바지 입은 저 소년","저 소년 / 어떤 청바지 안의","the boy in blue jeans",["the blue jeans wearing boy","that jeans wear boy"]],
+ ["b07",["B7"],"오랜만에 친구 만나서 기분 좋아.","나는 / 이다 / 어때 행복한 / 왜 보게 되어 뭘 나의 친구를 / 언제 오랜 시간 뒤에","I am happy to see my friend after a long time.",["Long time friend meet so feeling good.","I am happy because I long time see friend."]],
+ // 입으로 바꿔 보는 21문장
+ ["b08",["B1"],"이 집 음식 맛있다.","나는 / 아주 좋아한다 / 뭘 그 음식을 어떤 여기의","I love the food here.",["This house food is delicious.","Here food delicious is."]],
+ ["b09",["B1"],"이 노래 좋다.","나는 / 좋아한다 / 뭘 이 노래를","I like this song.",["This song is like.","This song good."]],
+ ["b10",["B1"],"밖에 비 온다.","그것은 / 비가 오고 있다 / 어디 밖에","It is raining outside.",["Outside rain comes.","Outside is rain coming."]],
+ ["b11",["B2"],"약 먹었어?","너는 / 취했니 / 뭘 너의 약을","Did you take your medicine?",["Did you eat medicine?","Medicine ate you?"]],
+ ["b12",["B2"],"샤워 좀 하고 올게.","나는 / 취할 것이다 / 뭘 샤워 한 번을","I will take a shower.",["I will do shower and come.","Shower do and come."]],
+ ["b13",["B2"],"버스 타고 왔어.","나는 / 탔다 / 뭘 버스 한 대를","I took a bus.",["I rode bus and came.","Bus ride came."]],
+ ["b14",["B3"],"어젯밤에 푹 잤어.","나는 / 가졌다 / 뭘 좋은 잠을 / 언제 어젯밤에","I had a good sleep last night.",["I slept deeply sleep last night.","Last night fully slept."]],
+ ["b15",["B3"],"그는 노래를 잘해.","그는 / 이다 / 뭔데 좋은 가수","He is a good singer.",["He does song well.","He good song."]],
+ ["b16",["B3"],"우리 어제 정말 즐거웠어.","우리는 / 가졌다 / 뭘 아주 좋은 시간을 / 언제 어제","We had a great time yesterday.",["We were really enjoyed yesterday.","Yesterday really fun was."]],
+ ["b17",["B4"],"숙제 다 했어?","너는 / 끝냈니 / 뭘 너의 숙제를","Did you finish your homework?",["Homework all did?","Did you finish homework all?"]],
+ ["b18",["B4"],"어제 친구 만났어.","나는 / 만났다 / 뭘 친구 한 명을 / 언제 어제","I met a friend yesterday.",["I met friend yesterday.","Yesterday friend met."]],
+ ["b19",["B4"],"나 고양이 두 마리 키워.","나는 / 가지고 있다 / 뭘 고양이 두 마리들을","I have two cats.",["I have two cat.","I raise cat two."]],
+ ["b20",["B5"],"나 이번 학기에 복학했어.","나는 / 돌아갔다 / 어디 학교로 / 언제 이번 학기에","I went back to school this semester.",["I re-entered study this semester.","I returned school this semester."]],
+ ["b21",["B5"],"그 사람 발이 넓어.","그는 / 안다 / 뭘 많은 사람들을","He knows many people.",["His feet are wide.","He has wide feet."]],
+ ["b22",["B5"],"나 요즘 다이어트 중이야.","나는 / 먹고 있다 / 어떻게 적게 / 언제 요즘","I am eating less these days.",["I am diet these days.","These days I diet am."]],
+ ["b23",["B6"],"청바지 입은 저 소년이 내 동생이야.","저 소년은 어떤 청바지 안의 / 이다 / 뭔데 나의 남동생","The boy in blue jeans is my brother.",["Blue jeans wearing that boy is my brother.","That jeans boy is brother."]],
+ ["b24",["B6"],"안경 쓴 여자가 우리 선생님이야.","그 여자는 어떤 안경과 함께인 / 이다 / 뭔데 나의 선생님","The woman with glasses is my teacher.",["Glasses wearing woman is our teacher.","The woman wear glasses is my teacher."]],
+ ["b25",["B6"],"창가에 앉은 남자 알아?","너는 / 아니 / 뭘 그 남자를 어떤 창문 옆의","Do you know the man by the window?",["Do you know window sitting man?","Window side sat man know?"]],
+ ["b26",["B7"],"바람이 불어서 추워.","그것은 / 이다 / 어때 추운 / 왜 그 바람 때문에","It is cold because of the wind.",["Wind blows so cold.","Because wind blowing, I cold."]],
+ ["b27",["B7"],"비 때문에 집에 있었어.","나는 / 머물렀다 / 어디 집에 / 왜 그 비 때문에","I stayed home because of the rain.",["Because rain, I was at house.","Rain because home stayed."]],
+ ["b28",["B7"],"밥 먹으려고 일찍 왔어.","나는 / 왔다 / 어떻게 일찍 / 왜 먹으려고 뭘 밥을","I came early to eat.",["For eating rice, I came early.","Rice eat early came."]],
+ // 심화 시즌 1
+ ["s101",["1"],"우리 집엔 방이 세 개 있어.","우리 집은 / 가지고 있다 / 뭘 세 개의 방들을","Our house has three rooms.",["In our house, room is three.","Our house has three room."]],
+ ["s102",["2"],"한번 봐 봐.","취해 / 뭘 한 번 보기를","Take a look.",["Once see see.","Look one time try."]],
+ ["s103",["3"],"새 친구 사귀었어.","나는 / 만들었다 / 뭘 새 친구 한 명을","I made a new friend.",["I dated a new friend.","I made new friend."]],
+ ["s104",["4"],"이 길로 가면 바다가 나와.","이 길은 / 데려간다 / 뭘 너를 / 어디 그 바다로","This road takes you to the sea.",["If you go this road, sea comes out.","This road go, the sea appears out."]],
+ ["s105",["5"],"나 지금 곤란해.","나는 / 이다 / 어디 곤란 안에 / 언제 지금","I'm in trouble now.",["I am difficult now.","I am trouble now."]],
+ ["s106",["11"],"그는 뛰어서 집에 갔어.","그는 / 뛰었다 / 어디 집으로","He ran home.",["He running went to home.","He ran and went home house."]],
+ ["s107",["6"],"먼저 가세요.","나는 / 갈게요 / 언제 당신 뒤에","After you.",["First you go.","Before me, go."]],
+ ["s108",["7"],"나 머리 염색했어. (가게에서)","나는 / 가졌다 / 뭘 나의 머리를 / 어떻게 염색된","I had my hair dyed.",["I hair dyed.","My hair did dye."]],
+ ["s109",["9"],"그녀가 내 어깨를 툭 쳤어.","그녀는 / 툭 쳤다 / 뭘 나를 / 어디 그 어깨 위에","She tapped me on the shoulder.",["She tapped my on shoulder.","Her tapped me shoulder."]],
+ ["s110",["8"],"나 오늘 출근 안 해.","나는 / 가지 않는다 / 어디 일하러 / 언제 오늘","I'm not going to work today.",["I don't attend company today.","I am not go office today."]],
+ ["s111",["10"],"잊지 말고 전화해.","기억해 / 뭘 전화하는 것을 / 뭘 나를","Remember to call me.",["Forget not, call me.","No forget calling."]],
+ ["s112",["12"],"그녀는 노래를 잘해.","그녀는 / 이다 / 뭔데 좋은 가수","She is a good singer.",["She does song well.","She sings song good."]],
+ ["s113",["13"],"그거 영어로 뭐라고 해?","^어떻게 / 말하니 / 너는 / 뭘 그것을 / 어떻게 영어로?","How do you say that in English?",["What do you say that in English?","That English what?"]],
+ ["s114",["4","2"],"비 덕분에 우리 오늘 쉬는 날이야. (섞인 문장)","그 비가 / 주었다 / 뭐에게 우리에게 / 뭘 쉬는 날 하나를 / 언제 오늘","The rain gave us a day off today.",["Thanks to rain, we are rest day today.","Because rain, today we rest day."]],
+ // 심화 시즌 2
+ ["s201",["14"],"안내문에 신발 벗으라고 쓰여 있어.","그 안내문은 / 말한다 / 뭘 벗는 것 / 뭘 너의 신발들을","The sign says to take off your shoes.",["In the sign, take off shoes is written.","The sign is written shoes off."]],
+ ["s202",["15"],"조심해서 다뤄.","다뤄 / 뭘 그것을 / 어떻게 조심과 함께","Handle it with care.",["Carefully handle.","Be careful and handle."]],
+ ["s203",["24"],"차가 막혀서 우리 늦었어.","우리는 / 이었다 / 어때 늦은 / 왜 그 차들의 흐름 때문에","We were late because of the traffic.",["Car blocked so we late.","Because cars were blocked, we were lated."]],
+ ["s204",["16"],"나 지금 숙제하는 중이야.","나는 / 하는 중이다 / 뭘 나의 숙제를 / 언제 지금","I'm doing my homework now.",["I am homework doing now.","I do homework middle now."]],
+ ["s205",["17"],"나 열쇠 잃어버렸어. (지금도 없음)","나는 / 잃어버린 상태를 가진다 / 뭘 나의 열쇠를","I've lost my key.",["I am lost my key.","I lost key."]],
+ ["s206",["18"],"내일 전화할게.","나는 / 줄게 / 뭐에게 너에게 / 뭘 전화 한 통을 / 언제 내일","I'll give you a call tomorrow.",["I'll phone give tomorrow.","Tomorrow I'll do phone."]],
+ ["s207",["19"],"내일 틀림없이 추울 거야.","그것은 / 틀림없이 이다 / 어때 추운 / 언제 내일","It must be cold tomorrow.",["Tomorrow must cold.","Tomorrow is surely cold will."]],
+ ["s208",["20"],"창문 좀 열어 주시겠어요?","할 수 있으실까요 / 당신은 / 여는 거 / 뭘 그 창문을?","Could you open the window?",["Window open give me?","You open window please will?"]],
+ ["s209",["21"],"내가 너라면 그거 산다.","언제 [만약 내가 이라면 뭔데 너], / 나는 / 살 텐데 / 뭘 그것을","If I were you, I'd buy it.",["If I am you, I buy it.","I am you if, buy that."]],
+ ["s210",["22"],"길이 막혀서 꼼짝 못 해.","나는 / 이다 / 어때 갇힌 / 어디 차들의 흐름 안에","I'm stuck in traffic.",["Road blocked, I can't moving.","I am sticking in road."]],
+ ["s211",["23"],"(내일 비 올까?) 그럴 것 같아.","나는 / 생각한다 / 뭘 그렇게","I think so.",["I think.","It seems like that will."]],
+ ["s212",["25"],"내 동생이 뛰어서 왔어.","내 동생은 / 왔다 / 어떻게 뛰면서","My brother came running.",["My brother came run.","My brother running and came."]],
+ ["s213",["22","20"],"길이 막혀서 늦을 것 같은데, 먼저 시작해 주실 수 있을까요? (섞인 문장)",null,"I'm stuck in traffic. Could you start without me?",["Road is blocked so I late. Start first give me?","I'm stuck in traffic. Please you start first me?"]],
+ // 심화 시즌 3
+ ["s301",["26"],"오늘 시간 돼?","너는 / 이니 / 어때 한가한 / 언제 오늘","Are you free today?",["Is time okay today?","Today time is?"]],
+ ["s302",["27"],"여기서는 사진 찍으면 안 돼요.","너는 / 찍을 수 없다 / 뭘 사진들을 / 어디 여기에서","You can't take pictures here.",["Here picture taking is not.","Here doesn't picture take."]],
+ ["s303",["28"],"금방 갈게.","나는 / 있을 것이다 / 어디 거기에 / 언제 곧","I'll be there soon.",["I'll going soon.","I'll go soon there to."]],
+ ["s304",["29-1"],"모자 써.","너는 / 놓아라 / 어디 위에 / 뭘 너의 모자를","Put on your hat.",["Write your hat.","Use hat."]],
+ ["s305",["29-2"],"우리는 토요일마다 축구를 해.","우리는 / 논다 / 뭘 축구를 / 언제 토요일마다","We play soccer on Saturdays.",["We do soccer every Saturday.","We soccer do Saturdays."]],
+ ["s306",["30"],"방 청소를 했어.","나는 / 청소했다 / 뭘 나의 방을","I cleaned my room.",["I did cleaning of room.","I did room clean."]],
+ ["s307",["31"],"혹시 그 사람 번호 알아?","너는 / 마침 되니 / 뭘 아는 것이 / 뭘 그의 번호를","Do you happen to know his number?",["Maybe you know that person number?","By chance do you know number?"]],
+ ["s308",["32"],"분명히 그가 이길 거야.","나는 / 확신한다 / 뭘 [그가 이길 것이다]","I'm sure he'll win.",["Surely he wins will.","Clearly he will winning."]],
+ ["s309",["33"],"불 켜져 있어.","그 불들은 / 이다 / 어때 켜진","The lights are on.",["Fire is turned.","The light is turning."]],
+ ["s310",["R1"],"걔 마음씨 착해.","그는 / 가지고 있다 / 뭘 따뜻한 마음을","He has a warm heart.",["His mind seed is kind.","His heart is good kind."]],
+ ["s311",["R4"],"그 소식에 깜짝 놀랐어.","그 소식이 / 놀라게 했다 / 뭘 나를","The news surprised me.",["I surprised at the news.","To the news I was surprise."]],
+ ["s312",["R15"],"안경 낀 그 남자 알아?","너는 / 아니 / 뭘 그 남자를 / 어떤 안경들과 함께인","Do you know the man with glasses?",["Do you know glasses wearing man?","You know the man wear glasses?"]],
+ ["s313",["R10"],"꽤 괜찮네.","그것은 / 이다 / 어때 나쁘지 않은","Not bad.",["Quite okay is.","Pretty fine it."]],
+ ["s314",["32","26"],"아쉽게도 오늘은 시간이 안 될 것 같아요. (섞인 문장)",null,"I'm afraid I'm not free today.",["Sadly today time is not.","Unfortunately, today time will not be."]],
+];
+const SEC_OF_ITEM = id => id.startsWith("b")?"B":id.startsWith("s1")?"S1":id.startsWith("s2")?"S2":"S3";
+
+/* ---------- 개념 문제: [id, 구역, 법칙(없으면 null), 질문, 정답, [오답들], 해설] ---------- */
+const CONCEPTS = [
+ ["c01","B",null,"영한법의 기본 원칙: 한국어를 영어로 ‘번역’하지 말고 ____하세요.","변환",["직역","암기","의역"],"먼저 영어 순서의 우리말(영한어)로 바꾼 뒤 영어로 옮기는 ‘변환’이에요."],
+ ["c02","B",null,"영한법으로 말할 때 거치는 순서는?","한국어 → 영한어 → 영어",["한국어 → 영어 → 영한어","영어 → 한국어 → 영한어","영한어 → 한국어 → 영어"],"한국어를 영어 순서의 우리말(영한어)로 바꾼 다음 영어 단어를 넣어요."],
+ ["c03","B",null,"다음 중 ‘질문 딱지 10개’에 들어가지 않는 것은?","누가",["뭐에게","어떤","언제"],"질문 딱지 10개: 뭐가 · 뭔데 · 어때 · 뭐에게 · 뭘 · 어떤 · 왜 · 어떻게 · 어디 · 언제"],
+ ["c04","B","B2","서술어의 법칙에서 말하는 기본 동사 5개가 아닌 것은?","do",["get","take","put"],"기본 동사 5개는 have · get · take · make · put, 그리고 be로 해결해요."],
+ ["c05","B","B4","필수요소의 법칙: 영어 명사 앞에서 꼭 챙겨야 하는 세 가지는?","누구 것(my) · 특정한 것(the) · 하나(a)",["주어 · 동사 · 목적어","시간 · 장소 · 이유","형용사 · 부사 · 전치사"],"‘누구 것? 특정? 몇 개?’ — 그리고 단수·복수를 밝혀요."],
+ ["c06","S1",null,"시즌 1 ‘쓰는 법’: 말하기는 처음부터 어떤 순서로?","주인공 → 서술어 → 질문 딱지",["질문 딱지 → 주인공 → 서술어","서술어 → 주인공 → 질문 딱지","주인공 → 질문 딱지 → 서술어"],"영작은 번역체 우리말을 자리별 법칙으로 고쳐 영한어로 → 영어 단어 넣기. 말하기는 처음부터 주인공 → 서술어 → 질문 딱지."],
+ ["c07","S2","17","‘~한 상태를 가진다’로 바꾸는 시제는?","현재완료 (I've lost my key.)",["현재진행 (I'm losing my key.)","단순과거 (I lost my key.)","미래 (I'll lose my key.)"],"나는 / 잃어버린 상태를 가진다 / 뭘 나의 열쇠를 → I've lost my key."],
+ ["c08","S2","19","조동사는 마음 온도계: 확신이 강한 순서로 맞게 놓은 것은?","must > should > might",["might > should > must","should > must > might","must > might > should"],"틀림없이(must) > 아마(should) > 혹시(might)"],
+ ["c09","S2","21","‘가능성 손잡이’: 상상하는 일(내가 너라면)은 동사를 어떻게?","한 칸 뒤로 (were, would)",["그대로 (am, will)","한 칸 앞으로","동사를 뺀다"],"일어날 일은 그대로, 상상은 한 칸 뒤로 → If I were you, I'd buy it."],
+ ["c10","S3","29-1","‘큰 그릇 동사 · 놓다’에서 ‘벗다’는 어떻게 생각하나?","가져가 뗀다 (take off)",["아래에 놓는다 (put down)","밖으로 논다 (play out)","뒤로 돌린다 (turn back)"],"쓰다 · 끼다 · 입다 · 신다는 위에 놓는다(put on), 벗다는 가져가 뗀다(take off)."],
+ ["c11","S3",null,"시즌 3 ‘환승 질문’에 없는 것은?","이 단어의 철자를 외웠나?",["주인공은 사람인가?","군더더기는 없나?","꾸밈말을 동사로 바꿀 수 있나?"],"우리말을 보면 먼저 묻기: 주인공은 사람인가? 군더더기는 없나? 꾸밈말을 동사로 바꿀 수 있나?"],
+ ["c12","S3",null,"세 시즌을 합친 영한법 심화 법칙은 모두 몇 개?","33개",["13개","25개","40개"],"시즌 1 뼈대(1~13) + 시즌 2 감각(14~25) + 시즌 3 환승(26~33) = 법칙 33개"],
+];
+
+/* ---------- 영상 (처방 대상) ---------- */
+const VIDEOS = [
+ {id:"B1",sec:"B",title:"영한법 기본 1부",sub:"7계명 1~4 · 주어 · 서술어 · 구조 · 필수요소",laws:["B1","B2","B3","B4"]},
+ {id:"B2",sec:"B",title:"영한법 기본 2부",sub:"7계명 5~7 · 표현 · 수식어 압축 · 부가어 압축",laws:["B5","B6","B7"]},
+ {id:"S1",sec:"S1",title:"영한법 심화 시즌 1",sub:"영어뇌 개조 공사 현장 · 법칙 1~13",laws:ZONES.S1.flatMap(z=>z.laws)},
+ {id:"S2",sec:"S2",title:"영한법 심화 시즌 2",sub:"영어뇌 조율실 · 법칙 14~25",laws:ZONES.S2.flatMap(z=>z.laws)},
+ {id:"S3",sec:"S3",title:"영한법 심화 시즌 3",sub:"영어뇌 환승역 · 법칙 26~33 + 보강 4",laws:ZONES.S3.flatMap(z=>z.laws)},
+];
+function videoUrl(v){ return VIDEO_URLS[v.id] || ("https://www.youtube.com/results?search_query="+encodeURIComponent(CHANNEL+" "+v.title)); }
+
+/* ---------- 등급 ---------- */
+const LEVELS = [
+ {min:0, n:"한국 뇌", d:"아직 우리말 순서대로 단어를 바꾸는 ‘번역’ 습관이 강해요. 7계명부터 차근차근 변환 회로를 깔면 가장 빨리 늘어요."},
+ {min:40,n:"변환 입문",d:"영한어가 무엇인지 감은 잡았어요. 주인공과 기본 동사를 먼저 세우는 습관이 붙으면 문장이 확 짧아져요."},
+ {min:60,n:"회로 연결 중",d:"뼈대 법칙이 많이 연결됐어요. 틀린 구역만 골라 들으면 다음 등급이 금방이에요."},
+ {min:75,n:"영어뇌 조율",d:"대부분의 문장을 영어 틀로 바꿀 수 있어요. 시간 · 마음 · 환승 법칙의 감각을 다듬을 차례예요."},
+ {min:90,n:"원어민 뇌",d:"영한법 33개 법칙이 거의 자동으로 돌아가요. 섞인 문장으로 속도를 올려 보세요."},
+];
+function levelOf(p){ let i=0; LEVELS.forEach((L,k)=>{ if(p>=L.min) i=k; }); return i; }
+
+/* ---------- 유틸 ---------- */
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function chunkHTML(c){
+  if(c.startsWith("^")) return esc(c.slice(1));
+  return c.split(" ").map(w=>TAGS[w]?`<span class="tag" style="background:var(${TAGS[w]})">${w}</span>`:esc(w)).join(" ");
+}
+function chunksOf(yh){ return yh.split(" / ").map(s=>s.trim()); }
+function store(k,v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k,JSON.stringify(v)); }catch(e){ return null; } }
+function unstore(k){ try{ localStorage.removeItem(k); }catch(e){} }
+function toast(t){ const el=$("#toast"); el.textContent=t; el.hidden=false; clearTimeout(toast._t); toast._t=setTimeout(()=>el.hidden=true,2200); }
+const pct = (a,b)=> b? Math.round(a/b*100) : null;
+
+/* ---------- 문제 만들기 ---------- */
+function makeQ(id){
+  if(id.startsWith("v:")){ const it=ITEMS.find(x=>x[0]===id.slice(2)); return {id,type:"conv",sec:SEC_OF_ITEM(it[0]),laws:it[1],ko:it[2],yh:it[3],en:it[4],wrong:it[5],max:it[3]?2:1}; }
+  if(id.startsWith("l:")){ const lid=id.slice(2); const L=LAWS[lid]; return {id,type:"law",sec:L[0],laws:[lid],max:1}; }
+  const c=CONCEPTS.find(x=>x[0]===id.slice(2)); return {id,type:"con",sec:c[1],laws:c[2]?[c[2]]:[],max:1,c};
+}
+function buildOrder(mode){
+  const secIds=SECTIONS.map(s=>s.id);
+  if(mode==="full"){
+    let out=[];
+    secIds.forEach(s=>{
+      const conv=ITEMS.filter(i=>SEC_OF_ITEM(i[0])===s).map(i=>"v:"+i[0]);
+      const law=Object.keys(LAWS).filter(k=>LAWS[k][0]===s).map(k=>"l:"+k);
+      const con=CONCEPTS.filter(c=>c[1]===s).map(c=>"c:"+c[0]);
+      out=out.concat(shuffle(conv.concat(law,con)));
+    });
+    return out;
+  }
+  const per={B:[6,2,2],S1:[4,2,1],S2:[4,2,1],S3:[4,2,0]};
+  let out=[];
+  secIds.forEach(s=>{
+    const [nc,nl,nk]=per[s];
+    const used=new Set(); const conv=[];
+    shuffle(ITEMS.filter(i=>SEC_OF_ITEM(i[0])===s && i[3])).forEach(i=>{ if(conv.length<nc && !used.has(i[1][0])){used.add(i[1][0]);conv.push("v:"+i[0]);} });
+    const law=shuffle(Object.keys(LAWS).filter(k=>LAWS[k][0]===s && !used.has(k))).slice(0,nl).map(k=>"l:"+k);
+    const con=shuffle(CONCEPTS.filter(c=>c[1]===s)).slice(0,nk).map(c=>"c:"+c[0]);
+    out=out.concat(shuffle(conv.concat(law,con)));
+  });
+  return out;
+}
+
+/* ---------- 상태 ---------- */
+let S = null; // {mode, order, idx, ans:{qid:{order:bool|null, en:bool, pick, arr}}}
+const KEY="yd-test-v1", RKEY="yd-result-v1";
+function save(){ store(KEY,S); }
+
+/* ---------- 홈 ---------- */
+function home(){
+  window.scrollTo(0,0);
+  const saved=store(KEY); const last=store(RKEY);
+  const nConv=ITEMS.length, nLaw=Object.keys(LAWS).length, nCon=CONCEPTS.length;
+  const fullCount=nConv+nLaw+nCon;
+  app.innerHTML=`
+  <header class="hero">
+    <span class="eyebrow">영디슨의 영어뇌 연구소 · 총영한법 테스트</span>
+    <h1>내 영어뇌는 <span class="mark">몇 단계</span>일까?</h1>
+    <p class="lead">우리말을 보고 영한어 덩어리를 영어 순서로 놓은 다음, 맞는 영어 문장을 고르세요. 결과에 따라 등급과 함께 <b>어떤 영상부터 볼지 적힌 개인 처방전</b>이 나와요.</p>
+    <div class="flow" aria-label="변환 순서"><span>한국어</span>→<span class="yh">영한어</span>→<span class="en">English</span></div>
+  </header>
+  ${saved&&saved.idx<saved.order.length?`<button class="mode resume" id="resume"><span class="eyebrow">이어서 풀기</span><span class="n">${saved.mode==="full"?"정밀 진단":"빠른 진단"} ${saved.idx}/${saved.order.length}</span><span class="muted">풀던 곳부터 계속해요.</span></button>`:""}
+  <section class="modes">
+    <button class="mode primary" id="mFull"><span class="eyebrow">정밀 진단 · 자료 전체</span><span class="n">${fullCount}문항</span><span class="muted">7계명 · 21문장 · 법칙 1~33 · 보강 4 · 섞인 문장까지 빠짐없이. 4교시로 나뉘고, 중간에 나가도 이어서 풀 수 있어요. 약 40분.</span></button>
+    <button class="mode" id="mQuick"><span class="eyebrow">빠른 진단</span><span class="n">30문항</span><span class="muted">구역마다 고르게 뽑아 약 10분. 등급과 처방전은 똑같이 나와요.</span></button>
+  </section>
+  ${last?`<button class="btn ghost" id="lastRx">지난 처방전 다시 보기 (${esc(last.date)})</button>`:""}
+  <section class="card">
+    <h3>시험 범위</h3>
+    <div class="cover">
+      <div><b>7계명</b><small>한 장 요약 + 입으로 바꿔 보는 21문장</small></div>
+      <div><b>시즌 1</b><small>법칙 1~13 · 개조 공사 현장</small></div>
+      <div><b>시즌 2</b><small>법칙 14~25 · 조율실</small></div>
+      <div><b>시즌 3</b><small>법칙 26~33 + 보강 4 · 환승역</small></div>
+    </div>
+    <p class="muted" style="font-size:.9rem">문제 종류: 영한어 덩어리 순서 맞히기 · 맞는 영어 고르기 · 법칙 핵심 한 줄 · 개념 확인</p>
+    <div class="legend" aria-label="질문 딱지 색">${Object.keys(TAGS).map(t=>`<span class="tag" style="background:var(${TAGS[t]})">${t}</span>`).join("")}</div>
+  </section>
+  <section class="card">
+    <span class="eyebrow">예시 문제</span>
+    <p class="ko">이 노래 좋다.</p>
+    <div class="answer-line">${chunksOf("나는 / 좋아한다 / 뭘 이 노래를").map(chunkHTML).join('<span class="sep">/</span>')}</div>
+    <p><span class="enblock">I like this song.</span></p>
+    <p class="muted" style="font-size:.9rem">7계명 1 · 주어의 법칙: 우리말엔 없는 주인공 ‘나는’을 세워요.</p>
+  </section>`;
+  $("#mFull").onclick=()=>start("full");
+  $("#mQuick").onclick=()=>start("quick");
+  if($("#resume")) $("#resume").onclick=()=>{ S=saved; question(); };
+  if($("#lastRx")) $("#lastRx").onclick=()=>{ S=last.S; result(true); };
+}
+function start(mode){ S={mode,order:buildOrder(mode),idx:0,ans:{}}; save(); question(); }
+
+/* ---------- 문제 화면 ---------- */
+function question(){
+  window.scrollTo(0,0);
+  if(S.idx>=S.order.length){ finish(); return; }
+  const q=makeQ(S.order[S.idx]);
+  const sec=SECTIONS.find(s=>s.id===q.sec);
+  const prevSec = S.idx>0 ? makeQ(S.order[S.idx-1]).sec : null;
+  if(S.mode==="full" && prevSec && prevSec!==q.sec && !S["break_"+q.sec]){ S["break_"+q.sec]=1; save(); stageBreak(prevSec,q.sec); return; }
+  const total=S.order.length;
+  const head=`<div class="qtop">
+    <div class="qmeta"><span>${esc(sec.name)}</span><span>${S.idx+1} / ${total}</span></div>
+    <div class="bar"><i style="width:${S.idx/total*100}%"></i></div>
+  </div>`;
+  if(q.type==="conv") convQ(q,head);
+  else if(q.type==="law") lawQ(q,head);
+  else conQ(q,head);
+}
+
+function nextBtnRow(){
+  return `<div class="qnav"><button class="btn ghost" id="quit">그만하고 홈으로</button><button class="btn" id="next" hidden>다음 문제</button></div>`;
+}
+function wireNav(){
+  $("#quit").onclick=()=>{ save(); home(); };
+  $("#next").onclick=()=>{ S.idx++; save(); question(); };
+}
+function showNext(){ const n=$("#next"); n.hidden=false; n.focus({preventScroll:true}); }
+
+function convQ(q,head){
+  const hasYh=!!q.yh;
+  const correct=hasYh?chunksOf(q.yh):[];
+  let pool=correct.map((c,i)=>({c,i}));
+  if(pool.length>1){ let tries=0; do{ pool=shuffle(pool); tries++; }while(pool.map(p=>p.i).join()===correct.map((_,i)=>i).join() && tries<20); }
+  const placed=[];
+  const opts=shuffle([q.en].concat(q.wrong));
+  const rec={order:null,en:null};
+  app.innerHTML=head+`
+  <section class="card">
+    <div class="row"><span class="chip">${q.laws.map(lawLabel).map(esc).join(" + ")}</span></div>
+    <p class="ko">${esc(q.ko)}</p>
+    ${hasYh?`<div class="step" id="st1">
+      <div class="step-h"><span class="num">1</span>영한어 덩어리를 영어 순서대로 눌러 놓으세요</div>
+      <div class="slots" id="slots"><span class="ph">여기에 순서대로 쌓여요</span></div>
+      <div class="pool" id="pool">${pool.map((p,k)=>`<button class="chunk" data-k="${k}">${chunkHTML(p.c)}</button>`).join("")}</div>
+      <div class="row"><button class="btn ghost" id="undo" disabled>한 칸 빼기</button><button class="btn" id="check1" disabled>순서 확인</button></div>
+      <div id="fb1"></div>
+    </div>`:""}
+    <div class="step" id="st2" ${hasYh?"hidden":""}>
+      <div class="step-h"><span class="num">${hasYh?2:1}</span>맞는 영어 문장을 고르세요</div>
+      <div class="opts">${opts.map((o,k)=>`<button class="opt en" data-k="${k}">${esc(o)}</button>`).join("")}</div>
+      <div id="fb2"></div>
+    </div>
+  </section>`+nextBtnRow();
+  wireNav();
+  if(hasYh){
+    const slots=$("#slots"), poolEl=$("#pool");
+    const draw=()=>{
+      slots.innerHTML = placed.length? placed.map(k=>`<button class="chunk placed" data-k="${k}">${chunkHTML(pool[k].c)}</button>`).join(""):`<span class="ph">여기에 순서대로 쌓여요</span>`;
+      poolEl.querySelectorAll(".chunk").forEach(b=>b.classList.toggle("used",placed.includes(+b.dataset.k)));
+      $("#undo").disabled=!placed.length || rec.order!==null;
+      $("#check1").disabled=placed.length!==pool.length || rec.order!==null;
+      slots.querySelectorAll(".chunk").forEach(b=>b.onclick=()=>{ if(rec.order!==null) return; placed.splice(placed.indexOf(+b.dataset.k),1); draw(); });
+    };
+    poolEl.querySelectorAll(".chunk").forEach(b=>b.onclick=()=>{ if(rec.order!==null) return; const k=+b.dataset.k; if(!placed.includes(k)){placed.push(k); draw();} });
+    $("#undo").onclick=()=>{ placed.pop(); draw(); };
+    $("#check1").onclick=()=>{
+      const got=placed.map(k=>pool[k].c), ok=got.join("|")===correct.join("|");
+      rec.order=ok; rec.arr=got;
+      slots.classList.add(ok?"ok":"no");
+      $("#fb1").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b class="lbl">${ok?"정답! 영어 순서로 잘 놓았어요.":"순서가 달라요. 영한어는 이렇게:"}</b>${ok?"":`<div class="answer-line">${correct.map(chunkHTML).join('<span class="sep">/</span>')}</div>`}</div>`;
+      draw();
+      $("#st2").hidden=false;
+      $("#st2").scrollIntoView({behavior:"smooth",block:"nearest"});
+    };
+    draw();
+  }
+  document.querySelectorAll("#st2 .opt").forEach(b=>b.onclick=()=>{
+    const pick=opts[+b.dataset.k], ok=pick===q.en;
+    rec.en=ok; rec.pick=pick;
+    document.querySelectorAll("#st2 .opt").forEach(x=>{ x.disabled=true; const t=opts[+x.dataset.k]; if(t===q.en) x.classList.add("ok"); else if(x===b) x.classList.add("no"); });
+    $("#fb2").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b class="lbl">${ok?"정답!":"아쉬워요."}</b><span>${hasYh?`<span class="answer-line">${correct.map(chunkHTML).join('<span class="sep">/</span>')}</span><br>`:""}<span class="enblock">${esc(q.en)}</span></span><span class="muted">${q.laws.map(l=>esc(lawLabel(l))+" — "+esc(LAWS[l][2])).join("<br>")}</span></div>`;
+    S.ans[q.id]=rec; save(); showNext();
+  });
+}
+
+function lawQ(q,head){
+  const lid=q.laws[0], L=LAWS[lid];
+  const others=shuffle(Object.keys(LAWS).filter(k=>LAWS[k][0]===q.sec && k!==lid)).slice(0,3);
+  const opts=shuffle([lid].concat(others));
+  app.innerHTML=head+`
+  <section class="card">
+    <div class="row"><span class="chip">법칙 핵심 한 줄</span></div>
+    <p class="ko">${esc(lawLabel(lid))}</p>
+    <p class="muted">이 법칙의 핵심 한 줄은 무엇일까요?</p>
+    <div class="opts">${opts.map(k=>`<button class="opt" data-k="${esc(k)}">${esc(LAWS[k][2])}</button>`).join("")}</div>
+    <div id="fb"></div>
+  </section>`+nextBtnRow();
+  wireNav();
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const ok=b.dataset.k===lid;
+    document.querySelectorAll(".opt").forEach(x=>{ x.disabled=true; if(x.dataset.k===lid) x.classList.add("ok"); else if(x===b) x.classList.add("no"); });
+    const ex=ITEMS.find(i=>i[1][0]===lid);
+    $("#fb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b class="lbl">${ok?"정답!":"아쉬워요."}</b>${ex?`<span>예) ${esc(ex[2])} → <span class="enblock">${esc(ex[4])}</span></span>`:""}</div>`;
+    S.ans[q.id]={ok,pick:b.dataset.k}; save(); showNext();
+  });
+}
+
+function conQ(q,head){
+  const c=q.c; const opts=shuffle([c[4]].concat(c[5]));
+  app.innerHTML=head+`
+  <section class="card">
+    <div class="row"><span class="chip">개념 확인${c[2]?" · "+esc(lawLabel(c[2])):""}</span></div>
+    <p class="ko">${esc(c[3])}</p>
+    <div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div>
+    <div id="fb"></div>
+  </section>`+nextBtnRow();
+  wireNav();
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const pick=opts[+b.dataset.k], ok=pick===c[4];
+    document.querySelectorAll(".opt").forEach(x=>{ x.disabled=true; if(opts[+x.dataset.k]===c[4]) x.classList.add("ok"); else if(x===b) x.classList.add("no"); });
+    $("#fb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b class="lbl">${ok?"정답!":"아쉬워요."}</b><span>${esc(c[6])}</span></div>`;
+    S.ans[q.id]={ok,pick}; save(); showNext();
+  });
+}
+
+function stageBreak(done,nextSec){
+  const t=tally(); const d=t.sec[done]; const p=pct(d.got,d.max);
+  const ns=SECTIONS.find(s=>s.id===nextSec);
+  app.innerHTML=`
+  <section class="card" style="align-items:flex-start">
+    <span class="eyebrow">${esc(SECTIONS.find(s=>s.id===done).name)} 끝</span>
+    <h2>이번 교시 점수 ${p}점</h2>
+    <div class="bar" style="width:100%"><i style="width:${p}%"></i></div>
+    <p class="muted">다음은 <b>${esc(ns.name)}</b>${ns.sub?" — "+esc(ns.sub):""}. 쉬었다 와도 이 자리부터 이어서 풀 수 있어요.</p>
+    <div class="row"><button class="btn" id="go">다음 교시 시작</button><button class="btn ghost" id="quit">홈으로</button></div>
+  </section>`;
+  $("#go").onclick=question;
+  $("#quit").onclick=home;
+}
+
+/* ---------- 채점 ---------- */
+function tally(st=S){
+  const sec={}; SECTIONS.forEach(s=>sec[s.id]={got:0,max:0});
+  const law={}; Object.keys(LAWS).forEach(k=>law[k]={got:0,max:0});
+  const skill={order:{got:0,max:0},en:{got:0,max:0},rule:{got:0,max:0}};
+  const wrong=[];
+  st.order.forEach(id=>{
+    const a=st.ans[id]; if(!a) return;
+    const q=makeQ(id); let got=0;
+    if(q.type==="conv"){
+      if(q.yh){ skill.order.max++; if(a.order){skill.order.got++;got++;} }
+      skill.en.max++; if(a.en){skill.en.got++;got++;}
+      if(got<q.max) wrong.push({q,a});
+    } else { skill.rule.max++; if(a.ok){skill.rule.got++;got=1;} else wrong.push({q,a}); }
+    sec[q.sec].got+=got; sec[q.sec].max+=q.max;
+    q.laws.forEach(l=>{ law[l].got+=got/q.laws.length; law[l].max+=q.max/q.laws.length; });
+  });
+  let got=0,max=0; Object.values(sec).forEach(s=>{got+=s.got;max+=s.max;});
+  return {sec,law,skill,wrong,got,max,p:pct(got,max)||0};
+}
+
+/* ---------- 처방 ---------- */
+function prescribe(t){
+  const lawP=k=>t.law[k].max? t.law[k].got/t.law[k].max : null;
+  const doses=[];
+  VIDEOS.forEach((v,order)=>{
+    const measured=v.laws.filter(k=>t.law[k].max>0);
+    const weak=measured.filter(k=>lawP(k)<1);
+    let g=0,m=0; measured.forEach(k=>{g+=t.law[k].got;m+=t.law[k].max;});
+    const sp=m? g/m*100 : null;
+    if(!weak.length) return;
+    const zones=ZONES[v.sec].filter(z=>!(v.sec==="B") || z.laws.some(l=>v.laws.includes(l)))
+      .filter(z=>z.laws.some(l=>v.laws.includes(l)))
+      .map(z=>({n:z.n,miss:z.laws.filter(l=>weak.includes(l)).length,laws:z.laws.filter(l=>weak.includes(l))}))
+      .filter(z=>z.miss).sort((a,b)=>b.miss-a.miss);
+    const wrongS=t.wrong.filter(w=>w.q.type==="conv" && w.q.laws.some(l=>v.laws.includes(l))).map(w=>w.q);
+    doses.push({v,order,sp:Math.round(sp),weak,zones,wrongS,kind: sp<70?"must":"plus"});
+  });
+  doses.sort((a,b)=> (a.kind===b.kind)? (a.kind==="must"? a.order-b.order : a.sp-b.sp) : (a.kind==="must"?-1:1));
+  return doses;
+}
+
+function finish(){
+  const t=tally();
+  const res={date:new Date().toLocaleDateString("ko-KR"),S};
+  store(RKEY,res); unstore(KEY);
+  result(false);
+}
+
+function cls(p){ return p===null?"":p>=80?"g":p>=50?"w":"b"; }
+
+function result(fromSaved){
+  window.scrollTo(0,0);
+  const t=tally(); const li=levelOf(t.p); const L=LEVELS[li];
+  const doses=prescribe(t);
+  const last=store(RKEY)||{date:new Date().toLocaleDateString("ko-KR")};
+  const nick=store("yd-nick")||"";
+  const sk=t.skill;
+  const skP={order:pct(sk.order.got,sk.order.max),en:pct(sk.en.got,sk.en.max),rule:pct(sk.rule.got,sk.rule.max)};
+  const tips=[];
+  if(skP.order!==null && skP.order<70) tips.push("<b>어순이 약해요.</b> 우리말을 보면 먼저 ‘주인공 → 서술어 → 질문 딱지’ 순서로 영한어를 소리 내어 말해 보세요.");
+  if(skP.en!==null && skP.en<70) tips.push("<b>영어 표현이 약해요.</b> 딱 맞는 단어 대신 have · get · take · make · put과 be로 해결하는 연습부터 하세요.");
+  if(skP.rule!==null && skP.rule<70) tips.push("<b>법칙 이름과 핵심이 헷갈려요.</b> ‘한눈에 보기’ 표의 핵심 한 줄을 하루 한 구역씩 소리 내어 읽어 보세요.");
+  const allMeasured = S.mode==="full";
+
+  const doseHTML = doses.length? doses.map((d,i)=>`
+    <div class="dose">
+      <div class="no">${i+1}<small>${d.kind==="must"?"먼저":"그다음"}</small></div>
+      <div class="body">
+        <div class="title">${esc(d.v.title)}<span class="pill ${d.kind}">${d.kind==="must"?"필수 처방":"보충 처방"} · ${d.sp}점</span></div>
+        <div class="muted" style="font-size:.9rem">${esc(d.v.sub)}</div>
+        <ul>
+          ${d.zones.length?`<li>집중해서 볼 부분: ${d.zones.map(z=>`<b>${esc(z.n)}</b>`).join(", ")}</li>`:""}
+          <li>다시 볼 법칙: ${d.weak.map(l=>esc(lawLabel(l))).join(" · ")}</li>
+          ${d.wrongS.length?`<li>영상 본 뒤 다시 말해 볼 문장: ${d.wrongS.slice(0,4).map(q=>"‘"+esc(q.ko.replace(/ \(섞인 문장\)/,""))+"’").join(", ")}${d.wrongS.length>4?` 외 ${d.wrongS.length-4}개`:""}</li>`:""}
+        </ul>
+        <a href="${videoUrl(d.v)}" target="_blank" rel="noopener">유튜브에서 「${esc(d.v.title)}」 보기 →</a>
+      </div>
+    </div>`).join("") : `
+    <div class="dose"><div class="no">1<small>유지</small></div><div class="body">
+      <div class="title">섞인 문장으로 속도 올리기<span class="pill keep">유지 처방</span></div>
+      <ul><li>틀린 법칙이 없어요. 시즌 3 영상의 섞인 문장을 멈추지 않고 바로 영어로 말해 보세요.</li><li>21문장을 3초 안에 영어로 말하기에 도전해 보세요.</li></ul>
+      <a href="${videoUrl(VIDEOS[4])}" target="_blank" rel="noopener">유튜브에서 「${esc(VIDEOS[4].title)}」 보기 →</a>
+    </div></div>`;
+
+  app.innerHTML=`
+  <header class="hero"><span class="eyebrow">${S.mode==="full"?"정밀 진단":"빠른 진단"} 결과 · ${esc(last.date)}</span><h1>나의 영어뇌 등급</h1></header>
+  <section class="card">
+    <div class="grade">
+      <div class="lv"><div><small>LEVEL</small><br><b>${li+1}</b></div></div>
+      <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+        <div class="lvname">${esc(L.n)}</div>
+        <div><b style="font-size:1.3rem;font-variant-numeric:tabular-nums">${t.p}점</b> <span class="muted">(${Math.round(t.got)} / ${t.max})</span></div>
+        <p>${esc(L.d)}</p>
+      </div>
+    </div>
+    <div class="ladder">${LEVELS.map((x,k)=>`<div class="${k===li?"on":""}">${k+1}단계<br>${esc(x.n)}<br>${x.min}+</div>`).join("")}</div>
+  </section>
+
+  <section class="card">
+    <h3>구역별 점수</h3>
+    <div class="stats">${SECTIONS.map(s=>{const d=t.sec[s.id];const p=pct(d.got,d.max);return `<div class="meter"><div class="top"><span>${esc(s.name)}</span><b>${p===null?"-":p+"점"}</b></div><div class="bar"><i class="${cls(p)}" style="width:${p||0}%"></i></div></div>`;}).join("")}</div>
+    <h3>능력별 점수</h3>
+    <div class="stats">
+      ${[["order","영한어 어순 (덩어리 순서)"],["en","영어 표현 (맞는 문장)"],["rule","법칙 이해 (핵심 한 줄 · 개념)"]].map(([k,n])=>`<div class="meter"><div class="top"><span>${n}</span><b>${skP[k]===null?"-":skP[k]+"점"}</b></div><div class="bar"><i class="${cls(skP[k])}" style="width:${skP[k]||0}%"></i></div></div>`).join("")}
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>영어뇌 지도 · 법칙별 정답률</h3>
+    <div class="keys"><span class="g">80% 이상</span><span class="w">50~79%</span><span class="b">50% 미만</span><span>${allMeasured?"":"이번에 안 나옴"}</span></div>
+    <div class="map">${SECTIONS.map(s=>`<div class="mapsec"><h4>${esc(s.short)}</h4><div class="cells">${Object.keys(LAWS).filter(k=>LAWS[k][0]===s.id).map(k=>{const l=t.law[k];const p=l.max?Math.round(l.got/l.max*100):null;return `<div class="cell ${cls(p)}" title="${esc(lawLabel(k))}${p===null?"":" · "+p+"%"}">${esc(lawShort(k))}</div>`;}).join("")}</div></div>`).join("")}</div>
+  </section>
+
+  <section class="rx" id="rx">
+    <div class="rx-head">
+      <div><span class="eyebrow">영디슨의 영어뇌 연구소</span><h2>영어뇌 처방전</h2></div>
+      <div class="sym" aria-hidden="true">Rx</div>
+    </div>
+    <dl class="rx-who">
+      <dt>이름</dt><dd><input id="nick" value="${esc(nick)}" placeholder="닉네임 쓰기" maxlength="20"></dd>
+      <dt>진단일</dt><dd>${esc(last.date)}</dd>
+      <dt>진단</dt><dd>${li+1}단계 ${esc(L.n)} · ${t.p}점</dd>
+    </dl>
+    <div><span class="eyebrow">이 순서대로 시청하세요</span></div>
+    ${doseHTML}
+    <div class="rx-foot">
+      <b>복용법</b>
+      <span>영상 한 편 → 틀린 문장 다시 말하기 → 하루 7문장. 가운데·오른쪽 칸을 종이로 가리고 한국어만 보고 ① 영한어로 말한 뒤 ② 영어로 말해 보세요.</span>
+      ${tips.map(x=>`<span>${x}</span>`).join("")}
+      <span class="muted">처방 영상을 다 본 뒤 다시 진단하면 등급 변화를 확인할 수 있어요.</span>
+    </div>
+  </section>
+  <div class="row"><button class="btn" id="copy">처방전 글로 복사</button><button class="btn ghost" id="again">다시 진단하기</button><button class="btn ghost" id="toHome">홈으로</button></div>
+  <div id="copyFallback"></div>
+
+  <section class="card">
+    <h3>틀린 문제 다시 보기 <span class="muted" style="font-family:var(--f-body);font-size:.9rem">${t.wrong.length}개</span></h3>
+    ${t.wrong.length?`<div class="review">${t.wrong.slice(0,6).map(w=>reviewHTML(w)).join("")}</div>${t.wrong.length>6?`<details><summary>나머지 ${t.wrong.length-6}개 펼치기</summary><div class="review" style="margin-top:10px">${t.wrong.slice(6).map(w=>reviewHTML(w)).join("")}</div></details>`:""}`:`<p class="muted">틀린 문제가 없어요.</p>`}
+  </section>`;
+  $("#nick").oninput=e=>store("yd-nick",e.target.value);
+  $("#again").onclick=home;
+  $("#toHome").onclick=home;
+  $("#copy").onclick=()=>{
+    const txt=rxText(t,li,doses,$("#nick").value,last.date);
+    const fallback=()=>{ $("#copyFallback").innerHTML=`<textarea class="copybox" id="cb" readonly>${esc(txt)}</textarea>`; const cb=$("#cb"); cb.focus(); cb.select(); toast("글을 길게 눌러 복사하세요"); };
+    try{ navigator.clipboard.writeText(txt).then(()=>toast("처방전을 복사했어요"),fallback); }catch(e){ fallback(); }
+  };
+}
+
+function reviewHTML(w){
+  const q=w.q;
+  if(q.type==="conv") return `<div class="rv"><span class="k">${esc(q.ko)}</span>${q.yh?`<span class="y">${chunksOf(q.yh).map(chunkHTML).join('<span class="sep"> / </span>')}</span>`:""}<span class="e">${esc(q.en)}</span><span class="w">${q.laws.map(lawLabel).map(esc).join(" + ")}${w.a.pick&&!w.a.en?" · 내가 고른 답: "+esc(w.a.pick):""}${w.a.order===false?" · 덩어리 순서 틀림":""}</span></div>`;
+  if(q.type==="law"){ const l=q.laws[0]; return `<div class="rv"><span class="k">${esc(lawLabel(l))}</span><span>${esc(LAWS[l][2])}</span><span class="w">법칙 핵심 한 줄</span></div>`; }
+  return `<div class="rv"><span class="k">${esc(q.c[3])}</span><span><b>${esc(q.c[4])}</b> — ${esc(q.c[6])}</span><span class="w">개념 확인 · 내가 고른 답: ${esc(w.a.pick)}</span></div>`;
+}
+
+function rxText(t,li,doses,nick,date){
+  const L=LEVELS[li];
+  let s=`[영디슨의 영어뇌 처방전]\n이름: ${nick||"-"} · 진단일: ${date}\n등급: ${li+1}단계 ${L.n} (${t.p}점)\n`;
+  s+=SECTIONS.map(x=>{const d=t.sec[x.id];const p=pct(d.got,d.max);return `- ${x.short}: ${p===null?"-":p+"점"}`;}).join("\n")+"\n\n시청 순서\n";
+  if(doses.length) doses.forEach((d,i)=>{ s+=`${i+1}. ${d.v.title} (${d.kind==="must"?"필수":"보충"})\n   집중: ${d.zones.map(z=>z.n).join(", ")||"-"}\n   법칙: ${d.weak.map(lawLabel).join(" · ")}\n   ${videoUrl(d.v)}\n`; });
+  else s+="1. 영한법 심화 시즌 3 섞인 문장으로 속도 올리기\n";
+  return s;
+}
+
+home();
+</script>
+
+</body></html>

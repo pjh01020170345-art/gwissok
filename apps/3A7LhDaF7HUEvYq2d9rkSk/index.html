@@ -1,0 +1,661 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>영디슨 질문법 훈련소</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&family=Nanum+Pen+Script&display=swap">
+<style>
+/* 전자칠판 한 장 — 위 상태줄(배터리) · 가운데 칠판 · 아래 질문 버튼 패드. 단일 다크 테마(칠판) */
+:root{
+  --bg:#0c1f17; --board:#13301f; --board2:#183a27; --grid:rgba(150,230,180,.07);
+  --line:#2b5a3f; --fg:#eefaf2; --dim:#a3c4b0; --chalk:#ffffff;
+  --blue:#74a7ff; --en:#a6f07a; --warn:#ff8a7a; --gold:#ffd166;
+  --short:#5cc8ff; --mid:#ffd43b; --long:#ff6b8a;
+  --f-disp:"Jua","Noto Sans KR",system-ui,sans-serif;
+  --f-body:"Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+  --f-pen:"Nanum Pen Script","Jua",cursive;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;align-items:center;gap:10px;padding-block:12px;border-bottom:1px solid var(--line)}
+header .logo{font-family:var(--f-disp);font-size:20px;letter-spacing:.5px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:none;border:0;text-align:left;padding:0}
+header .logo small{color:var(--dim);font-family:var(--f-body);font-size:12px;margin-left:6px}
+.bat{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bat .cell{width:34px;height:15px;border:2px solid var(--dim);border-radius:3px;position:relative;padding:1px}
+.bat .cell::after{content:"";position:absolute;right:-5px;top:3px;width:3px;height:5px;background:var(--dim);border-radius:0 1px 1px 0}
+.bat .fill{height:100%;background:var(--en);border-radius:1px;transition:width .4s}
+main{padding-top:16px;display:flex;flex-direction:column;gap:16px}
+.board{background:var(--board);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;border:1px solid var(--line);border-radius:14px;padding:18px}
+h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;text-wrap:balance;line-height:1.3}
+h1{font-size:26px} h2{font-size:21px} h3{font-size:17px}
+.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--dim)}
+.muted{color:var(--dim)}
+.btn{background:var(--board2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:500}
+.btn:hover{border-color:var(--blue)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#0b1426;font-weight:700}
+.btn.ghost{background:transparent}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sp{flex:1}
+/* home */
+.hero{display:flex;flex-direction:column;gap:10px}
+.hero .pen{font-family:var(--f-pen);font-size:26px;color:var(--gold);line-height:1.2}
+.chain{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.chain span{padding:3px 9px;border-radius:999px;border:1px dashed var(--line)}
+.lecs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lec{text-align:left;background:var(--board);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.lec:hover{border-color:var(--blue)}
+.lec .n{font-family:var(--f-disp);font-size:13px;color:var(--dim)}
+.lec .t{font-family:var(--f-disp);font-size:19px;line-height:1.3}
+.lec .qs{display:flex;flex-wrap:wrap;gap:4px}
+.cells{display:flex;gap:3px;flex-wrap:wrap}
+.cells i{width:14px;height:8px;border-radius:2px;background:var(--line)}
+.cells i.on{background:var(--en)}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tool{text-align:left;background:var(--board2);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.tool:hover{border-color:var(--gold)}
+.tool b{font-family:var(--f-disp);font-weight:400;font-size:17px}
+.tool span{font-size:12.5px;color:var(--dim)}
+/* chips */
+.q{display:inline-block;font-weight:700;font-size:12.5px;padding:1px 8px;border-radius:999px;border:1.5px solid currentColor;line-height:1.5;white-space:nowrap}
+.len{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;font-weight:700;color:#0b1426}
+.len.짧게{background:var(--short)} .len.중간{background:var(--mid)} .len.길게{background:var(--long)}
+/* lecture page */
+.sum{display:flex;flex-direction:column;gap:10px}
+.sum .ln{font-size:14.5px}
+.demo{display:grid;gap:6px;font-size:14px}
+.demo div{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.demo .e{color:var(--en);font-weight:500}
+.tbl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;align-items:center}
+.secs{display:flex;flex-direction:column;gap:8px}
+.sec{display:flex;align-items:center;gap:12px;text-align:left;background:var(--board);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.sec:hover{border-color:var(--blue)}
+.sec .no{font-family:var(--f-disp);color:var(--dim);width:22px;flex:none;text-align:center}
+.sec .tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sec .tt b{font-weight:500}
+.sec .st{font-size:12px;color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sec.done{border-color:rgba(166,240,122,.45)}
+.sec.done .st{color:var(--en)}
+.part{font-family:var(--f-disp);font-size:14px;color:var(--dim);padding-top:6px}
+/* item */
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--dim)}
+.gauge{display:flex;gap:3px;align-items:center}
+.gauge i{font-style:normal;font-size:11.5px;padding:2px 8px;border-radius:4px;background:var(--board2);color:var(--dim);border:1px solid var(--line)}
+.gauge i.on.짧게{background:var(--short);color:#0b1426;border-color:var(--short)}
+.gauge i.on.중간{background:var(--mid);color:#0b1426;border-color:var(--mid)}
+.gauge i.on.길게{background:var(--long);color:#0b1426;border-color:var(--long)}
+.ko{font-family:var(--f-disp);font-size:24px;line-height:1.35;margin:10px 0 4px}
+.step{font-size:13px;color:var(--gold);font-weight:500}
+.chunks{display:flex;flex-wrap:wrap;gap:8px 6px;align-items:flex-end;margin-top:12px}
+.ch{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.ch .slot{min-height:22px;display:flex;align-items:center}
+.ch .blank{display:inline-block;min-width:52px;height:22px;border:1.5px dashed var(--dim);border-radius:999px}
+.ch .blank.cur{border-color:var(--gold);animation:pulse 1s infinite}
+.ch .tx{padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:15.5px}
+.ch.fixed .tx{color:var(--blue);border-color:rgba(116,167,255,.35)}
+.ch.lit .tx{box-shadow:0 0 0 2px rgba(255,209,102,.6);background:rgba(255,209,102,.08)}
+.sep{color:var(--dim);align-self:flex-end;padding-bottom:6px}
+@keyframes pulse{50%{box-shadow:0 0 0 4px rgba(255,209,102,.25)}}
+.pad{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.pad .lab{font-size:12.5px;color:var(--dim)}
+.pad .keys{display:flex;flex-wrap:wrap;gap:6px}
+.qk{border:2px solid currentColor;background:rgba(255,255,255,.03);border-radius:10px;padding:8px 12px;font-weight:700;font-size:15px;min-width:64px}
+.qk.main{font-size:17px;padding:10px 16px;background:rgba(255,255,255,.07)}
+.qk:hover{background:rgba(255,255,255,.1)}
+.qk.bad{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.build{min-height:52px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px;border-radius:10px;border:1px dashed var(--line);background:rgba(0,0,0,.15);margin-top:10px}
+.build .w{color:var(--en);font-weight:500;font-size:17px}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tile{background:var(--board2);border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:16px;font-weight:500}
+.tile:hover{border-color:var(--en)}
+.tile.used{visibility:hidden}
+.tile.bad{animation:shake .35s;border-color:var(--warn)}
+.en{font-size:22px;color:var(--en);font-weight:700;line-height:1.35}
+.tip{display:flex;gap:10px;align-items:flex-start;background:rgba(255,209,102,.07);border:1px solid rgba(255,209,102,.3);border-radius:10px;padding:10px 12px;font-size:14.5px}
+.tip .who{font-family:var(--f-disp);color:var(--gold);white-space:nowrap}
+.result{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.fb{font-size:13.5px}
+.fb.ok{color:var(--en)} .fb.no{color:var(--warn)}
+.foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.prog{height:5px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:var(--gold);transition:width .3s}
+/* vote */
+.vote .sent{font-size:22px;color:var(--en);font-weight:700;margin:8px 0}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.opt{border:2px solid var(--line);border-radius:12px;padding:14px 8px;font-weight:700;font-size:17px;background:var(--board2)}
+.opt.right{border-color:var(--en);background:rgba(166,240,122,.15)}
+.opt.wrong{border-color:var(--warn);background:rgba(255,138,122,.12)}
+.bars{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+/* cards */
+.card{min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;border-radius:16px;border:1px solid var(--line);background:var(--board2);padding:24px 16px;width:100%}
+.card .k{font-family:var(--f-disp);font-size:26px}
+.card .e2{font-size:24px;color:var(--en);font-weight:700}
+.big{font-family:var(--f-disp);font-size:44px;color:var(--gold)}
+.batbig{display:flex;gap:4px;flex-wrap:wrap}
+.batbig i{width:26px;height:14px;border-radius:3px;background:var(--line)}
+.batbig i.on{background:var(--en)}
+.note{font-size:12.5px;color:var(--dim)}
+@media (max-width:560px){
+  .lecs{grid-template-columns:1fr}
+  .tools{grid-template-columns:1fr}
+  .ko{font-size:21px}
+  .en{font-size:19px}
+  .ch .tx{font-size:14.5px;padding:4px 8px}
+  .qk{min-width:56px;padding:8px 10px;font-size:14.5px}
+  .qk.main{font-size:16px}
+  header .logo small{display:none}
+  .board{padding:14px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+<header>
+  <button class="logo" id="logo" onclick="home()">영디슨 질문법 훈련소<small>질문만 던지면 영어 순서</small></button>
+  <div class="bat" title="섹션 완료 배터리"><span id="batn">0/25</span><div class="cell"><div class="fill" id="batf" style="width:0%"></div></div></div>
+</header>
+<main id="app"></main>
+</div>
+
+<script src="native-voice.js"></script>
+<script>
+/* ---------- 질문 색 · 아이콘 ---------- */
+const QC={'뭐가':'#74a7ff','뭔데':'#ff6b6b','어때':'#ffa94d','뭘':'#ffd43b','뭐에게':'#8ce99a','어떻게':'#66d9ef','어떤':'#f783ac','왜':'#da77f2','어디':'#20c997','언제':'#b197fc'};
+const QI={'왜':'⚡','어떻게':'🛠','어디':'📍','언제':'⏰'};
+const LENS=['짧게','중간','길게'];
+
+/* ---------- 강의 데이터 (대본 그대로) ----------
+   item: [우리말, 영한어(덩어리는 " / ", 질문은 (질문)), 영어, 영디슨 설명, (4강만) 답 길이]
+   vote: [영어, 묻는 것, 보기, 정답, 해설] */
+const L=[
+{id:1,title:'문장 맨 앞에서 「뭐가」 질문하기',short:'문장 맨 앞 · 뭐가',main:['뭐가'],qset:['뭐가','뭔데','어때','뭘','어떻게'],
+ sum:{lines:['문장 맨 앞의 질문은 딱 하나, <b>뭐가</b>. 뭐가의 답이 주어예요.','답의 길이는 글자 수가 아니라 <b>역할</b>로 정해요.','주어가 길면 <b>그것은(It)</b>으로 먼저 시작하고, 뭐가를 한 번 더 던져 진짜 주어를 뒤에 붙여요.'],
+  demo:[['짧게','명사 덩어리','This song is amazing.'],['중간','동사 덩어리','Singing this song is amazing.'],['길게','문장 덩어리','What you sang is amazing.']]},
+ secs:[
+ {t:'뭐가 + 명사 덩어리',len:'짧게',q:'뭐가',intro:'뭐가에 명사, 대명사, 명사 덩어리로 답하면 짧은 주어예요. 사람이나 물건에 이름을 붙이는 말이죠.',
+  items:[['내 동생이 이 케이크를 만들었어.','(뭐가) 내 동생이 / 만들었다 / (뭘) 이 케이크를.','My brother made this cake.','뭐가 만들었어? 내 동생이. 이름을 붙이는 명사 덩어리라 짧은 주어.'],
+  ['그 고양이는 우유를 좋아해.','(뭐가) 그 고양이는 / 좋아한다 / (뭘) 우유를.','The cat likes milk.','뭐가 좋아해? 그 고양이는. 짧은 주어.'],
+  ['그들은 정말 친절했어.','(뭐가) 그들은 / 이었다 / (어때) 정말 친절한.','They were really kind.','뭐가 친절했어? 그들은. 대명사 하나도 짧은 주어예요.'],
+  ['저 빨간 가방 네 거야?','이니 / (뭐가) 저 빨간 가방이 / (뭔데) 너의 것?','Is that red bag yours?','묻는 말이라 이니가 먼저. 뭐가? 저 빨간 가방이. 꾸밈말이 붙어도 명사 덩어리라 짧은 주어.']],
+  vote:['My sister is a nurse.','주어 My sister의 길이는?',LENS,'짧게','명사 덩어리니까 짧게.']},
+ {t:'뭐가 + 동사 덩어리',len:'중간',q:'뭐가',intro:'뭐가에 하는 것, 한 것처럼 동사 덩어리로 답하면 중간 주어예요. 설명하는 역할이라 글자가 짧아도 중간.',
+  items:[['일찍 일어나는 건 어려워.','(뭐가) 일어나는 것은 / (어떻게) 일찍 / 이다 / (어때) 어려운.','Getting up early is hard.','뭐가 어려워? 일어나는 것은, 어떻게? 일찍. 동사 덩어리라 중간 주어.'],
+  ['일기 쓰는 건 재밌어.','(뭐가) 쓰는 것은 / (뭘) 일기를 / 이다 / (어때) 재밌는.','Writing a diary is fun.','뭐가 재밌어? 쓰는 것은, 뭘? 일기를. 동사 덩어리 안에서도 질문이 이어져요.'],
+  ['너무 빨리 먹는 건 좋지 않아.','(뭐가) 먹는 것은 / (어떻게) 너무 빨리 / 이지 않다 / (어때) 좋은.',"Eating too fast isn't good.",'뭐가 안 좋아? 먹는 것은, 어떻게? 너무 빨리.'],
+  ['친절한 것이 그의 장점이야.','(뭐가) 친절한 것은 / 이다 / (뭔데) 그의 장점.','Being kind is his strength.','뭐가 장점이야? 친절한 것은. 상태를 동사 덩어리로 만든 것도 중간 주어.'],
+  ['그를 설득하는 건 쉽지 않았어.','(뭐가) 그것은 / 이지 않았다 / (어때) 쉬운 / (뭐가) 설득하는 것은 / (뭘) 그를.',"It wasn't easy to persuade him.",'주어가 길어지면 영어는 그것은(It)으로 짧게 시작하고, 진짜 주어를 뒤로 보내요. 그래서 뭐가 질문을 한 번 더 던집니다.']],
+  vote:['Reading books is fun.','주어 Reading books의 길이는?',LENS,'중간','동사 덩어리니까 중간.']},
+ {t:'뭐가 + 문장 덩어리',len:'길게',q:'뭐가',intro:'뭐가에 주어와 서술어가 있는 문장 하나로 답하면 긴 주어예요. 문장 앞에 꼬리표 하나를 붙여서 통째로 주어 자리에 넣어요.',
+  items:[['그가 한 말은 사실이 아니었어.','(뭐가) 그가 말한 것은 / 이지 않았다 / (어때) 사실인.',"What he said wasn't true.",'뭐가 사실이 아니었어? 그가 말한 것은. 그가 말했다는 문장이 통째로 주어 자리에. 긴 주어예요.'],
+  ['네가 고른 건 정말 예뻐.','(뭐가) 네가 고른 것은 / 이다 / (어때) 정말 예쁜.','What you chose is really pretty.','뭐가 예뻐? 네가 고른 것은. 문장 덩어리, 긴 주어.'],
+  ['그녀가 올지는 확실하지 않아.','(뭐가) 그녀가 올지는 / 이지 않다 / (어때) 확실한.',"Whether she will come isn't certain.",'뭐가 확실하지 않아? 그녀가 올지는. 올지 안 올지는 다른 꼬리표(Whether)를 붙여요.'],
+  ['그가 어떻게 이겼는지는 비밀이야.','(뭐가) 어떻게 그가 이겼는지는 / 이다 / (뭔데) 비밀.','How he won is a secret.','뭐가 비밀이야? 어떻게 그가 이겼는지는. 이 어떻게는 질문이 아니라 문장 덩어리 안의 단어예요.'],
+  ['그녀가 그 시험에 붙었다는 게 놀라웠어.','(뭐가) 그것은 / 이었다 / (어때) 놀라게 하는 / (뭐가) 그녀가 붙었다는 것은 / (뭘) 그 시험을.','It was surprising that she passed the test.','문장 덩어리 주어도 길면 그것은(It)으로 먼저 시작하고, 뭐가를 한 번 더 던져 뒤에 붙여요.']],
+  vote:['What she wants is a puppy.','주어 What she wants의 길이는?',LENS,'길게','주어와 서술어가 있는 문장 덩어리니까 길게.']}
+ ],
+ cards:[['내 동생이 (짧게)','My brother'],['일찍 일어나는 것은 (중간)','Getting up early'],['친절한 것은 (중간)','Being kind'],['그가 말한 것은 (길게)','What he said'],['그녀가 올지는 (길게)','Whether she will come'],['그를 설득하는 건 쉽지 않았어',"It wasn't easy to persuade him"]]},
+
+{id:2,title:'서술어 뒤에서 질문하기',short:'서술어 뒤 · 질문 5개',main:['뭔데','어때','뭘','뭐에게','어떻게'],qset:['뭔데','어때','뭘','뭐에게','어떻게'],
+ sum:{lines:['서술어가 무엇이냐에 따라 던질 질문이 정해져요.','답이 명사면 <b>짧게</b>, 상태 · 모습 · 동사 덩어리면 <b>중간</b>, 문장 하나면 <b>길게</b>.'],
+  tbl:[['이다 뒤','뭔데 · 어때'],['되다 뒤','어떻게'],['보인다 · 들린다 · 말한다 뒤','어떻게'],['하다 종류 뒤','뭘 · 뭐에게']],
+  demo:[['짧게','명사','내 꿈은 / 이다 / (뭔데) 가수.'],['중간','동사 덩어리','내 꿈은 / 이다 / (뭔데) 되는 것 / (어떻게) 가수.'],['길게','문장','내 꿈은 / 이다 / (뭔데) 내 노래가 사랑받는 것.']]},
+ secs:[
+ {t:'뭔데',len:'짧게',q:'뭔데',intro:'이다 뒤에서 주어가 무엇인지 묻는 질문이 뭔데예요. 답은 명사 하나, 이름을 붙이는 말이라 짧게.',
+  items:[['우리 삼촌은 소방관이다.','우리 삼촌은 / 이다 / (뭔데) 소방관.','My uncle is a firefighter.','삼촌이 뭔데? 소방관. 이다 뒤에 명사가 오면 뭔데 질문이에요.'],  ['이거 네 우산이야?','이니 / 이것은 / (뭔데) 너의 우산?','Is this your umbrella?','묻는 말이니 이니가 먼저. 이것은, 뭔데? 너의 우산.'],
+  ['우리 팀 주장은 민지가 아니야.','우리 팀의 주장은 / 아니다 / (뭔데) 민지.',"Our team captain isn't Minji.",'아니다 뒤에도 뭔데. 주장이 뭔데? 민지가 아니야.'],
+  ['우리 엄마는 선생님이야.','우리 엄마는 / 이다 / (뭔데) 선생님.','My mom is a teacher.','엄마가 뭔데? 선생님. 이다 뒤의 명사는 뭔데.']],
+  vote:['He is a nurse.','nurse 앞의 질문은?',['뭔데','어때','뭘'],'뭔데','이다 뒤의 명사는 뭔데.']},
+ {t:'뭘',len:'짧게',q:'뭘',intro:'하다 종류의 서술어 뒤에서 그 동작의 대상을 묻는 질문이 뭘이에요. 답이 명사나 대명사면 짧게.',
+  items:[['나는 매운 음식을 좋아한다.','나는 / 좋아한다 / (뭘) 매운 음식을.','I like spicy food.','좋아한다, 뭘? 매운 음식을.'],
+  ['너 내 메시지 읽었어?','했니 / 너는 / 읽는 거 / (뭘) 내 메시지를?','Did you read my message?','묻는 말이니 했니가 먼저. 읽었니, 뭘? 내 메시지를.'],
+  ['그녀는 새 노트북을 샀다.','그녀는 / 샀다 / (뭘) 새 노트북을.','She bought a new laptop.','샀다, 뭘? 새 노트북을.'],
+  ['우리는 그 답을 몰랐다.','우리는 / 알지 않았다 / (뭘) 그 답을.',"We didn't know the answer.",'몰랐다는 알지 않았다. 뭘? 그 답을.']],
+  vote:['I need water.','water 앞의 질문은?',['뭘','뭔데','뭐에게'],'뭘','필요하다, 뭘? 물을.']},
+ {t:'뭐에게',len:'짧게',q:'뭐에게',intro:'주다, 보여 주다, 사 주다처럼 누군가에게 건네는 서술어 뒤에는 뭐에게, 그다음 뭘. 둘 다 사람과 물건, 명사로 답하니까 짧게.',
+  items:[['아빠가 나한테 자전거를 사 주셨다.','나의 아빠는 / 사 주셨다 / (뭐에게) 나에게 / (뭘) 자전거를.','My dad bought me a bike.','사 주셨다, 뭐에게? 나에게. 뭘? 자전거를. 뭐에게가 먼저예요.'],
+  ['네 사진 좀 보여 줄래?','할 수 있니 / 너는 / 보여 주는 거 / (뭐에게) 나에게 / (뭘) 너의 사진들을?','Can you show me your pictures?','보여 주다, 뭐에게? 나에게. 뭘? 너의 사진들을.'],
+  ['선생님은 우리에게 어려운 질문을 하셨다.','선생님은 / 물으셨다 / (뭐에게) 우리에게 / (뭘) 어려운 질문을.','The teacher asked us a difficult question.','질문을 하다는 묻다. 뭐에게? 우리에게. 뭘? 어려운 질문을.'],
+  ['그는 그녀에게 꽃을 주지 않았다.','그는 / 주지 않았다 / (뭐에게) 그녀에게 / (뭘) 꽃들을.',"He didn't give her flowers.",'주지 않았다, 뭐에게? 그녀에게. 뭘? 꽃들을.']],
+  vote:['Mom sent me a letter.','me 앞의 질문은?',['뭘','뭐에게','어떻게'],'뭐에게','보냈다, 뭐에게? 나에게. 그다음 뭘.']},
+ {t:'어때',len:'중간',q:'어때',intro:'이다 뒤에서 주어가 어떤 상태인지 묻는 질문이 어때예요. 글자는 짧아도 주어를 설명하는 역할이라 중간 길이로 봅니다.',
+  items:[['그 수프는 너무 짰다.','그 수프는 / 이었다 / (어때) 너무 짠.','The soup was too salty.','수프가 어땠어? 너무 짠. 이다 뒤에 상태가 오면 어때.'],
+  ['그 영화 진짜 무서웠어?','이었니 / 그 영화는 / (어때) 정말 무서운?','Was the movie really scary?','묻는 말이니 이었니가 먼저. 영화가 어땠어? 정말 무서운.'],
+  ['우리 강아지는 아주 영리하다.','우리 강아지는 / 이다 / (어때) 아주 영리한.','My puppy is very smart.','강아지가 어때? 아주 영리한.'],
+  ['그 방은 깨끗하지 않았다.','그 방은 / 이지 않았다 / (어때) 깨끗한.',"The room wasn't clean.",'아니었다니까 이지 않았다. 방이 어땠어? 깨끗한 상태가 아니었다.']],
+  vote:['The test was easy.','easy 앞의 질문은?',['뭔데','어때','어떻게'],'어때','이다 뒤의 상태는 어때.']},
+ {t:'어떻게',len:'중간',q:'어떻게',intro:'보인다, 들린다, 냄새 난다, 말한다처럼 이다가 아닌 서술어 뒤에서 어떤 모습으로 그런지 묻는 질문이 어떻게예요. 이것도 중간 길이.',
+  items:[['너 피곤해 보여.','너는 / 보인다 / (어떻게) 피곤하게.','You look tired.','보인다, 어떻게? 피곤하게. 이다가 아니니까 어때가 아니라 어떻게.'],
+  ['그 계획 좋은데.','그 계획은 / 들린다 / (어떻게) 좋게.','That plan sounds good.','좋은데는 좋게 들린다. 들린다, 어떻게? 좋게.'],
+  ['이 빵 냄새 정말 좋다.','이 빵은 / 냄새 난다 / (어떻게) 정말 좋게.','This bread smells really good.','냄새가 좋다는 좋게 냄새 난다. 냄새 난다, 어떻게? 정말 좋게.'],
+  ['그는 아주 천천히 말한다.','그는 / 말한다 / (어떻게) 아주 천천히.','He speaks very slowly.','말한다, 어떻게? 아주 천천히.'],
+  ['그 아이는 훌륭한 요리사가 되었다.','그 아이는 / 되었다 / (어떻게) 훌륭한 요리사.','The kid became a great chef.','되었다, 어떻게? 훌륭한 요리사. 되다 뒤는 명사가 와도 어떻게.']],
+  vote:['She looks happy.','happy 앞의 질문은?',['어때','어떻게','뭘'],'어떻게','보인다 뒤는 어때가 아니라 어떻게.']},
+ {t:'뭔데 + 동사 덩어리',len:'중간',q:'뭔데',intro:'뭔데의 답이 하는 것, 되는 것 같은 동사 덩어리일 때도 있어요. 무언가를 설명하는 역할이라 중간 길이.',
+  items:[['내 취미는 사진 찍는 거야.','내 취미는 / 이다 / (뭔데) 찍는 것 / (뭘) 사진들을.','My hobby is taking pictures.','취미가 뭔데? 찍는 것. 뭘? 사진들을. 동사 덩어리 안에서 또 뭘이 이어져요.'],
+  ['그의 목표는 의사가 되는 것이다.','그의 목표는 / 이다 / (뭔데) 되는 것 / (어떻게) 의사.','His goal is to become a doctor.','목표가 뭔데? 되는 것. 되는 것 뒤에는 어떻게? 의사.'],
+  ['내 문제는 너무 많이 먹는 거야.','나의 문제는 / 이다 / (뭔데) 먹는 것 / (어떻게) 너무 많이.','My problem is eating too much.','문제가 뭔데? 먹는 것. 어떻게? 너무 많이.'],
+  ['가장 좋은 방법은 크게 따라 말하는 거예요.','가장 좋은 방법은 / 이다 / (뭔데) 따라 말하는 것 / (어떻게) 크게.','The best way is to repeat out loud.','방법이 뭔데? 따라 말하는 것. 어떻게? 크게.']],
+  vote:['My job is teaching kids.','teaching 앞의 질문은?',['뭔데','뭘','어떻게'],'뭔데','이다 뒤니까 동사 덩어리라도 뭔데.']},
+ {t:'뭘 + 동사 덩어리',len:'중간',q:'뭘',intro:'뭘의 답도 동사 덩어리가 될 수 있어요. 하는 것을, 하기를.',
+  items:[['그녀는 춤추는 걸 즐긴다.','그녀는 / 즐긴다 / (뭘) 춤추는 것을.','She enjoys dancing.','즐긴다, 뭘? 춤추는 것을.'],
+  ['나 그 영화 보고 싶어.','나는 / 원한다 / (뭘) 보는 것을 / (뭘) 그 영화를.','I want to see the movie.','원한다, 뭘? 보는 것을. 뭘? 그 영화를.'],
+  ['너 문 잠그는 거 잊었어?','했니 / 너는 / 잊는 거 / (뭘) 잠그는 것을 / (뭘) 그 문을?','Did you forget to lock the door?','잊었니, 뭘? 잠그는 것을. 뭘? 그 문을.'],
+  ['그는 거짓말하는 걸 그만뒀다.','그는 / 멈췄다 / (뭘) 거짓말하는 것을.','He stopped lying.','멈췄다, 뭘? 거짓말하는 것을.'],
+  ['나는 그가 기타 치는 걸 들었다.','나는 / 들었다 / (뭘) 그를 / (뭘) 치는 것을 / (뭘) 기타를.','I heard him play the guitar.','들었다, 뭘? 그를. 뭘? 치는 것을. 뭘? 기타를.']],
+  vote:['I hope to win.','to win 앞의 질문은?',['뭔데','뭘','뭐에게'],'뭘','바란다, 뭘? 이기는 것을.']},
+ {t:'뭐에게 + 뭘',len:'중간',q:'뭐에게',intro:'말하다, 부탁하다, 원하다, 허락하다 뒤에는 뭐에게로 사람을 먼저 말하고, 뭘로 그 사람이 할 일을 동사 덩어리로 말해요.',
+  items:[['나는 지수에게 창문을 닫아 달라고 부탁했다.','나는 / 부탁했다 / (뭐에게) 지수에게 / (뭘) 닫는 것을 / (뭘) 그 창문을.','I asked Jisu to close the window.','부탁했다, 뭐에게? 지수에게. 뭘? 닫는 것을. 뭘? 그 창문을.'],
+  ['선생님이 우리한테 조용히 하라고 하셨다.','선생님은 / 말씀하셨다 / (뭐에게) 우리에게 / (뭘) 조용하라고.','The teacher told us to be quiet.','말씀하셨다, 뭐에게? 우리에게. 뭘? 조용하라고.'],
+  ['너는 내가 노래하길 원해?','하니 / 너는 / 원하는 거 / (뭐에게) 나에게 / (뭘) 노래하는 것을?','Do you want me to sing?','원하니, 뭐에게? 나에게. 뭘? 노래하는 것을.'],
+  ['엄마가 나한테 채소를 먹으라고 하셨다.','나의 엄마는 / 말씀하셨다 / (뭐에게) 나에게 / (뭘) 먹으라고 / (뭘) 채소들을.','My mom told me to eat vegetables.','말씀하셨다, 뭐에게? 나에게. 뭘? 먹으라고. 뭘? 채소들을.'],
+  ['엄마는 내가 게임하는 걸 허락하지 않으셨다.','나의 엄마는 / 허락하지 않으셨다 / (뭐에게) 나에게 / (뭘) 게임하는 걸.',"My mom didn't let me play games.",'허락하지 않으셨다, 뭐에게? 나에게. 뭘? 게임하는 걸.']],
+  vote:['He told me to wait.','me 앞의 질문은?',['뭐에게','뭘','어떻게'],'뭐에게','말했다, 뭐에게? 나에게.']},
+ {t:'뭘 + 어떻게',len:'중간',q:'뭘',intro:'만들다, 두다, 유지하다 뒤에는 뭘로 대상을 말하고, 어떻게로 그 대상이 어떤 모습인지 말해요.',
+  items:[['그 노래는 나를 행복하게 만든다.','그 노래는 / 만든다 / (뭘) 나를 / (어떻게) 행복하게.','The song makes me happy.','만든다, 뭘? 나를. 어떻게? 행복하게.'],
+  ['문 열어 놓지 마.','두지 마라 / (뭘) 그 문을 / (어떻게) 열린 채로.',"Don't leave the door open.",'두지 마라, 뭘? 그 문을. 어떻게? 열린 채로.'],
+  ['그 영화는 나를 슬프게 만들었어.','그 영화는 / 만들었다 / (뭘) 나를 / (어떻게) 슬프게.','The movie made me sad.','만들었다, 뭘? 나를. 어떻게? 슬프게.'],
+  ['방을 깨끗하게 유지해.','유지해라 / (뭘) 그 방을 / (어떻게) 깨끗하게.','Keep the room clean.','유지해라, 뭘? 그 방을. 어떻게? 깨끗하게.']],
+  vote:['Keep the food cold.','cold 앞의 질문은?',['어때','어떻게','뭔데'],'어떻게','유지해라, 뭘? 음식을. 어떻게? 차갑게.']},
+ {t:'뭔데 + 문장 덩어리',len:'길게',q:'뭔데',intro:'뭔데의 답이 아예 문장 하나일 때가 있어요. 영어는 앞에 꼬리표 하나를 붙여서 문장을 통째로 넣어요.',
+  items:[['내 소원은 우리 가족이 건강한 거야.','내 소원은 / 이다 / (뭔데) 우리 가족이 건강하다는 것.','My wish is that my family is healthy.','소원이 뭔데? 우리 가족이 건강하다는 것. 문장이 통째로 뭔데 자리에 들어갔어요.'],
+  ['문제는 우리가 시간이 부족하다는 거야.','문제는 / 이다 / (뭔데) 우리가 가지지 않는다는 것 / (뭘) 충분한 시간을.',"The problem is that we don't have enough time.",'문제가 뭔데? 우리가 가지지 않는다는 것. 뭘? 충분한 시간을.'],
+  ['그의 질문은 내가 그를 믿느냐는 거였다.','그의 질문은 / 이었다 / (뭔데) 내가 믿는지 / (뭘) 그를.','His question was whether I trusted him.','질문이 뭔데? 내가 믿는지. 믿는지 아닌지는 다른 꼬리표(whether)를 붙여요.'],
+  ['사실은 그가 답을 몰랐다는 거야.','진실은 / 이다 / (뭔데) 그가 알지 않았다는 것 / (뭘) 그 답을.',"The truth is that he didn't know the answer.",'진실이 뭔데? 그가 알지 않았다는 것. 뭘? 그 답을.']],
+  vote:['The truth is that I was scared.','that 앞의 질문은?',['뭔데','뭘','어때'],'뭔데','이다 뒤에 문장 덩어리, 그래도 뭔데.']},
+ {t:'뭘 + 문장 덩어리',len:'길게',q:'뭘',intro:'뭘의 답도 문장 덩어리가 될 수 있어요. 생각한다, 안다, 궁금하다, 믿다 뒤에 문장이 통째로 들어가요.',
+  items:[['나는 그녀가 옳다고 생각해.','나는 / 생각한다 / (뭘) 그녀가 옳다고.','I think that she is right.','생각한다, 뭘? 그녀가 옳다고. 문장이 통째로 뭘 자리에.'],
+  ['너 그가 뭘 원하는지 알아?','하니 / 너는 / 아는 거 / (뭘) 무엇을 그가 원하는지?','Do you know what he wants?','아니, 뭘? 무엇을 그가 원하는지. 묻는 말이 문장 덩어리 안에 들어가면 순서가 평서문처럼 돼요.'],
+  ['이 약이 효과가 있을지 궁금해.','나는 / 궁금하다 / (뭘) 이 약이 효과가 있을지.','I wonder if this medicine will work.','궁금하다, 뭘? 이 약이 효과가 있을지.'],
+  ['우리는 그가 한 말을 믿을 수 없었다.','우리는 / 믿을 수 없었다 / (뭘) 그가 말한 것을.',"We couldn't believe what he said.",'믿을 수 없었다, 뭘? 그가 말한 것을.']],
+  vote:['I know that he is busy.','that 앞의 질문은?',['뭔데','뭐에게','뭘'],'뭘','안다, 뭘? 그가 바쁘다는 것을.']}
+ ],
+ cards:[['소방관이다','is a firefighter'],['매운 음식을 좋아해','like spicy food'],['나한테 자전거를 사 줬어','bought me a bike'],['너무 짠','too salty'],['피곤해 보여','look tired'],['사진 찍는 거','taking pictures'],['지수에게 닫아 달라고','asked Jisu to close'],['나를 행복하게','make me happy'],['그녀가 옳다고 생각해','think that she is right'],['그가 뭘 원하는지','what he wants']]},
+
+{id:3,title:'명사 뒤에서 「어떤」 질문하기',short:'명사 뒤 · 어떤',main:['어떤'],qset:['어떤','뭔데','어때','뭘','뭐에게','어떻게'],
+ sum:{lines:['우리말은 꾸밈말이 명사 <b>앞</b>, 영어는 명사를 먼저 말하고 <b>어떤?</b> 하고 꼬리를 <b>뒤</b>에 붙여요.','우리말 [그 상자 안의] 쿠키 → 영어 순서 쿠키 / (어떤) 그 상자 안의 = <span class="e">the cookie in the box</span>'],
+  demo:[['짧게','전치사 + 명사','a book on the desk'],['중간','할 · 하고 있는 · 된','a book to read · a girl reading · a book written in English'],['길게','문장','a book that I wrote']]},
+ secs:[
+ {t:'어떤 + 전치사 덩어리',len:'짧게',q:'어떤',intro:'명사 뒤에 의, 안의, 가진, 위한처럼 전치사와 명사 하나를 붙이면 짧은 꼬리예요.',
+  items:[['그 상자 안의 쿠키는 내 거야.','그 쿠키는 / (어떤) 그 상자 안의 / 이다 / (뭔데) 나의 것.','The cookie in the box is mine.','우리말은 그 상자 안의 쿠키, 꾸밈말이 앞이죠. 영어는 쿠키를 먼저 말하고, 어떤? 그 상자 안의. 꼬리를 뒤에 붙여요.'],
+  ['그 책의 표지는 파란색이야.','그 표지는 / (어떤) 그 책의 / 이다 / (어때) 파란.','The cover of the book is blue.','표지가 먼저, 어떤? 그 책의.'],
+  ['나는 정원이 있는 집을 원해.','나는 / 원한다 / (뭘) 집을 / (어떤) 정원을 가진.','I want a house with a garden.','집을 원한다, 어떤 집? 정원을 가진. 목적어 뒤에도 어떤을 던져요.'],
+  ['엄마 드릴 꽃 샀어?','했니 / 너는 / 사는 거 / (뭘) 꽃들을 / (어떤) 엄마를 위한?','Did you buy flowers for Mom?','꽃을 샀니, 어떤 꽃? 엄마를 위한.']],
+  vote:['the girl with long hair','with long hair의 길이는?',LENS,'짧게','전치사와 명사 하나, 짧은 꼬리.']},
+ {t:'어떤 + 할',len:'중간',q:'어떤',intro:'읽을, 마실, 도와줄처럼 앞으로 할 일을 붙이면 동사 덩어리 꼬리예요. 설명하는 역할이라 중간.',
+  items:[['나는 읽을 책이 필요해.','나는 / 필요하다 / (뭘) 책이 / (어떤) 읽을.','I need a book to read.','책이 필요해, 어떤 책? 읽을. 영어는 할 일을 꼬리로 붙여요.'],
+  ['그녀는 자기를 도와줄 친구가 없었어.','그녀는 / 가지지 않았다 / (뭘) 친구를 / (어떤) 도와줄 / (뭘) 그녀를.',"She didn't have a friend to help her.",'친구가 없었다, 어떤 친구? 도와줄. 뭘? 그녀를.'],
+  ['마실 물 좀 있어?','하니 / 너는 / 가지는 거 / (뭘) 물을 / (어떤) 마실?','Do you have any water to drink?','물 있니, 어떤 물? 마실.'],
+  ['그 영화 보려던 계획은 취소됐어.','그 계획은 / (어떤) 보려는 / (뭘) 그 영화를 / 이었다 / (어때) 취소된.','The plan to see the movie was canceled.','계획이 먼저, 어떤? 보려는. 뭘? 그 영화를. 주어 뒤에 꼬리가 붙었어요.']],
+  vote:['a chair to sit on','to sit on의 길이는?',LENS,'중간','앞으로 할 일, 동사 덩어리 꼬리라 중간.']},
+ {t:'어떤 + 하고 있는',len:'중간',q:'어떤',intro:'지금 하고 있는 모습을 붙이는 꼬리. 치고 있는, 읽고 있는. 이것도 동사 덩어리라 중간이에요.',
+  items:[['기타 치고 있는 저 남자가 우리 형이야.','저 남자는 / (어떤) 치고 있는 / (뭘) 기타를 / 이다 / (뭔데) 우리 형.','The man playing the guitar is my brother.','저 남자, 어떤? 치고 있는. 뭘? 기타를. 그다음에 이다.'],
+  ['나는 책을 읽고 있는 소녀를 봤어.','나는 / 봤다 / (뭘) 한 소녀를 / (어떤) 읽고 있는 / (뭘) 책을.','I saw a girl reading a book.','소녀를 봤다, 어떤 소녀? 읽고 있는. 뭘? 책을.'],
+  ['손 흔들고 있는 저 남자아이 알아?','하니 / 너는 / 아는 거 / (뭘) 저 남자아이를 / (어떤) 흔들고 있는 / (뭘) 그의 손을?','Do you know that boy waving his hand?','저 남자아이를 아니, 어떤? 흔들고 있는.'],
+  ['커피 마시고 있는 그 여자분이 우리 선생님이야.','그 여자는 / (어떤) 마시고 있는 / (뭘) 커피를 / 이다 / (뭔데) 우리 선생님.','The woman drinking coffee is our teacher.','그 여자, 어떤? 마시고 있는. 뭘? 커피를.']],
+  vote:['the boy wearing glasses','wearing glasses의 길이는?',LENS,'중간','하고 있는 모습, 동사 덩어리라 중간.']},
+ {t:'어떤 + 된',len:'중간',q:'어떤',intro:'당한 상태를 붙이는 꼬리. 쓰인, 덮인, 이름 붙여진. 동사 덩어리라 역시 중간.',
+  items:[['나는 미나라는 이름의 고양이를 키워.','나는 / 가진다 / (뭘) 고양이를 / (어떤) 이름 불려진 / (뭔데) 미나.','I have a cat named Mina.','고양이를 가진다, 어떤 고양이? 이름이 미나라고 불려진.'],
+  ['이건 아이들을 위해 쓰인 책이야.','이것은 / 이다 / (뭔데) 한 책 / (어떤) 쓰인 / (어떻게) 아이들을 위해.','This is a book written for children.','책이야, 어떤 책? 쓰인. 어떻게? 아이들을 위해.'],
+  ['우리는 잔디로 덮인 언덕을 올랐어.','우리는 / 올랐다 / (뭘) 한 언덕을 / (어떤) 덮인 / (어떻게) 잔디로.','We climbed a hill covered with grass.','언덕을 올랐다, 어떤 언덕? 덮인. 어떻게? 잔디로.'],
+  ['영어로 쓰인 그 메시지 이해했어?','했니 / 너는 / 이해하는 거 / (뭘) 그 메시지를 / (어떤) 쓰인 / (어떻게) 영어로?','Did you understand the message written in English?','메시지를 이해했니, 어떤? 쓰인. 어떻게? 영어로.']],
+  vote:['a car made in Korea','made in Korea의 길이는?',LENS,'중간','된 상태, 동사 덩어리라 중간.']},
+ {t:'어떤 + 문장 (사람 · 물건)',len:'길게',q:'어떤',intro:'꼬리 안에 주어와 서술어가 있는 문장이 통째로 들어가요. 영어는 꼬리표(that · who) 하나를 붙여서 문장을 명사 뒤에 넣어요.',
+  items:[['내가 좋아하는 가수가 콘서트를 해.','그 가수는 / (어떤) 내가 좋아하는 / 연다 / (뭘) 콘서트를.','The singer that I like is having a concert.','가수, 어떤 가수? 내가 좋아하는. 내가 좋아한다는 문장이 통째로 꼬리가 됐어요.'],
+  ['이게 네가 만든 케이크야?','이니 / 이것이 / (뭔데) 그 케이크 / (어떤) 네가 만든?','Is this the cake that you made?','이게 그 케이크니, 어떤 케이크? 네가 만든.'],
+  ['나는 영어를 가르치는 친구가 있어.','나는 / 가진다 / (뭘) 한 친구를 / (어떤) 그가 가르친다 / (뭘) 영어를.','I have a friend who teaches English.','친구가 있다, 어떤 친구? 그 친구가 영어를 가르친다. 사람 꼬리에는 사람 꼬리표(who)를 붙여요.'],
+  ['그녀가 나한테 준 반지를 잃어버렸어.','나는 / 잃어버렸다 / (뭘) 그 반지를 / (어떤) 그녀가 준 / (뭐에게) 나에게.','I lost the ring that she gave me.','반지를 잃어버렸다, 어떤 반지? 그녀가 준. 뭐에게? 나에게.']],
+  vote:['the boy who helped me','who helped me의 길이는?',LENS,'길게','주어와 서술어가 있는 문장 꼬리, 길게.']},
+ {t:'어떤 + 문장 (곳 · 날 · 이유 · 방법)',len:'길게',q:'어떤',intro:'곳, 날, 이유, 방법 같은 명사 뒤에도 문장 꼬리가 붙어요. 우리가 처음 만난 곳, 내가 늦은 이유.',
+  items:[['여기가 우리가 처음 만난 곳이야.','이곳은 / 이다 / (뭔데) 그 장소 / (어떤) 우리가 처음 만난.','This is the place where we first met.','이곳은 그 장소, 어떤 장소? 우리가 처음 만난. 곳 뒤에는 곳을 가리키는 꼬리표(where)를 붙여요.'],
+  ['나는 우리가 함께 웃었던 날을 기억해.','나는 / 기억한다 / (뭘) 그 날을 / (어떤) 우리가 함께 웃었던.','I remember the day when we laughed together.','날을 기억한다, 어떤 날? 우리가 함께 웃었던. 날 뒤에는 when.'],
+  ['그게 내가 늦은 이유야.','그것이 / 이다 / (뭔데) 그 이유 / (어떤) 내가 늦었던.',"That's the reason why I was late.",'그 이유야, 어떤 이유? 내가 늦었던. 이유 뒤에는 why.'],
+  ['이게 내가 그 문제를 푼 방법이야.','이것이 / 이다 / (뭔데) 그 방법 / (어떤) 내가 푼 / (뭘) 그 문제를.','This is the way I solved the problem.','그 방법이야, 어떤 방법? 내가 푼. 방법 뒤 꼬리표는 쓰지 않는 게 원칙이에요. the way how ✗']],
+  vote:['the day when we met','when we met의 길이는?',LENS,'길게','문장 꼬리라 길게.']}
+ ],
+ cards:[['그 상자 안의 쿠키','the cookie in the box'],['읽을 책','a book to read'],['책을 읽고 있는 소녀','a girl reading a book'],['영어로 쓰인 메시지','the message written in English'],['네가 만든 케이크','the cake that you made'],['우리가 처음 만난 곳','the place where we first met'],['내가 늦은 이유','the reason why I was late'],['내가 그 문제를 푼 방법','the way I solved the problem']]},
+
+{id:4,title:'문장 끝에서 덧붙이는 질문하기',short:'문장 끝 · 왜 어떻게 어디 언제',main:['왜','어떻게','어디','언제'],qset:['왜','어떻게','어디','언제','뭘','뭐에게','어때','어떤','뭔데'],
+ sum:{lines:['문장의 필수 부분을 다 말한 뒤, 맨 끝에 <b>기차 칸처럼</b> 꼬리를 하나씩 붙여요.','주어 / 서술어 / (필수 질문) 답 … + (왜) + (어떻게) + (어디) + (언제)','한 섹션 안에서도 문제마다 답 길이가 달라요.'],
+  demo:[['짧게','전치사 + 명사','because of a cold · with chopsticks'],['중간','동사 덩어리','to lose weight · while driving'],['길게','문장','because it was raining · if I were you']]},
+ secs:[
+ {t:'왜',q:'왜',intro:'문장이 다 끝난 뒤에 그 일이 일어난 이유나 목적을 덧붙여요. 감기 때문에처럼 짧게, 빼려고처럼 중간, 비가 와서처럼 문장으로 길게.',
+  items:[['그는 시험에 떨어져서 슬펐다.','그는 / 이었다 / (어때) 슬픈 / (왜) 떨어져서 / (뭘) 그 시험을.','He was sad to fail the test.','슬펐다, 왜? 떨어져서. 감정 뒤에 이유를 동사 덩어리로 붙였어요. 중간 길이.','중간'],
+  ['그는 감기 때문에 결석했다.','그는 / 이었다 / (어때) 결석한 / (왜) 감기 때문에.','He was absent because of a cold.','결석했다, 왜? 감기 때문에. 명사 하나로 짧게.','짧게'],
+  ['나는 살 빼려고 매일 걸어.','나는 / 걷는다 / (언제) 매일 / (왜) 빼려고 / (뭘) 체중을.','I walk every day to lose weight.','걷는다, 언제? 매일. 왜? 빼려고. 목적은 동사 덩어리로 중간.','중간'],
+  ['비가 와서 우리는 집에 있었다.','우리는 / 머물렀다 / (어디) 집에 / (왜) 비가 오고 있었기 때문에.','We stayed home because it was raining.','머물렀다, 어디? 집에. 왜? 비가 오고 있었기 때문에. 문장으로 길게.','길게']],
+  vote:['I came here to see you.','to see you 앞의 질문은?',['왜','어디','언제'],'왜','여기 온 목적, 왜.']},
+ {t:'어떻게',q:'어떻게',intro:'그 일을 무엇으로, 어떤 방법으로 했는지 덧붙여요. 젓가락으로, 연습해서, 내가 말한 대로.',
+  items:[['그는 젓가락으로 피자를 먹었다.','그는 / 먹었다 / (뭘) 피자를 / (어떻게) 젓가락으로.','He ate pizza with chopsticks.','먹었다, 뭘? 피자를. 어떻게? 젓가락으로. 도구는 가지고(with), 짧게.','짧게'],
+  ['우리는 문자로 얘기했어.','우리는 / 얘기했다 / (어떻게) 문자로.','We talked by text.','얘기했다, 어떻게? 문자로. 짧게.','짧게'],
+  ['그는 매일 연습해서 실력이 늘었다.','그는 / 되었다 / (어떻게) 더 나은 / (어떻게) 연습해서 / (언제) 매일.','He got better by practicing every day.','되었다, 어떻게? 더 나은. 또 어떻게? 연습해서. 방법을 동사 덩어리로, 중간.','중간'],
+  ['내가 말한 대로 해.','해라 / (뭘) 그것을 / (어떻게) 내가 말한 대로 / (뭐에게) 너에게.','Do it as I told you.','해라, 뭘? 그것을. 어떻게? 내가 너에게 말한 대로. 문장으로 길게.','길게']],
+  vote:['She solved it with a pencil.','with a pencil 앞의 질문은?',['왜','어떻게','언제'],'어떻게','도구로 푼 방법, 어떻게.']},
+ {t:'어디',q:'어디',intro:'그 일이 일어난 장소를 덧붙여요. 공원에서, 소파 밑에서, 네가 가는 곳이면 어디든.',
+  items:[['그는 공원에서 강아지를 산책시킨다.','그는 / 산책시킨다 / (뭘) 그의 강아지를 / (어디) 공원에서.','He walks his dog in the park.','산책시킨다, 뭘? 그의 강아지를. 어디? 공원에서. 장소는 맨 뒤쪽.','짧게'],
+  ['내 열쇠 소파 밑에서 찾았어.','나는 / 찾았다 / (뭘) 내 열쇠들을 / (어디) 소파 밑에서.','I found my keys under the sofa.','찾았다, 뭘? 열쇠들을. 어디? 소파 밑에서. 짧게.','짧게'],
+  ['우리는 바닷가 근처 호텔에 묵었어.','우리는 / 묵었다 / (어디) 한 호텔에 / (어떤) 바닷가 근처의.','We stayed at a hotel near the beach.','묵었다, 어디? 한 호텔에. 어떤 호텔? 바닷가 근처의. 3강의 어떤 꼬리까지 붙었어요.','짧게'],
+  ['네가 가는 곳이면 어디든 따라갈게.','나는 / 따라갈 거다 / (뭘) 너를 / (어디) 네가 가는 곳 어디든.',"I'll follow you wherever you go.",'따라갈 거다, 뭘? 너를. 어디? 네가 가는 곳 어디든. 문장으로 길게.','길게']],
+  vote:['I left my bag on the bus.','on the bus 앞의 질문은?',['언제','어디','어떻게'],'어디','가방을 둔 장소, 어디.']},
+ {t:'언제',q:'언제',intro:'그 일이 일어난 때를 덧붙여요. 7시에, 운전하는 동안, 집에 도착하자마자.',
+  items:[['나는 보통 7시에 일어나.','나는 / 보통 일어난다 / (언제) 7시에.','I usually get up at 7.','일어난다, 언제? 7시에. 짧게.','짧게'],
+  ['그는 운전하면서 음악을 들어.','그는 / 듣는다 / (뭘) 음악을 / (언제) 운전하는 동안.','He listens to music while driving.','듣는다, 뭘? 음악을. 언제? 운전하는 동안. 동사 덩어리, 중간.','중간'],
+  ['집에 도착하자마자 전화해.','전화해라 / (뭐에게) 나에게 / (언제) 네가 도착하자마자 / (어디) 집에.','Call me as soon as you get home.','전화해라, 뭐에게? 나에게. 언제? 네가 집에 도착하자마자. 문장으로 길게.','길게'],
+  ['나는 어렸을 때 키가 작았어.','나는 / 이었다 / (어때) 작은 / (언제) 내가 어렸을 때.','I was short when I was young.','작았다, 언제? 내가 어렸을 때. 길게.','길게']],
+  vote:['Call me after lunch.','after lunch 앞의 질문은?',['언제','왜','어디'],'언제','전화할 때, 언제.']},
+ {t:'언제 ② (조건 · 양보)',q:'언제',intro:'만약 ~라면, ~인데도, 솔직히 말하면처럼 조건이나 양보를 덧붙일 때도 언제로 물어요.',
+  items:[['내가 너라면 그 일을 맡을 거야.','나는 / 맡을 거다 / (뭘) 그 일을 / (언제) 내가 이라면 / (뭔데) 너.',"I'd take the job if I were you.",'맡을 거다, 뭘? 그 일을. 언제? 내가 너라면. 문장으로 길게.','길게'],
+  ['그는 아픈데도 학교에 갔다.','그는 / 갔다 / (어디) 학교에 / (언제) 그의 병에도 불구하고.','He went to school despite his illness.','갔다, 어디? 학교에. 언제? 그의 병에도 불구하고. 명사로 짧게.','짧게'],
+  ['솔직히 말하면, 그 영화 별로였어.','(언제) 솔직히 말하면, / 나는 / 좋아하지 않았다 / (뭘) 그 영화를.',"To be honest, I didn't like the movie.",'언제의 답은 앞에도 올 수 있어요. 솔직히 말하면, 동사 덩어리라 중간.','중간'],
+  ['비싸지만 그 가방 살 거야.','나는 / 살 거다 / (뭘) 그 가방을 / (언제) 그것이 비싼데도.',"I'll buy the bag even though it's expensive.",'살 거다, 뭘? 그 가방을. 언제? 그것이 비싼데도. 문장으로 길게.','길게']],
+  vote:['Take an umbrella in case it rains.','in case it rains 앞의 질문은?',['언제','어디','어떻게'],'언제','비가 올 경우라는 조건, 언제.']}
+ ],
+ cards:[['감기 때문에','because of a cold'],['살 빼려고','to lose weight'],['젓가락으로','with chopsticks'],['소파 밑에서','under the sofa'],['운전하는 동안','while driving'],['집에 도착하자마자','as soon as you get home'],['내가 너라면','if I were you'],['비싼데도',"even though it's expensive"]]}
+];
+const TOTAL_SECS=L.reduce((a,l)=>a+l.secs.length,0);
+
+/* ---------- 저장 ---------- */
+const KEY='ydsn-qmethod-v1';
+let S={done:{},perfect:{},vote:{},sec:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ---------- 도우미 ---------- */
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const qchip=q=>`<span class="q" style="color:${QC[q]}">${QI[q]?QI[q]+' ':''}${q}</span>`;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function speak(t){NV.say(t)}
+function parseYH(yh){return yh.split(' / ').map(c=>{const m=c.match(/^\((.+?)\)\s*(.*)$/);return m?{q:m[1],t:m[2]}:{q:null,t:c}})}
+function secDone(li,si){return !!S.sec[li+'-'+si]}
+function lecDoneCount(li){return L[li].secs.filter((_,si)=>secDone(li,si)).length}
+function updBat(){const n=L.reduce((a,l,li)=>a+lecDoneCount(li),0);$('#batn').textContent=n+'/'+TOTAL_SECS;$('#batf').style.width=(n/TOTAL_SECS*100)+'%'}
+function toTop(){window.scrollTo(0,0)}
+function itemLen(li,si,ii){const s=L[li].secs[si];return s.items[ii][4]||s.len}
+function gauge(len){return `<span class="gauge">${LENS.map(x=>`<i class="${x}${x===len?' on':''}">${x}</i>`).join('')}</span>`}
+
+/* ---------- 홈 ---------- */
+function home(){
+  toTop();updBat();
+  app.innerHTML=`
+  <section class="board hero">
+    <span class="eyebrow">질문법 1~4강</span>
+    <h1>우리말로 질문만 던지면<br>영어 순서대로 나온다</h1>
+    <div class="pen">뭐가? → 서술어 → 뭔데·어때·뭘·뭐에게·어떻게 → 어떤? → 왜·어디·언제</div>
+    <p class="muted" style="margin:0">강의처럼 ① 빈 괄호에 질문을 맞히고 ② 영어 블록을 조립하고 ③ 원어민 소리를 듣고 따라 말해요. 섹션 끝에는 깜짝 투표 퀴즈가 있어요.</p>
+  </section>
+  <div class="lecs">${L.map((l,li)=>`
+    <button class="lec" onclick="lecture(${li})">
+      <span class="n">질문법 ${l.id}강 · ${l.secs.length}섹션</span>
+      <span class="t">${l.title}</span>
+      <span class="qs">${l.main.map(qchip).join('')}</span>
+      <span class="cells">${l.secs.map((_,si)=>`<i class="${secDone(li,si)?'on':''}"></i>`).join('')}</span>
+    </button>`).join('')}
+  </div>
+  <div class="tools">
+    <button class="tool" onclick="mix()"><b>🎲 섞어 풀기</b><span>1~4강 문제 10개를 섞어서</span></button>
+    <button class="tool" onclick="votes()"><b>🗳 투표 퀴즈 모음</b><span>질문·길이 맞히기 10문제</span></button>
+    <button class="tool" onclick="cards(-1)"><b>🃏 스피드 카드</b><span>우리말 보고 영어로 바로</span></button>
+  </div>
+  <p class="note">기록은 이 기기의 브라우저에만 저장돼요. 🔊 소리는 기기의 영어 음성으로 읽어 줘요.</p>`;
+}
+
+/* ---------- 강의 ---------- */
+function lecture(li){
+  toTop();const l=L[li];const s=l.sum;
+  let lastLen='';
+  const secHtml=l.secs.map((sec,si)=>{
+    let part='';
+    if(sec.len&&sec.len!==lastLen){part=`<div class="part">━ ${sec.len} 파트</div>`;lastLen=sec.len}
+    const n=sec.items.length;const d=sec.items.filter((_,ii)=>S.done[`${li}-${si}-${ii}`]).length;
+    return part+`<button class="sec${secDone(li,si)?' done':''}" onclick="secStart(${li},${si})">
+      <span class="no">${si+1}</span>
+      <span class="tt"><b>${qchip(sec.q)} ${esc(sec.t)}</b><span class="note">${sec.len?`<span class="len ${sec.len}">${sec.len}</span> `:''}예문 1 + 문제 ${n-1} + 투표 퀴즈</span></span>
+      <span class="st">${secDone(li,si)?'🔋 완료':d+'/'+n}</span></button>`}).join('');
+  app.innerHTML=`
+  <div class="row"><button class="btn ghost" onclick="home()">← 처음으로</button></div>
+  <section class="board sum">
+    <span class="eyebrow">질문법 ${l.id}강 · 핵심 정리</span>
+    <h2>${l.title}</h2>
+    ${s.lines.map(x=>`<div class="ln">${x}</div>`).join('')}
+    ${s.tbl?`<div class="tbl">${s.tbl.map(r=>`<span class="muted">${r[0]}</span><span>${r[1].split(' · ').map(qchip).join(' ')}</span>`).join('')}</div>`:''}
+    <div class="demo">${s.demo.map(d=>`<div><span class="len ${d[0]}">${d[0]}</span><span class="muted">${d[1]}</span><span class="e">${esc(d[2])}</span></div>`).join('')}</div>
+  </section>
+  <div class="row"><h3 class="sp">섹션 (${lecDoneCount(li)}/${l.secs.length} 충전)</h3><button class="btn" onclick="cards(${li})">🃏 ${l.id}강 스피드 카드</button></div>
+  <div class="secs">${secHtml}</div>`;
+}
+
+/* ---------- 섹션 진행 ---------- */
+let RUN=null; // {list:[[li,si,ii]], pos, mode:'sec'|'mix', li, si, perfect}
+function secStart(li,si){
+  const sec=L[li].secs[si];
+  RUN={mode:'sec',li,si,list:sec.items.map((_,ii)=>[li,si,ii]),pos:0,perfect:0};
+  item();
+}
+function mix(){
+  const pool=[];L.forEach((l,li)=>l.secs.forEach((s,si)=>s.items.forEach((_,ii)=>{if(ii>0)pool.push([li,si,ii])})));
+  RUN={mode:'mix',list:shuffle(pool).slice(0,10),pos:0,perfect:0};
+  item();
+}
+
+let IT=null; // 현재 문제 상태
+function item(){
+  toTop();
+  const [li,si,ii]=RUN.list[RUN.pos];const l=L[li],sec=l.secs[si],it=sec.items[ii];
+  const chunks=parseYH(it[1]);
+  const words=it[2].split(' ');const last=words[words.length-1];const m=last.match(/^(.*?)([.?!]?)$/);
+  words[words.length-1]=m[1];
+  IT={li,si,ii,it,chunks,blanks:chunks.map((c,i)=>c.q?i:-1).filter(i=>i>=0),bpos:0,miss:0,tries:0,words,punct:m[2],wpos:0,tiles:shuffle(words.map((w,i)=>({w,i}))),stage:1};
+  const isEx=RUN.mode==='sec'&&ii===0;
+  const label=RUN.mode==='sec'?`${l.id}강 · 섹션 ${si+1} · ${isEx?'예문':'문제 '+ii}`:`섞어 풀기 · ${l.id}강 섹션 ${si+1}`;
+  const len=itemLen(li,si,ii);
+  app.innerHTML=`
+  <div class="row"><button class="btn ghost" onclick="${RUN.mode==='sec'?`lecture(${li})`:'home()'}">← 나가기</button><span class="sp"></span><span class="note" style="font-variant-numeric:tabular-nums">${RUN.pos+1} / ${RUN.list.length}</span></div>
+  <div class="prog"><i style="width:${RUN.pos/RUN.list.length*100}%"></i></div>
+  <section class="board">
+    <div class="top">${qchip(sec.q)} <span>${esc(sec.t)}</span><span class="sp"></span>${gauge(len)}</div>
+    <div class="eyebrow" style="margin-top:8px">${label}</div>
+    ${isEx?`<div class="tip" style="margin-top:8px"><span class="who">영디슨</span><span>${esc(sec.intro)}</span></div>`:''}
+    <div class="ko">${esc(it[0])}</div>
+    <div class="step" id="step">① 영한어로 바꾸며 빈 괄호에 들어갈 질문을 눌러 보세요</div>
+    <div class="chunks" id="chunks"></div>
+    <div id="work"></div>
+  </section>`;
+  drawChunks();drawPad();
+}
+function drawChunks(){
+  const c=IT.chunks.map((ch,i)=>{
+    let slot='';
+    if(ch.q){
+      const bi=IT.blanks.indexOf(i);
+      if(bi<IT.bpos)slot=qchip(ch.q);
+      else slot=`<span class="blank${bi===IT.bpos&&IT.stage===1?' cur':''}"></span>`;
+    }
+    const lit=ch.q&&IT.blanks.indexOf(i)===IT.bpos-1&&IT.stage===1;
+    return `<div class="ch${ch.q?'':' fixed'}${lit?' lit':''}"><span class="slot">${slot}</span><span class="tx">${esc(ch.t)}</span></div>`}).join('<span class="sep">/</span>');
+  $('#chunks').innerHTML=c;
+}
+function drawPad(){
+  const l=L[IT.li];
+  const mains=l.main,rest=l.qset.filter(q=>!mains.includes(q));
+  const key=(q,cls)=>`<button class="qk ${cls}" style="color:${QC[q]}" onclick="pick(this,'${q}')">${QI[q]?QI[q]+' ':''}${q}</button>`;
+  $('#work').innerHTML=`<div class="pad">
+    <div class="lab">${l.id}강의 질문</div>
+    <div class="keys">${mains.map(q=>key(q,'main')).join('')}</div>
+    ${rest.length?`<div class="lab">앞 강의 질문</div><div class="keys">${rest.map(q=>key(q,'')).join('')}</div>`:''}
+    <div class="fb" id="fb"></div>
+    <div class="row"><button class="btn ghost" onclick="revealQ()">정답 보기</button></div>
+  </div>`;
+}
+function pick(btn,q){
+  if(IT.stage!==1||IT.bpos>=IT.blanks.length)return;
+  const ch=IT.chunks[IT.blanks[IT.bpos]];
+  if(q===ch.q){IT.bpos++;IT.tries=0;$('#fb').className='fb ok';$('#fb').textContent=`${q}? → ${ch.t}`;drawChunks();if(IT.bpos>=IT.blanks.length)toEnglish()}
+  else{
+    IT.miss++;IT.tries++;btn.classList.remove('bad');void btn.offsetWidth;btn.classList.add('bad');
+    $('#fb').className='fb no';
+    if(IT.tries>=2){$('#fb').textContent=`이 자리는 ${ch.q}! 「${ch.t}」 앞에서 ${ch.q}? 하고 물어요.`;IT.bpos++;IT.tries=0;drawChunks();if(IT.bpos>=IT.blanks.length)setTimeout(toEnglish,900)}
+    else $('#fb').textContent=`땡! 「${ch.t}」 앞에서 다시 물어 보세요.`;
+  }
+}
+function revealQ(){IT.miss++;IT.bpos=IT.blanks.length;drawChunks();toEnglish()}
+function toEnglish(){
+  IT.stage=2;drawChunks();
+  $('#step').textContent='② 이제 영어로! 영어 블록을 순서대로 눌러 조립하세요';
+  $('#work').innerHTML=`<div class="build" id="build"><span class="note">여기에 영어 문장이 만들어져요</span></div>
+    <div class="tiles" id="tiles">${IT.tiles.map((t,k)=>`<button class="tile" data-k="${k}" onclick="tap(this,${k})">${esc(t.w)}</button>`).join('')}</div>
+    <div class="fb" id="fb"></div>
+    <div class="row" style="margin-top:8px"><button class="btn ghost" onclick="hintW()">다음 단어 힌트</button><button class="btn ghost" onclick="finishEn(true)">정답 보기</button></div>`;
+}
+function placeWord(){
+  const b=$('#build');if(IT.wpos===1)b.innerHTML='';
+  b.insertAdjacentHTML('beforeend',`<span class="w">${esc(IT.words[IT.wpos-1])}</span>`);
+}
+function tap(el,k){
+  if(IT.stage!==2)return;
+  const t=IT.tiles[k];
+  if(t.w===IT.words[IT.wpos]){el.classList.add('used');IT.tiles[k].used=1;IT.wpos++;placeWord();if(IT.wpos>=IT.words.length)finishEn(false)}
+  else{IT.miss++;el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad');$('#fb').className='fb no';$('#fb').textContent='순서가 달라요. 질문 순서를 떠올려 보세요.'}
+}
+function hintW(){
+  if(IT.stage!==2)return;IT.miss++;
+  const k=IT.tiles.findIndex(t=>!t.used&&t.w===IT.words[IT.wpos]);
+  const el=document.querySelector(`.tile[data-k="${k}"]`);if(el)tap(el,k);
+}
+function finishEn(reveal){
+  if(reveal)IT.miss++;
+  IT.stage=3;
+  const {li,si,ii,it}=IT;const key=`${li}-${si}-${ii}`;
+  S.done[key]=1;const perfect=IT.miss===0;if(perfect){S.perfect[key]=1;RUN.perfect++}
+  save();
+  $('#step').textContent='③ 원어민 소리를 듣고 따라 말해 보세요';
+  $('#work').innerHTML=`<div class="result">
+    <div class="en">${esc(it[2])}</div>
+    <div class="tip"><span class="who">영디슨</span><span>${esc(it[3])}</span></div>
+    <div class="fb ${perfect?'ok':''}">${perfect?'⭐ 한 번도 안 틀리고 완성!':'완성! 틀린 곳은 한 번 더 소리 내어 읽어 보세요.'}</div>
+  </div>
+  <div class="foot"><button class="btn" onclick="speak(IT.it[2])">🔊 다시 듣기</button><span class="sp"></span><button class="btn pri" onclick="nextItem()">${RUN.pos+1<RUN.list.length?'다음 문제 →':(RUN.mode==='sec'?'투표 퀴즈 →':'결과 보기 →')}</button></div>`;
+  speak(it[2]);
+}
+function nextItem(){
+  RUN.pos++;
+  if(RUN.pos<RUN.list.length)return item();
+  if(RUN.mode==='sec')return secVote();
+  mixEnd();
+}
+function mixEnd(){
+  toTop();
+  app.innerHTML=`<section class="board" style="text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center">
+    <span class="eyebrow">섞어 풀기 결과</span>
+    <div class="big">${RUN.perfect} / ${RUN.list.length}</div>
+    <p class="muted" style="margin:0">한 번도 안 틀린 문제 수예요.</p>
+    <div class="row" style="justify-content:center"><button class="btn" onclick="home()">처음으로</button><button class="btn pri" onclick="mix()">한 판 더</button></div>
+  </section>`;
+}
+
+/* ---------- 투표 퀴즈 ---------- */
+function voteHtml(v,title){
+  return `<section class="board vote">
+    <span class="eyebrow">${title}</span>
+    <div class="sent">${esc(v[0])}</div>
+    <h3>${esc(v[1])}</h3>
+    <div class="opts">${v[2].map((o,k)=>`<button class="opt" data-o="${esc(o)}" onclick="answerVote(this)">${QI[o]?QI[o]+' ':''}${o}</button>`).join('')}</div>
+    <div id="vres"></div>
+  </section>`;
+}
+let VQ=null;
+function secVote(){
+  toTop();const {li,si}=RUN;const sec=L[li].secs[si];
+  VQ={v:sec.vote,after:'sec'};
+  app.innerHTML=`<div class="row"><button class="btn ghost" onclick="lecture(${li})">← 나가기</button></div>`+voteHtml(sec.vote,`깜짝 투표 퀴즈 · ${L[li].id}강 섹션 ${si+1}`);
+}
+function answerVote(btn){
+  if(VQ.answered)return;VQ.answered=1;
+  const v=VQ.v,ok=btn.dataset.o===v[3];
+  document.querySelectorAll('.opt').forEach(b=>{if(b.dataset.o===v[3])b.classList.add('right');else if(b===btn)b.classList.add('wrong')});
+  const vk=v[0];S.vote[vk]=ok?1:0;save();
+  if(VQ.after==='list'&&ok)VQ.score++;
+  $('#vres').innerHTML=`<div class="result"><div class="fb ${ok?'ok':'no'}">${ok?'정답!':'아쉬워요!'} 정답은 ${v[3]}.</div>
+    <div class="tip"><span class="who">영디슨</span><span>${esc(v[4])}</span></div></div>
+    <div class="foot"><button class="btn" onclick="speak(VQ.v[0])">🔊 듣기</button><span class="sp"></span><button class="btn pri" onclick="${VQ.after==='sec'?'secEnd()':'nextVote()'}">다음 →</button></div>`;
+}
+function secEnd(){
+  toTop();const {li,si}=RUN;const l=L[li];
+  S.sec[li+'-'+si]=1;save();updBat();
+  const next=si+1<l.secs.length;
+  app.innerHTML=`<section class="board" style="display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center">
+    <span class="eyebrow">${l.id}강 · 섹션 ${si+1} 완료</span>
+    <h2>${qchip(l.secs[si].q)} ${esc(l.secs[si].t)} 충전 완료!</h2>
+    <div class="batbig">${l.secs.map((_,k)=>`<i class="${secDone(li,k)?'on':''}"></i>`).join('')}</div>
+    <p class="muted" style="margin:0">${lecDoneCount(li)}/${l.secs.length}칸 · 한 번도 안 틀린 문제 ${RUN.perfect}/${RUN.list.length}</p>
+    <div class="row" style="justify-content:center">
+      <button class="btn" onclick="secStart(${li},${si})">다시 풀기</button>
+      <button class="btn" onclick="lecture(${li})">섹션 목록</button>
+      ${next?`<button class="btn pri" onclick="secStart(${li},${si+1})">다음 섹션 →</button>`:`<button class="btn pri" onclick="cards(${li})">🃏 스피드 복습 →</button>`}
+    </div>
+  </section>`;
+}
+let VL=null;
+function votes(){
+  const all=[];L.forEach(l=>l.secs.forEach(s=>all.push([l.id,s.vote])));
+  VL={list:shuffle(all).slice(0,10),pos:0};VQ={after:'list',score:0};
+  showVote();
+}
+function showVote(){
+  toTop();const [lid,v]=VL.list[VL.pos];
+  VQ.v=v;VQ.answered=0;
+  app.innerHTML=`<div class="row"><button class="btn ghost" onclick="home()">← 나가기</button><span class="sp"></span><span class="note">${VL.pos+1} / ${VL.list.length}</span></div>
+  <div class="prog"><i style="width:${VL.pos/VL.list.length*100}%"></i></div>`+voteHtml(v,`투표 퀴즈 · ${lid}강`);
+}
+function nextVote(){
+  VL.pos++;
+  if(VL.pos<VL.list.length)return showVote();
+  toTop();
+  app.innerHTML=`<section class="board" style="text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center">
+    <span class="eyebrow">투표 퀴즈 결과</span><div class="big">${VQ.score} / ${VL.list.length}</div>
+    <div class="row" style="justify-content:center"><button class="btn" onclick="home()">처음으로</button><button class="btn pri" onclick="votes()">한 판 더</button></div></section>`;
+}
+
+/* ---------- 스피드 카드 ---------- */
+let CD=null;
+function cards(li){
+  const list=li<0?shuffle(L.flatMap(l=>l.cards.map(c=>[l.id,...c]))):L[li].cards.map(c=>[L[li].id,...c]);
+  CD={li,list,pos:0,flip:0,again:0,total:list.length,ok:0};
+  card();
+}
+function card(){
+  toTop();const c=CD.list[CD.pos];
+  app.innerHTML=`<div class="row"><button class="btn ghost" onclick="${CD.li<0?'home()':`lecture(${CD.li})`}">← 나가기</button><span class="sp"></span><span class="note">남은 카드 ${CD.list.length-CD.pos}</span></div>
+  <section class="board" style="display:flex;flex-direction:column;gap:12px;align-items:center">
+    <span class="eyebrow">카드 뒤집기 스피드 복습 · ${c[0]}강</span>
+    <button class="card" id="card" onclick="flip()">
+      <span class="k">${esc(c[1])}</span>
+      ${CD.flip?`<span class="e2">${esc(c[2])}</span>`:`<span class="note">영어로 바로 말해 본 뒤 눌러서 뒤집기</span>`}
+    </button>
+    ${CD.flip?`<div class="row" style="justify-content:center"><button class="btn" onclick="speak(CD.list[CD.pos][2])">🔊 듣기</button><button class="btn" onclick="cardNext(0)">다시 볼래요</button><button class="btn pri" onclick="cardNext(1)">말했어요!</button></div>`:''}
+  </section>`;
+}
+function flip(){if(CD.flip)return;CD.flip=1;card();speak(CD.list[CD.pos][2])}
+function cardNext(ok){
+  const c=CD.list[CD.pos];
+  if(ok)CD.ok++;else CD.list.push(c);
+  CD.pos++;CD.flip=0;
+  if(CD.pos<CD.list.length)return card();
+  toTop();
+  app.innerHTML=`<section class="board" style="text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center">
+    <span class="eyebrow">스피드 복습 끝</span><div class="big">${CD.total}장 완주!</div>
+    <p class="muted" style="margin:0">모든 카드를 영어로 말했어요.</p>
+    <div class="row" style="justify-content:center"><button class="btn" onclick="${CD.li<0?'home()':`lecture(${CD.li})`}">돌아가기</button><button class="btn pri" onclick="cards(${CD.li})">한 번 더</button></div></section>`;
+}
+
+home();
+</script>
+
+</body></html>

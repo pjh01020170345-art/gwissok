@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영디슨 영어 동화 암기 훈련소</title>
+<meta name="claude:search" content="영디슨 영어 동화 암기 훈련소. 동화 한 편을 통째로 외우면 영한법 7계명, 질문법 10개, ABC블럭 13단어가 들어간 문장을 회화에 바로 쓸 수 있게 만든 훈련 앱입니다. 1편 꼬마 곰 토비 할머니 댁 가는 날(7계명), 2편 토비의 생일 파티(질문법), 3편 토비의 첫 캠핑(ABC블럭 13단어). 심화 1~4편은 영한법 심화 스피킹 규칙 33개(주어 4, 서술어 10, 필수어 9, 수식어·부가어 10)가 들어간 동화입니다. 동화 듣기, 영어 덩어리 조립, 통째 암송, 회화로 바꿔 쓰기 네 가지 훈련이 있습니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<style>
+:root{
+  --bg:#0f1b3d; --bg2:#182a5c; --card:#fff8e7; --ink:#1b2444; --muted:#56607f;
+  --cream:#fff3d1; --yellow:#ffd23f; --red:#e5484d; --green:#1f9d57; --blue:#2f6fed; --line:rgba(27,36,68,.16);
+  --r:16px;
+  --font:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);color:var(--cream);background:linear-gradient(180deg,var(--bg),var(--bg2)) fixed;line-height:1.5;
+  word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+claude-header,#bar{display:flex;align-items:center;gap:10px;padding:8px 14px;min-height:52px;
+  --claude-color:#fff3d1;--claude-background:transparent;--claude-height:36px;--claude-font-family:var(--font)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;color:var(--cream);padding:6px 8px;border-radius:10px}
+.brand i{font-style:normal;background:var(--yellow);color:var(--ink);border-radius:8px;padding:2px 8px;font-size:13px}
+.grow{flex:1}
+main{max-width:720px;margin:0 auto;padding:4px 16px 64px}
+h1{font-size:26px;line-height:1.25;margin:6px 0 6px;color:#fff}
+h2{font-size:17px;margin:24px 0 10px;color:var(--yellow);font-weight:800}
+p{margin:0}
+.lead{color:#d9deef;font-size:15px}
+.vols{display:grid;gap:12px;margin-top:16px}
+.vol{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border-radius:var(--r);padding:16px 18px;
+  box-shadow:0 6px 0 rgba(0,0,0,.25);border-left:8px solid var(--vc)}
+.vol .no{font-size:13px;font-weight:800;color:var(--vc)}
+.vol .tt{font-size:20px;font-weight:800;margin:2px 0}
+.vol .ds{font-size:14px;color:var(--muted)}
+.bar2{height:8px;background:#e8e1cc;border-radius:9px;margin-top:10px;overflow:hidden}
+.bar2 b{display:block;height:100%;background:var(--vc);border-radius:9px}
+.pg{font-size:12.5px;color:var(--muted);margin-top:4px}
+.how{background:rgba(255,255,255,.07);border-radius:var(--r);padding:14px 16px;font-size:14.5px;color:#e4e8f5}
+.how ol{margin:6px 0 0;padding-left:20px}.how li{margin:3px 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 14px}
+.tab{padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.1);font-weight:700;font-size:14px}
+.tab[aria-pressed=true]{background:var(--yellow);color:var(--ink)}
+.card{background:var(--card);color:var(--ink);border-radius:var(--r);padding:18px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.scene{font-size:44px;line-height:1;text-align:center}
+.pn{font-size:13px;color:var(--muted);text-align:center;margin:6px 0 2px;font-weight:700}
+.ko{font-size:22px;font-weight:800;text-align:center;line-height:1.4;margin:6px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chip{border-radius:10px;padding:6px 10px;font-weight:700;font-size:15.5px;background:#fff;border:2px solid var(--line)}
+.chip small{display:block;font-size:11px;font-weight:800;opacity:.85}
+.yh .chip{background:#fff3c4;border-color:#e9cf6b}
+.en .chip{background:#fff;border-color:#2235c9;color:#2235c9}
+.lab{font-size:12px;font-weight:800;color:var(--muted);text-align:center;margin:12px 0 6px;letter-spacing:.02em}
+.enline{font-size:21px;font-weight:800;color:#163a8a;text-align:center;margin-top:8px}
+.badges{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.bd{font-size:12.5px;font-weight:800;padding:4px 9px;border-radius:999px;color:#fff;background:var(--bc,#555)}
+.tip{background:#f3ecd6;border-radius:12px;padding:10px 12px;font-size:14.5px;margin-top:10px;color:#2a3150}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.btn{padding:11px 16px;border-radius:12px;font-weight:800;font-size:15px;background:var(--ink);color:#fff}
+.btn.y{background:var(--yellow);color:var(--ink)}
+.btn.g{background:var(--green)}.btn.r{background:var(--red)}
+.btn.o{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px}
+.nav .btn{background:rgba(255,255,255,.12)}
+.dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25)}
+.dots i.on{background:var(--yellow)}.dots i.ok{background:#5ee39a}
+.pool,.slot{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:48px;padding:8px;border-radius:12px}
+.slot{background:#efe7cf;border:2px dashed #cdbf95}
+.pool .chip,.slot .chip{cursor:pointer;background:#e7efff;border-color:#a9c1f5;color:#163a8a}
+.res{font-weight:800;text-align:center;margin-top:10px;font-size:16px}
+.res.ok{color:var(--green)}.res.no{color:var(--red)}
+.list{display:grid;gap:8px}
+.li{background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;display:grid;gap:4px}
+.li .k{font-weight:800;font-size:16px}
+.li .e{color:#163a8a;font-weight:800;font-size:16px}
+.li .e.hid{color:transparent;background:#e6dfc7;border-radius:8px;user-select:none}
+.li .ctl{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.li .ctl button{padding:6px 10px;border-radius:9px;font-size:13px;font-weight:800;background:#eee6cf}
+.li .ctl button.ok{background:#d7f5e3;color:var(--green)}
+.li .ctl button.no{background:#fde0e0;color:var(--red)}
+.li.mk{outline:3px solid #5ee39a}
+.use{background:#fff;border-radius:12px;padding:10px 12px;margin-top:8px;border:2px solid var(--line)}
+.use .k{font-weight:700}.use .e{font-weight:800;color:#163a8a}
+.score{text-align:center;color:#d9deef;font-size:14.5px;margin:6px 0 10px}
+.qtag{--bc:#555}
+.small{font-size:13px;color:#c5cbe0;text-align:center;margin-top:10px}
+@media (max-width:480px){.ko{font-size:19px}.enline{font-size:18px}.chip{font-size:14.5px}}
+i.r{font-style:normal;color:#e3242b}
+</style>
+</head>
+<body>
+<claude-header id="bar">
+  <button class="brand" data-a="home" aria-label="처음 화면으로"><i>영디슨</i> 영어 동화 암기 훈련소</button>
+  <span class="grow"></span>
+</claude-header>
+<main id="app"></main>
+<script>
+"use strict";
+const RULES={1:["주어 찾기","#e5484d"],2:["만능 동사","#f08c1a"],3:["명사 중심","#2f6fed"],4:["디테일 챙기기","#8b5cf6"],5:["쉽게 풀기","#0f9aa8"],6:["수식어는 뒤에서","#d93a8f"],7:["With 하나로","#1f9d57"]};
+const QC={"뭐가":"#e5484d","뭔데":"#f08c1a","어때":"#b97a00","뭘":"#2f6fed","뭐에게":"#8b5cf6","어떤":"#d93a8f","왜":"#e04a26","어떻게":"#ea6a12","어디":"#0f9aa8","언제":"#1f9d57"};
+const GC={"A":"#e5484d","B":"#f08c1a","C":"#2f6fed"};
+
+const VOLS=[
+{"id":"v1","no":"1편","color":"#e5484d","title":"꼬마 곰 토비, 할머니 댁 가는 날","sub":"영한법 7계명 동화","desc":"14문장 안에 7계명이 두 번씩 들어 있어요.","lines":[{"s":"🌧️","ko":"비가 오네.","p":[["그것은 [이다]","It['s]"],["비 오는 [중].","rain[ing]."]],"t":[1],"tip":"우리말엔 주어가 없지만 영어는 꼭 있어야 해요. 날씨·시간·거리는 It으로 시작해요.","u":[["밖에 눈 와.","It's snowing outside."],["오늘 진짜 춥다.","It's really cold today."]]},{"s":"🤧","ko":"할머니가 감기에 심하게 걸리셨대.","p":[["할머니는","Grandma"],["가지고 있다","ha[s]"],["심한 감기를.","[a] bad cold."]],"t":[3,2],"tip":"'심하게 걸렸다'를 동사로 풀지 말고 '심한 감기를 가졌다'로. 형용사+명사를 have 해요.","u":[["나 머리 엄청 아파.","I have a terrible headache."],["그녀 열이 높아.","She has a high fever."]]},{"s":"🍎","ko":"바구니에 사과가 두 개 들어 있었어요.","p":[["있[었]다","There [were]"],["사과 [두 개]가","two apple[s]"],["[그] 바구니 [안에].","[in] [the] basket."]],"t":[4],"tip":"'들어 있다'는 There is/are로 시작해요. 두 개니까 were, apples(복수 s), 그 바구니니까 the까지 챙겨요.","u":[["냉장고에 달걀이 세 개 있어.","There are three eggs in the fridge."],["가방에 책이 한 권 있었어.","There was a book in the bag."]]},{"s":"☂️","ko":"엄마가 말했어요. \"우산 챙겨!\"","p":[["가져가라","Take"],["[너의] 우산을!","[your] umbrella!"]],"t":[2],"tip":"'챙기다'는 만능 동사 take 하나면 돼요.","u":[["재킷 챙겨.","Take a jacket."],["천천히 해.","Take your time."]]},{"s":"👢","ko":"빨간 장화를 신은 꼬마 곰이 집을 나섰어요.","p":[["[그] 꼬마 곰은","[The] little bear"],["빨간 장화 [속의]","[in] red boot[s]"],["떠[났]다","[left]"],["집을.","home."]],"t":[6],"tip":"'빨간 장화를 신은'은 명사 앞이 아니라 뒤에서 전치사로 in red boots.","u":[["검은 정장 입은 남자가 우리 사장님이야.","The man in the black suit is my boss."],["청바지 입은 여자애 보여?","Do you see the girl in jeans?"]]},{"s":"🏡","ko":"토비가 외쳤어요. \"할머니, 저 왔어요!\"","p":[["할머니,","Grandma,"],["나는 [이다]","I['m]"],["여기!","here!"]],"t":[5],"tip":"'왔어요'를 come으로 찾지 말고 쉽게 '나는 여기 있다' I'm here.","u":[["나 집에 왔어.","I'm home."],["저 돌아왔어요.","I'm back."]]},{"s":"😊","ko":"할머니가 활짝 웃으며 문을 열어 주셨어요.","p":[["할머니는","Grandma"],["열[었]다","open[ed]"],["[그] 문을","[the] door"],["큰 미소[와 함께].","[with] [a] big smile."]],"t":[7],"tip":"'웃으며'처럼 동시에 하는 동작은 with 하나로 붙여요.","u":[["그는 웃으며 인사했어.","He said hello with a smile."],["그녀는 눈물을 글썽이며 떠났어.","She left with tears in her eyes."]]},{"s":"🍲","ko":"토비는 바구니 속 수프를 꺼냈어요.","p":[["토비는","Toby"],["꺼[냈]다","[took] [out]"],["[그] 수프를","[the] soup"],["[그] 바구니 [안의].","[in] [the] basket."]],"t":[6],"tip":"'바구니 속'은 명사 뒤에 in the basket으로 붙여요.","u":[["식탁 위의 컵 좀 줄래?","Can you pass me the cup on the table?"],["우리 집 근처 카페 좋아.","I love the café near my house."]]},{"s":"🥣","ko":"할머니는 그릇을 싹 비우셨어요.","p":[["할머니는","Grandma"],["끝[냈]다","finish[ed]"],["[그녀의] 그릇을.","[her] bowl."]],"t":[4],"tip":"누구의 그릇인지 her를 꼭 챙겨요. 소유격 디테일.","u":[["숙제부터 끝내.","Finish your homework first."],["나 폰 잃어버렸어.","I lost my phone."]]},{"s":"🐻","ko":"토비가 말했어요. \"저도 배고파요!\"","p":[["나는 [이다]","I['m]"],["배고픈","hungry,"],["또한!","too!"]],"t":[1],"tip":"'배고파요'에 숨어 있는 주어 '나는'을 먼저 찾아요.","u":[["나 피곤해.","I'm tired."],["괜찮아?","Are you OK?"]]},{"s":"🙊","ko":"할머니가 웃었어요. \"입에 음식 넣고 말하면 안 돼.\"","p":[["말하지 [마라]","[Don't] talk"],["[너의] 입이 가득 찬 [채로].","[with] [your] mouth full."]],"t":[7],"tip":"'음식을 넣은 채로'는 with + 명사 + 상태로 압축해요.","u":[["불 켜고 자지 마.","Don't sleep with the lights on."],["그는 팔짱을 끼고 앉아 있었어.","He sat with his arms crossed."]]},{"s":"🎵","ko":"토비는 노래를 정말 잘해요.","p":[["토비는 [이다]","Toby [is]"],["정말 좋은 가수.","[a] really good singer."]],"t":[3],"tip":"'노래를 잘한다' → '좋은 가수다'. 동사보다 명사로 말하면 쉬워요.","u":[["나 요리 잘해.","I'm a good cook."],["그녀는 배우는 게 빨라.","She's a fast learner."]]},{"s":"💪","ko":"할머니는 곧 나으실 거예요.","p":[["할머니는","Grandma"],["될 [것이다] [더] 좋게","[will] get bett[er]"],["곧.","soon."]],"t":[5,2],"tip":"'회복하다' 같은 한자어는 쉽게 '더 좋아지다' get better로.","u":[["빨리 나아!","Get well soon!"],["점점 나아질 거야.","Things will get better."]]},{"s":"😴","ko":"토비는 웃으며 낮잠을 잤어요.","p":[["토비는","Toby"],["가[졌]다","[took]"],["낮잠을","[a] nap"],["미소[와 함께].","[with] [a] smile."]],"t":[2,7],"tip":"'낮잠 자다' = take a nap, '웃으며' = with a smile. 계명 두 개가 한 문장에!","u":[["좀 쉬자.","Let's take a break."],["샤워했어.","I took a shower."]]}]},
+{"id":"v2","no":"2편","color":"#2f6fed","title":"토비의 생일 파티","sub":"질문법 10개 동화","desc":"뭐가·뭔데·어때·뭘·뭐에게·어떤·왜·어떻게·어디·언제, 질문 하나씩 주인공이 돼요.","lines":[{"s":"🎂","ko":"오늘은 토비의 생일이에요.","q":[["뭐가","그것은 [이다]","It['s]"],["뭔데","토비[의] 생일","Toby['s] birthday"],["언제","오늘.","today."]],"f":"뭐가","tip":"문장은 언제나 '뭐가?'부터. 날짜·요일은 숨은 주어 It으로 시작해요.","u":[["오늘 금요일이야.","It's Friday today."],["오늘 내 생일이야.","It's my birthday today."]]},{"s":"⚽","ko":"토비는 축구를 정말 좋아해요.","q":[["뭐가","토비는 [이다]","Toby [is]"],["뭔데","열렬한 축구 팬.","[a] big soccer fan."]],"f":"뭔데","tip":"'좋아한다'를 '열렬한 팬이다'로. be동사 뒤에 '뭔데?'를 물으면 명사가 나와요.","u":[["나 커피 엄청 좋아해.","I'm a big coffee fan."],["그녀는 영화광이야.","She's a big movie fan."]]},{"s":"🤩","ko":"토비는 너무 신이 났어요.","q":[["뭐가","토비는 [이었다]","Toby [was]"],["어때","너무 신[난].","so excit[ed]."]],"f":"어때","tip":"be동사 뒤에 '어때?'를 물으면 상태(형용사)가 나와요.","u":[["나 엄청 긴장했어.","I was so nervous."],["그 영화 진짜 웃겼어.","The movie was really funny."]]},{"s":"🧁","ko":"엄마는 깜짝 파티를 열었어요.","q":[["뭐가","엄마는 던[졌]다","Mom [threw]"],["뭘","깜짝 파티를.","[a] surprise party."]],"f":"뭘","tip":"'파티를 열다'는 throw a party. 동사 뒤에 '뭘?'을 물으면 목적어가 바로 와요.","u":[["우리 파티 열자.","Let's throw a party."],["친구들이 송별회를 열어 줬어.","My friends threw a farewell party."]]},{"s":"🎁","ko":"할머니는 토비에게 상자 하나를 주셨어요.","q":[["뭐가","할머니는 [줬]다","Grandma [gave]"],["뭐에게","토비에게","Toby"],["뭘","상자 [하나]를.","[a] box."]],"f":"뭐에게","tip":"주다·보내다는 '뭐에게?' 다음 '뭘?' 순서. 사람이 먼저예요.","u":[["좀 도와줄래?","Can you give me a hand?"],["걔가 나한테 문자 보냈어.","He sent me a text."]]},{"s":"🎀","ko":"토비는 빨간 리본이 달린 상자를 열었어요.","q":[["뭐가","토비는 열[었]다","Toby open[ed]"],["뭘","[그] 상자를","[the] box"],["어떤","빨간 리본[을 가진].","[with] [a] red ribbon."]],"f":"어떤","tip":"'어떤?'은 명사 바로 뒤에서 꾸며 줘요.","u":[["주머니 많은 가방 샀어.","I bought a bag with many pockets."],["귀 긴 강아지 좀 봐.","Look at the dog with long ears."]]},{"s":"🏃","ko":"토비는 공을 차러 밖으로 뛰어나갔어요.","q":[["뭐가","토비는 달려[갔]다","Toby [ran]"],["어디","밖으로","outside"],["왜","차기 [위해] [그] 공을.","[to] kick [the] ball."]],"f":"왜","tip":"'왜?'의 대답은 to + 동사로 뒤에 붙여요.","u":[["우유 사러 나갔어.","I went out to buy some milk."],["미안하다고 하려고 전화했어.","I called you to say sorry."]]},{"s":"🎤","ko":"친구들은 한목소리로 노래했어요.","q":[["뭐가","[그의] 친구[들]은 노래[했]다","[His] friend[s] [sang]"],["어떻게","한 목소리 [안에서].","[in] one voice."]],"f":"어떻게","tip":"'한목소리로'는 in one voice. '어떻게?'의 대답은 동사 뒤에 붙여요.","u":[["작은 목소리로 말해 줘.","Please speak in a low voice."],["그는 큰 소리로 대답했어.","He answered in a loud voice."]]},{"s":"💃","ko":"모두 마당에 나와 있었어요.","q":[["뭐가","모두가 [이었다]","Everyone [was]"],["어디","[밖에] [그] 마당 [안에].","[out] [in] [the] yard."]],"f":"어디","tip":"'나와 있다'는 쉽게 be out. '어디?'는 전치사 + 장소로 문장 뒤에.","u":[["애들은 정원에 나와 있어.","The kids are out in the garden."],["그는 지금 밖에 나가 있어.","He's out right now."]]},{"s":"🌙","ko":"토비는 그날 밤 늦게 잠이 들었어요.","q":[["뭐가","토비는 잠들[었]다","Toby [fell] asleep"],["언제","늦게 그날 밤.","late that night."]],"f":"언제","tip":"'언제?'는 맨 마지막. 영어는 '어디' 다음에 '언제'가 와요.","u":[["오늘 아침 일찍 일어났어.","I got up early this morning."],["다음 주에 봐.","See you next week."]]}]},
+{"id":"v3","no":"3편","color":"#1f9d57","title":"토비의 첫 캠핑","sub":"ABC블럭 13단어 동화","desc":"A블록 a·the·-s, B블록 to·-ing, C블록 that·what·if·who·when·where·why·how. 13단어가 한 문장씩 나와요.","lines":[{"s":"⛺","ko":"토비에게 새 텐트가 생겼어요.","p":[["토비는","Toby"],["얻[었]다","[got]"],["새 텐트 [하나]를.","[a] new tent."]],"g":["A","a"],"tip":"'생겼다'는 쉽게 got. 하나면 명사 앞에 a를 꼭 붙여요.","u":[["나 새 폰 생겼어.","I got a new phone."],["그녀는 일자리가 생겼어.","She got a job."]]},{"s":"🔍","ko":"텐트는 둘이 쓰기엔 너무 작았어요.","p":[["[그] 텐트는 [이었다]","[The] tent [was]"],["너무 작은","too small"],["둘[에게는].","[for] two."]],"g":["A","the"],"tip":"앞에서 말한 바로 그 텐트니까 the. '~하기엔 너무 ~한'은 too + 형용사 + for.","u":[["그 신발은 나한테 너무 커.","The shoes are too big for me."],["그 방은 우리한테 너무 작았어.","The room was too small for us."]]},{"s":"🍡","ko":"토비는 가방에 마시멜로를 가득 담았어요.","p":[["토비는","Toby"],["채[웠]다","fill[ed]"],["[그의] 가방을","[his] bag"],["마시멜로[들][로].","[with] marshmallow[s]."]],"g":["A","-s"],"tip":"여러 개면 -s. '가득 담다'는 fill A with B로 말해요.","u":[["컵에 물을 가득 채웠어.","I filled the cup with water."],["그녀는 상자에 책을 가득 담았어.","She filled the box with books."]]},{"s":"✨","ko":"토비는 빨리 별을 보고 싶었어요.","p":[["토비는","Toby"],["기다릴 [수 없었다]","[couldn't] wait"],["볼 [것을] [그] 별[들]을.","[to] see [the] star[s]."]],"g":["B","to"],"tip":"to는 미래 화살표. '빨리 ~하고 싶다'는 can't wait to로 말해요.","u":[["빨리 너 보고 싶어.","I can't wait to see you."],["빨리 집에 가고 싶어.","I can't wait to go home."]]},{"s":"🌲","ko":"숲속 산책은 즐거웠어요.","p":[["걷[는 것]은","Walk[ing]"],["[그] 숲 [속에서]","[in] [the] forest"],["[이었다] 재미있는.","[was] fun."]],"g":["B","-ing"],"tip":"-ing는 생생 카메라. '걷는 것'이 통째로 주어가 돼요.","u":[["요리하는 건 재미있어.","Cooking is fun."],["너랑 얘기하는 거 즐거웠어.","Talking with you was fun."]]},{"s":"☁️","ko":"아빠는 오늘 밤 비가 안 올 거라고 했어요.","p":[["아빠는","Dad"],["말[했]다","[said]"],["비가 오지 않을 거[라고]","[that] it [wouldn't] rain"],["오늘 밤.","tonight."]],"g":["C","that"],"tip":"문장을 통째로 담을 땐 that 상자. '~라고, ~라는 것'이에요.","u":[["네 말이 맞는 것 같아.","I think that you're right."],["그는 바쁘다고 했어.","He said that he was busy."]]},{"s":"👀","ko":"토비는 아빠가 하는 걸 지켜봤어요.","p":[["토비는","Toby"],["지켜[봤]다","watch[ed]"],["[무엇을] 아빠가 [했]는지.","[what] Dad [did]."]],"g":["C","what"],"tip":"'~하는 것(무엇)'을 통째로 담으면 what 상자.","u":[["무슨 말인지 모르겠어.","I don't know what you mean."],["뭐 샀는지 보여 줘.","Show me what you bought."]]},{"s":"🔥","ko":"토비는 불을 피워도 되는지 물었어요.","p":[["토비는","Toby"],["물[었]다","ask[ed]"],["그가 피울 수 있[는지]","[if] he [could] make"],["불 [하나]를.","[a] fire."]],"g":["C","if"],"tip":"'~인지 아닌지'는 if 상자.","u":[["도움 필요하면 말해.","Tell me if you need help."],["그녀 괜찮은지 궁금해.","I wonder if she's okay."]]},{"s":"🎸","ko":"토비는 기타를 치는 한 소년을 만났어요.","p":[["토비는","Toby"],["만[났]다","[met]"],["[한] 소년을","[a] boy"],["[쳤던] [그] 기타를.","[who] play[ed] [the] guitar."]],"g":["C","who"],"tip":"사람 뒤에 문장을 붙여 설명할 땐 who 상자.","u":[["파리에 사는 친구 있어.","I have a friend who lives in Paris."],["나 도와준 사람이 그야.","He's the guy who helped me."]]},{"s":"⏰","ko":"토비는 그 소년이 언제 기타를 배웠는지 물었어요.","p":[["토비는","Toby"],["물[었]다","ask[ed]"],["[언제] 그가 배[웠]는지","[when] he learn[ed]"],["[그] 기타를.","[the] guitar."]],"g":["C","when"],"tip":"'언제 ~했는지'는 when 상자. 의문사 + 주어 + 동사 순서예요.","u":[["가게 언제 여는지 알아?","Do you know when the store opens?"],["우리 언제 만났는지 까먹었어.","I forgot when we met."]]},{"s":"🎒","ko":"토비는 마시멜로를 어디 뒀는지 보여 줬어요.","p":[["토비는","Toby"],["보여 [줬]다","show[ed]"],["그에게","him"],["[어디에] 그가 [뒀]는지","[where] he [put]"],["[그] 마시멜로[들]을.","[the] marshmallow[s]."]],"g":["C","where"],"tip":"'어디에 ~했는지'는 where 상자.","u":[["내 폰 어디 있는지 알아?","Do you know where my phone is?"],["어디 사는지 알려 줘.","Tell me where you live."]]},{"s":"😄","ko":"소년은 토비가 왜 웃는지 물었어요.","p":[["[그] 소년은","[The] boy"],["물[었]다","ask[ed]"],["[왜] 토비가 웃고 있[는지].","[why] Toby [was] smil[ing]."]],"g":["C","why"],"tip":"'왜 ~하는지'는 why 상자. 상자 안은 의문문 순서가 아니에요.","u":[["걔 왜 화났는지 모르겠어.","I don't know why he's angry."],["왜 늦었는지 말해 봐.","Tell me why you're late."]]},{"s":"🌕","ko":"토비는 친구 사귀기가 얼마나 쉬운지 알게 됐어요.","p":[["토비는","Toby"],["알게 [됐]다","learn[ed]"],["[얼마나] 쉬[웠]는지","[how] easy it [was]"],["사귀[는 것이] 친구 [하나]를.","[to] make [a] friend."]],"g":["C","how"],"tip":"'어떻게·얼마나 ~한지'는 how 상자.","u":[["그거 요리하는 법 알아.","I know how to cook it."],["내가 얼마나 행복한지 몰라.","You don't know how happy I am."]]}]},
+{"id":"v4","no":"심화 1편","color":"#e5484d","title":"토비, 바다에 가다","sub":"영한법 심화 스피킹 규칙 1편 · 주어 4규칙","desc":"사람이 주인공, 너는 모두의 이름, 물건도 말하고 데려가요. 주어 규칙 네 개가 열 문장에 들어 있어요.","lines":[{"s":"🗓️","ko":"오늘 토비는 시간이 많았어요.","p":[["토비는 [이었다]","Toby [was]"],["한가한","free"],["오늘.","today."]],"a":["주어 규칙 1 · 사람이 주인공","#e5484d"],"tip":"우리말: 시간·배·지갑이 주인공 → 영어: 그 일을 겪는 사람(나·너)이 주인공","u":[["오늘 시간 돼?","Are you free today?"],["머리가 아파.","I have a headache."]]},{"s":"🗺️","ko":"지도에 바다가 가깝다고 나와 있었어요.","p":[["[그] 지도는","[The] map"],["말[했]다","[said]"],["[그] 바다가 [이었다]","[the] sea [was]"],["가까운.","close."]],"a":["주어 규칙 3 · 물건도 말하고 본다","#e5484d"],"tip":"우리말: 안내문에 ~라고 쓰여 있다 → 영어: 물건이 주인공 + 말한다","u":[["안내문에 신발 벗으라고 쓰여 있어.","The sign says to take off your shoes."],["안내문에 여기서 사진 찍지 말라고 쓰여 있어요.","The sign says not to take pictures here."]]},{"s":"🛣️","ko":"이 길로 가면 바다가 나와요.","p":[["이 길은","This road"],["데려간다","take[s]"],["너를","you"],["[그] 바다[로].","[to] [the] sea."]],"a":["주어 규칙 4 · 물건이 사람을 데려간다","#e5484d"],"tip":"우리말: 내가 가면 ~가 나온다 → 영어: 물건이 주인공 + 데려간다·준다·만든다","u":[["그 영화 보면 어린 시절이 생각나.","That movie takes me back to my childhood."],["이 버스 타면 시청에 가요.","This bus takes you to City Hall."]]},{"s":"🌊","ko":"바다에 오니 토비는 기분이 좋아졌어요.","p":[["[그] 바다는","[The] sea"],["만들[었]다","[made]"],["토비를","Toby"],["느끼게 좋은.","feel good."]],"a":["주어 규칙 4 · 물건이 사람을 데려간다","#e5484d"],"tip":"우리말: 내가 가면 ~가 나온다 → 영어: 물건이 주인공 + 데려간다·준다·만든다","u":[["이 길로 가면 바다가 나와.","This road takes you to the sea."],["비 덕분에 우리 오늘 쉬는 날이야.","The rain gave us a day off today."]]},{"s":"🪧","ko":"표지판에 여기서 수영하지 말라고 쓰여 있었어요.","p":[["[그] 표지판은","[The] sign"],["말[했]다","[said]"],["수영하지 [않는 것]을","[not] [to] swim"],["여기에서.","here."]],"a":["주어 규칙 3 · 물건도 말하고 본다","#e5484d"],"tip":"우리말: 안내문에 ~라고 쓰여 있다 → 영어: 물건이 주인공 + 말한다","u":[["일기예보에서 내일 비 온대.","The weather forecast says it'll rain tomorrow."],["시계 보니까 벌써 열 시야.","The clock says it's already ten."]]},{"s":"🚫","ko":"여기서는 수영하면 안 돼요.","p":[["너는","You"],["수영할 [수 없다]","[can't] swim"],["여기에서.","here."]],"a":["주어 규칙 2 · 너는 모두의 이름","#e5484d"],"tip":"우리말: 주인공이 안 보인다 → 영어: ‘너’ = 그 일을 하는 누구나","u":[["여기서는 사진을 찍을 수 없어요.","You can't take pictures here."],["돈으로 행복을 살 수는 없어.","You can't buy happiness with money."]]},{"s":"🏰","ko":"하지만 모래성은 쌓아도 돼요.","p":[["하지만 너는","But you"],["쌓을 [수 있다]","[can] build"],["모래성[들]을.","sandcastle[s]."]],"a":["주어 규칙 2 · 너는 모두의 이름","#e5484d"],"tip":"우리말: 주인공이 안 보인다 → 영어: ‘너’ = 그 일을 하는 누구나","u":[["이 식당은 미리 예약해야 해.","You need to book a table in advance."],["그 섬은 배로만 갈 수 있어.","You can only get to the island by boat."]]},{"s":"🍙","ko":"모래성을 다 쌓자 토비는 배가 고파 죽을 것 같았어요.","p":[["토비는","Toby"],["굶주리는 [중이었다]","[was] starv[ing]"],["[그] 모래성 [후에].","[after] [the] sandcastle."]],"a":["주어 규칙 1 · 사람이 주인공","#e5484d"],"tip":"우리말: 시간·배·지갑이 주인공 → 영어: 그 일을 겪는 사람(나·너)이 주인공","u":[["배고파 죽겠다.","I'm starving."],["지갑이 없어졌어.","I've lost my wallet."]]},{"s":"👒","ko":"그런데 모자가 없어졌어요.","p":[["토비는","Toby"],["잃어버[린 상태를 가진다]","[has] [lost]"],["[그의] 모자를.","[his] hat."]],"a":["주어 규칙 1 · 사람이 주인공","#e5484d"],"tip":"우리말: 시간·배·지갑이 주인공 → 영어: 그 일을 겪는 사람(나·너)이 주인공","u":[["시간이 없어.","I don't have time."],["배불러.","I'm full."]]},{"s":"🚌","ko":"이 버스를 타면 집에 가요.","p":[["이 버스는","This bus"],["데려간다","take[s]"],["너를","you"],["집으로.","home."]],"a":["주어 규칙 4 · 물건이 사람을 데려간다","#e5484d"],"tip":"우리말: 내가 가면 ~가 나온다 → 영어: 물건이 주인공 + 데려간다·준다·만든다","u":[["이 약 먹으면 금방 괜찮아질 거야.","This medicine will make you feel better soon."],["이 노래 들으면 기분이 좋아져.","This song makes me feel good."]]}],"adv":1},
+{"id":"v5","no":"심화 2편","color":"#f08c1a","title":"토비의 새 친구 맥스","sub":"영한법 심화 스피킹 규칙 2편 · 서술어 10규칙","desc":"동사 고르기, 시간 모양, 마음과 거리. 서술어 규칙 열 개가 한 문장씩 나와요.","lines":[{"s":"🤝","ko":"토비는 길에서 새 친구를 사귀었어요.","p":[["토비는","Toby"],["만들[었]다","[made]"],["새 친구 [한 명]을","[a] new friend"],["[그] 길 [위에서].","[on] [the] road."]],"a":["서술어 규칙 1 · 하다는 만들다","#f08c1a"],"tip":"우리말: 사귀다·저지르다·결정하다 → 영어: 만들다 + 명사 하나","u":[["새 친구 사귀었어.","I made a new friend."],["제가 실수를 저질렀습니다.","I made a mistake."]]},{"s":"🐚","ko":"맥스는 바닷가에서 태어났어요.","p":[["맥스는","Max"],["낳아[졌다]","[was] [born]"],["[그] 바다 [옆에서].","[by] [the] sea."]],"a":["서술어 규칙 8 · 우리말은 했다, 영어는 되어 있다","#f08c1a"],"tip":"우리말: 태어났다 · 하기로 했다 · 끝났다 → 영어: ‘되어 있다’로 말한다","u":[["나 서울에서 태어났어.","I was born in Seoul."],["우리 아홉 시에 만나기로 했잖아.","We were supposed to meet at nine."]]},{"s":"🧭","ko":"맥스는 지도를 잃어버렸어요. 지금도 없어요.","p":[["맥스는","Max"],["잃어버[린 상태를 가진다]","[has] [lost]"],["[그의] 지도를.","[his] map."]],"a":["서술어 규칙 6 · 했어의 세 갈래","#f08c1a"],"tip":"우리말: ‘했어’ 하나로 다 말한다 → 영어: 끝난 일은 ‘했다’, 지금까지 이어지면 ‘~한 상태를 가진다’","u":[["나 열쇠 잃어버렸어. 지금도 없어.","I've lost my key."],["나 어제 열쇠 잃어버렸어.","I lost my key yesterday."]]},{"s":"👉","ko":"토비가 말했어요. \"제가 길을 안내해 드릴게요.\"","p":[["나는","I['ll]"],["보여 줄 [것이다]","show"],["너에게","you"],["[그] 길을.","[the] way."]],"a":["서술어 규칙 4 · 군더더기 빼기","#f08c1a"],"tip":"우리말: ~하도록 하겠습니다 · ~해 드리겠습니다 → 영어: 동사 하나로 짧게","u":[["내일 연락드리도록 하겠습니다.","I'll call you tomorrow."],["제가 설명을 드리겠습니다.","I'll explain."]]},{"s":"⛈️","ko":"\"하늘 좀 봐. 곧 비 오겠다.\"","p":[["봐","Look [at]"],["[그] 하늘을.","[the] sky."],["그것은 비 올 [참이다]","It['s] [going] [to] rain"],["곧.","soon."]],"a":["서술어 규칙 7 · 미래는 세 얼굴","#f08c1a"],"tip":"우리말: ‘할게 · 하겠다 · 해’가 섞여 있다 → 영어: 할게 · 할 참이다 · (정해진 일은) 하는 중이다","u":[["내가 나갈게!","I'll get it!"],["나 다음 달에 이사 가.","I'm moving next month."]]},{"s":"💨","ko":"\"우리 서두르는 게 좋겠다.\"","p":[["우리는","We['d]"],["서두르는 게 [낫다].","[better] hurry."]],"a":["서술어 규칙 9 · 조동사는 마음 온도계","#f08c1a"],"tip":"우리말: 틀림없이 · ~는 게 좋겠다 · 해야 해 → 영어: 동사 앞 한 단어로 마음의 세기를 말한다","u":[["그거 틀림없이 서진이 거야.","It must be Seojin's."],["너 일찍 자는 게 좋겠다.","You'd better go to bed early."]]},{"s":"🚪","ko":"둘은 할머니 댁 문을 두드렸어요. \"문 좀 열어 주시겠어요?\"","p":[["[할 수 있으실까요]","[Could]"],["당신은","you"],["여는 거","open"],["[그] 문을?","[the] door?"]],"a":["서술어 규칙 10 · 존댓말은 거리로","#f08c1a"],"tip":"우리말: ~해 주시겠어요 (말끝을 높인다) → 영어: 한 걸음 물러서서 말한다 (could · would)","u":[["창문 좀 열어 주시겠어요?","Could you open the window?"],["문 좀 닫아 주시겠어요?","Would you mind closing the door?"]]},{"s":"🎸","ko":"맥스는 요즘 기타를 배워요.","p":[["맥스는","Max"],["배우는 [중이다]","[is] learn[ing]"],["[그] 기타를","[the] guitar"],["요즘.","these day[s]."]],"a":["서술어 규칙 5 · 우리말 현재는 넓다","#f08c1a"],"tip":"우리말: 달려 · 배워 · 와 — 모두 같은 모양 → 영어: 늘 하는 일은 ‘한다’, 지금 하는 일은 ‘하는 중이다’","u":[["그는 아침마다 달려.","He runs every morning."],["나 요즘 수영 배워.","I'm learning to swim these days."]]},{"s":"📸","ko":"셋은 같이 사진을 찍었어요.","p":[["그들은","They"],["가져[갔]다","[took]"],["사진 [한 장]을","[a] picture"],["함께.","together."]],"a":["서술어 규칙 2 · 큰 그릇 동사","#f08c1a"],"tip":"우리말: 찍다·타다·청하다 — 동사가 제각각 → 영어: 큰 그릇 동사 하나(가져가다·요청하다)","u":[["우리 사진 찍자.","Let's take a picture."],["지하철 타고 가.","Take the subway."]]},{"s":"🎂","ko":"토비가 말했어요. \"내 생일 잊지 마!\"","p":[["기억해","Remember"],["[나의] 생일을!","[my] birthday!"]],"a":["서술어 규칙 3 · 부정과 긍정 뒤집기","#f08c1a"],"tip":"우리말: 잊지 마 · 포기하지 마 · 별로야 → 영어: 기억해 · 계속해 · 좋다고 생각하지 않는다","u":[["잊지 말고 전화해.","Remember to call me."],["포기하지 마.","Keep going."]]}],"adv":1},
+{"id":"v6","no":"심화 3편","color":"#2f6fed","title":"토비의 멋진 일요일","sub":"영한법 심화 스피킹 규칙 3편 · 필수어 9규칙","desc":"뭘·뭔데·어때 자리를 채우는 필수어 규칙 아홉 개가 한 문장씩 나와요.","lines":[{"s":"🏠","ko":"토비네 집엔 방이 세 개 있어요.","p":[["토비[의] 집은","Toby['s] house"],["가지고 있다","ha[s]"],["세 개의 방[들]을.","three room[s]."]],"a":["필수어 규칙 1 · 있다는 가지다, 수는 꼭 센다","#2f6fed"],"tip":"우리말: ~에 ~가 있다 → 영어: ~가 ~를 가지고 있다 + 수는 꼭 센다","u":[["우리 집엔 방이 세 개 있어.","My house has three rooms."],["나 남동생 둘 있어.","I have two younger brothers."]]},{"s":"🌴","ko":"엄마는 휴가 중이에요.","p":[["엄마는 [있다]","Mom [is]"],["휴가 [위에].","[on] vacation."]],"a":["필수어 규칙 5 · 상태는 위치 조각으로","#2f6fed"],"tip":"우리말: 곤란해 · 휴가 중이야 · 회의 중이야 → 영어: ~ 안에 · ~ 위에 있다","u":[["나 지금 곤란해.","I'm in trouble now."],["그녀는 휴가 중이야.","She's on vacation."]]},{"s":"👔","ko":"아빠도 오늘 출근 안 해요.","p":[["아빠는","Dad"],["가는 [중이 아니다]","[isn't] go[ing]"],["일하[러]","[to] work"],["오늘.","today."]],"a":["필수어 규칙 3 · 어린이에게 설명하듯 쉽게","#2f6fed"],"tip":"우리말: 출근 · 복학 · 연락 같은 어려운 말 → 영어: 쉬운 말로 풀어서 말한다","u":[["나 오늘 출근 안 해.","I'm not going to work today."],["나 복학했어.","I went back to school."]]},{"s":"💡","ko":"부엌 불이 켜져 있었어요.","p":[["[그] 부엌 불[들]은","[The] kitchen light[s]"],["[이었다]","[were]"],["켜진.","[on]."]],"a":["필수어 규칙 6 · 동사를 방향 단어로","#2f6fed"],"tip":"우리말: 켜져 있다 · 다 됐다 · 나갔다 → 영어: 이다 + 방향 단어 (on · up · out)","u":[["불 켜져 있어.","The lights are on."],["시간 다 됐어.","Time's up."]]},{"s":"🍳","ko":"아빠는 요리를 잘해요.","p":[["아빠는 [이다]","Dad [is]"],["좋은 요리사.","[a] good cook."]],"a":["필수어 규칙 4 · 잘한다는 좋은 무엇","#2f6fed"],"tip":"우리말: ~를 잘해 → 영어: 좋은 ~이다","u":[["그녀는 노래를 잘해.","She's a good singer."],["그는 요리를 잘해.","He's a good cook."]]},{"s":"💈","ko":"아침을 먹고 토비는 머리를 잘랐어요.","p":[["토비는","Toby"],["가[졌]다","[had]"],["[그의] 머리를","[his] hair"],["잘[린]","[cut]"],["아침 식사 [후에].","[after] breakfast."]],"a":["필수어 규칙 7 · 직접 했나, 시켰나","#2f6fed"],"tip":"우리말: 머리 염색했어 (남이 해 줘도 ‘했어’) → 영어: 시켰으면 ‘가졌다 + 뭘 + 어떻게(된)’","u":[["(미용실에서) 나 머리 염색했어.","I had my hair dyed."],["(정비소에서) 나 차 고쳤어.","I had my car fixed."]]},{"s":"🪞","ko":"토비는 거울을 한번 봤어요.","p":[["토비는","Toby"],["취[했]다","[took]"],["[한 번] 보기를","[a] look"],["[그] 거울 [안에서].","[in] [the] mirror."]],"a":["필수어 규칙 2 · 동작을 상자로","#2f6fed"],"tip":"우리말: 봐 · 전화할게 · 샤워할게 → 영어: 동작을 명사 상자에 담고 ‘주다 · 취하다’","u":[["한번 봐 봐.","Take a look."],["내일 전화할게.","I'll give you a call tomorrow."]]},{"s":"😎","ko":"\"저 멋있어요?\" 엄마가 말했어요. \"그런 것 같아.\"","p":[["나는","I"],["생각한다","think"],["그렇게.","so."]],"a":["필수어 규칙 9 · 빈자리를 채우는 영어","#2f6fed"],"tip":"우리말: 그럴 것 같아 · 아니길 바라 (뭘 자리가 비어 있다) → 영어: so · not · it 같은 작은 조각으로 채운다","u":[["(시험 어렵지 않겠지?) 아니길 바라.","I hope not."],["(이거 네 거야?) 아니, 그거 내 거 아니야.","No, it's not mine."]]},{"s":"😘","ko":"엄마가 토비 볼에 뽀뽀했어요.","p":[["엄마는","Mom"],["뽀뽀[했]다","kiss[ed]"],["토비를","Toby"],["[그] 볼 [위에].","[on] [the] cheek."]],"a":["필수어 규칙 8 · 사람 먼저, 부위는 뒤에","#2f6fed"],"tip":"우리말: 내 어깨를 쳤다 → 영어: 나를 쳤다 + 그 어깨 위에","u":[["그녀가 내 어깨를 툭 쳤어.","She tapped me on the shoulder."],["그가 내 손을 잡았어.","He took me by the hand."]]}],"adv":1},
+{"id":"v7","no":"심화 4편","color":"#1f9d57","title":"토비의 달리기 대회","sub":"영한법 심화 스피킹 규칙 4편 · 수식어·부가어 10규칙","desc":"명사를 뒤에서 꾸미고, 어디·언제·어떻게·왜를 붙이는 규칙 열 개가 나와요.","lines":[{"s":"🧢","ko":"빨간 모자를 쓴 곰이 토비예요.","p":[["[그] 곰은","[The] bear"],["[그] 빨간 모자 [안의]","[in] [the] red hat"],["[이다] 토비.","[is] Toby."]],"a":["수식어·부가어 규칙 1 · 꾸밈은 명사 조각으로","#8b5cf6"],"tip":"우리말: 빨간 모자 쓴 남자 (꾸밈이 앞) → 영어: 명사 먼저, 꾸밈은 뒤에 ‘어떤’ 조각으로","u":[["빨간 모자 쓴 저 남자 누구야?","Who's that man in the red hat?"],["안경 낀 그 남자 알아?","Do you know the man with glasses?"]]},{"s":"🏃","ko":"토비는 연습하느라 바빴어요.","p":[["토비는 [이었다]","Toby [was]"],["바쁜","busy"],["연습하[면서].","practic[ing]."]],"a":["수식어·부가어 규칙 6 · 동작 두 개를 한 줄로","#1f9d57"],"tip":"우리말: 웃으면서 뛰었다 · 숙제하느라 바쁘다 → 영어: 큰 동작 + ‘하면서’ 조각","u":[["아이들이 웃으면서 뛰어다녔어.","The kids ran around laughing."],["나 숙제하느라 바빠.","I'm busy doing my homework."]]},{"s":"👍","ko":"맥스가 말했어요. \"틀림없이 네가 이길 거야.\"","p":[["나는 확신한다","I['m] sure"],["네가 이길 [것이다].","you['ll] win."]],"a":["수식어·부가어 규칙 10 · 꾸밈말을 나는 문장으로","#1f9d57"],"tip":"우리말: 틀림없이 · 아마 · 아쉽게도 (꾸밈말) → 영어: 나는 확신한다 · 짐작한다 · 걱정이다 (나는 문장)","u":[["틀림없이 그녀 말이 맞아.","I'm sure she's right."],["걔 아마 집에 있을걸.","I guess he's home."]]},{"s":"🪽","ko":"\"나한테 날개가 있으면 날아갈 텐데.\"","p":[["[만약] 내가 가진[다면]","[If] I [had]"],["날개[들]을,","wing[s],"],["나는 날 [텐데].","I['d] fly."]],"a":["수식어·부가어 규칙 8 · 가능성 손잡이","#1f9d57"],"tip":"우리말: ~면 ~할 텐데 · ~면 ~할게 → 영어: 꿈같은 일은 시간을 한 칸 뒤로, 일어날 법한 일은 그대로","u":[["내가 너라면 그거 산다.","If I were you, I'd buy it."],["내일 비 오면 나 집에 있을게.","If it rains tomorrow, I'll stay home."]]},{"s":"🌧️","ko":"비 때문에 경기가 늦게 시작됐어요.","p":[["[그] 경기는","[The] race"],["시작[했]다","start[ed]"],["늦게","late"],["[그] 비 [때문에].","[because] [of] [the] rain."]],"a":["수식어·부가어 규칙 5 · 길게를 짧게로 압축기","#1f9d57"],"tip":"우리말: 비가 와서 · 인사도 안 하고 (긴 문장) → 영어: 짧은 조각 하나로 (~ 때문에 · ~ 없이)","u":[["비가 와서 경기가 취소됐어.","The game was canceled because of the rain."],["너 덕분에 우리가 이겼어.","We won thanks to you."]]},{"s":"🔁","ko":"토비는 계속 달렸어요.","p":[["토비는","Toby"],["계속[했]다","[kept]"],["달리[는 것]을.","runn[ing]."]],"a":["수식어·부가어 규칙 9 · 꾸밈말을 동사로","#1f9d57"],"tip":"우리말: 혹시 · 계속 · 겨우 (꾸밈말) → 영어: 마침 되다 · 계속하다 · 해내다 (동사)","u":[["혹시 그 사람 번호 알아?","Do you happen to know his number?"],["그는 계속 나한테 전화해.","He keeps calling me."]]},{"s":"📣","ko":"엄마가 부르자 토비가 외쳤어요. \"엄마, 지금 가요!\"","p":[["나는 오는 [중이다],","I['m] com[ing],"],["엄마!","Mom!"]],"a":["수식어·부가어 규칙 2 · 내 쪽에서 본 순서","#1f9d57"],"tip":"우리말: 먼저 가세요 · 지금 가요 → 영어: 순서와 방향을 나(또는 듣는 사람) 기준으로 말한다","u":[["먼저 가세요.","After you."],["이쪽으로 오세요.","Follow me."]]},{"s":"🏁","ko":"토비는 뛰어서 결승선을 넘었어요.","p":[["토비는","Toby"],["뛰[었]다","[ran]"],["[그] 결승선을 [가로질러].","[across] [the] finish line."]],"a":["수식어·부가어 규칙 4 · 어떻게는 동사, 결과는 방향 단어","#1f9d57"],"tip":"우리말: 뛰어서 갔다 · 걸어서 들어왔다 → 영어: 뛰었다 + 집으로 · 걸었다 + 안으로","u":[["그는 뛰어서 집에 갔어.","He ran home."],["그녀가 걸어서 들어왔어.","She walked in."]]},{"s":"🤔","ko":"토비가 맥스에게 물었어요. \"어떻게 생각해?\"","p":[["무엇을","What"],["생각하니 너는?","[do] you think?"]],"a":["수식어·부가어 규칙 7 · 묻는 말 바꾸기","#1f9d57"],"tip":"우리말: 뭐라고 해? · 어떻게 생각해? → 영어: 어떻게 말하니? · 무엇을 생각하니?","u":[["그거 영어로 뭐라고 해?","How do you say it in English?"],["누구세요?","Who is it?"]]},{"s":"🏡","ko":"집에 돌아온 토비가 외쳤어요. \"저 왔어요!\"","p":[["나는 [이다]","I['m]"],["집에!","home!"]],"a":["수식어·부가어 규칙 3 · 있다·간다·왔다는 이다 하나","#1f9d57"],"tip":"우리말: 왔어 · 갈게 · 계셔 → 영어: 이다 + 어디","u":[["금방 갈게.","I'll be there soon."],["아빠는 아직 회사에 계셔.","My dad is still at work."]]}],"adv":1}];
+
+// normalize: pairs for every line
+// 대괄호 = 빨간 문법 표시. 원본은 pr/qr에 두고, 나머지 화면과 읽기에는 대괄호를 뺀 글을 쓴다
+const pl=s=>s.replace(/[\[\]]/g,"");
+VOLS.forEach(v=>v.lines.forEach(l=>{ if(l.q){l.qr=l.q;l.q=l.q.map(x=>[x[0],pl(x[1]),pl(x[2])]);l.pr=l.qr.map(x=>[x[1],x[2]]);l.p=l.q.map(x=>[x[1],x[2]])}else{l.pr=l.p;l.p=l.p.map(x=>[pl(x[0]),pl(x[1])])} l.enr=l.pr.map(x=>x[1]).join(" "); l.en=pl(l.enr); }));
+
+const KEY="ydStoryCamp1";
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const mk=(v,i)=>!!(S[v.id]&&S[v.id][i]);
+const setMk=(v,i,b)=>{S[v.id]=S[v.id]||{};S[v.id][i]=b?1:0;save();};
+const doneN=v=>v.lines.filter((_,i)=>mk(v,i)).length;
+
+const redH=s=>esc(s).replace(/\[/g,'<i class="r">').replace(/\]/g,"</i>");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let voice=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]US/i.test(v.lang));voice=vs.find(v=>/female|samantha|google us/i.test(v.name))||vs[0]||null}catch(e){}}
+if(typeof speechSynthesis!=="undefined"){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+function say(t,cb){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=0.88;if(voice)u.voice=voice;if(cb)u.onend=cb;speechSynthesis.speak(u)}catch(e){cb&&cb()}}
+function stop(){try{speechSynthesis.cancel()}catch(e){}}
+
+const st={view:"home",v:0,mode:"read",i:0,step:0,pick:[],pool:[],res:null,hide:true,auto:false};
+const app=document.getElementById("app");
+
+function badges(v,l){
+  if(l.a) return `<span class="bd" style="--bc:${l.a[1]}">${esc(l.a[0])}</span>`;
+  if(l.t) return l.t.map(n=>`<span class="bd" style="--bc:${RULES[n][1]}">${n}계명 ${RULES[n][0]}</span>`).join("");
+  if(l.f) return `<span class="bd" style="--bc:${QC[l.f]}">질문법 · ${l.f}?</span>`;
+  if(l.g) return `<span class="bd" style="--bc:${GC[l.g[0]]}">${l.g[0]}블록 · ${l.g[1]}</span>`;
+  return "";
+}
+function yhChips(l){
+  if(l.q) return l.qr.map(x=>`<span class="chip" style="border-color:${QC[x[0]]}"><small style="color:${QC[x[0]]}">(${x[0]})</small>${redH(x[1])}</span>`).join("");
+  return l.pr.map(x=>`<span class="chip">${redH(x[0])}</span>`).join("");
+}
+function enChips(l){
+  if(l.q) return l.qr.map(x=>`<span class="chip"><small style="color:${QC[x[0]]}">${x[0]}</small>${redH(x[2])}</span>`).join("");
+  return l.pr.map(x=>`<span class="chip">${redH(x[1])}</span>`).join("");
+}
+
+const volCard=(v,k)=>{const d=doneN(v),n=v.lines.length;return `<button class="vol" style="--vc:${v.color}" data-a="vol" data-k="${k}">
+    <div class="no">${v.no} · ${v.sub}</div><div class="tt">${esc(v.title)}</div><div class="ds">${esc(v.desc)}</div>
+    <div class="bar2"><b style="width:${Math.round(d/n*100)}%"></b></div><div class="pg">암송 완료 ${d} / ${n}문장</div></button>`};
+function home(){
+  app.innerHTML=`<h1>동화 한 편을 외우면<br>회화 문장이 입에서 나와요</h1>
+  <p class="lead">꼬마 곰 토비의 이야기 일곱 편. 문장마다 영한법 원리가 하나씩 숨어 있어요. 이야기 순서대로 외우면 원리가 장면과 함께 기억돼요.</p>
+  <h2>기본 동화 — 7계명 · 질문법 · ABC블럭</h2>
+  <div class="vols" style="margin-top:0">${VOLS.map((v,k)=>v.adv?"":volCard(v,k)).join("")}</div>
+  <h2>심화 동화 — 영한법 심화 스피킹 규칙 33개</h2>
+  <div class="vols" style="margin-top:0">${VOLS.map((v,k)=>v.adv?volCard(v,k):"").join("")}</div>
+  <h2>이렇게 훈련해요</h2>
+  <div class="how"><ol>
+   <li><b>동화 듣기</b> — 우리말 → 영한어 → 영어 순서로 한 장씩 넘겨요.</li>
+   <li><b>덩어리 조립</b> — 영어 덩어리를 순서대로 눌러 문장을 맞춰요.</li>
+   <li><b>통째 암송</b> — 우리말만 보고 영어로 말한 뒤 확인해요. 다 외우면 이야기 하나가 끝!</li>
+   <li><b>회화로 쓰기</b> — 외운 문장 틀에 다른 말을 넣어 실제 대화 문장으로 바꿔 봐요.</li>
+  </ol></div>`;
+}
+
+function volView(){
+  const v=VOLS[st.v];const modes=[["read","동화 듣기"],["build","덩어리 조립"],["recite","통째 암송"],["use","회화로 쓰기"]];
+  let h=`<h1 style="font-size:22px">${v.no} ${esc(v.title)}</h1><p class="lead">${v.sub} · ${v.lines.length}문장 · 암송 완료 ${doneN(v)}개</p>
+  <div class="tabs" role="group" aria-label="훈련 방식">${modes.map(m=>`<button class="tab" data-a="mode" data-m="${m[0]}" aria-pressed="${st.mode===m[0]}">${m[1]}</button>`).join("")}</div>`;
+  if(st.mode==="read") h+=readView(v);
+  else if(st.mode==="build") h+=buildView(v);
+  else if(st.mode==="recite") h+=reciteView(v);
+  else h+=useView(v);
+  app.innerHTML=h;
+}
+function dots(v){return `<div class="dots">${v.lines.map((_,i)=>`<i class="${i===st.i?"on":mk(v,i)?"ok":""}"></i>`).join("")}</div>`}
+function readView(v){
+  const l=v.lines[st.i];
+  return `<div class="card"><div class="scene" aria-hidden="true">${l.s}</div><div class="pn">${st.i+1} / ${v.lines.length}</div>
+   <div class="ko">${esc(l.ko)}</div>
+   ${st.step>=1?`<div class="lab">영한어 (영어 순서 우리말)</div><div class="chips yh">${yhChips(l)}</div>`:""}
+   ${st.step>=2?`<div class="lab">영어</div><div class="chips en">${enChips(l)}</div><div class="enline">${redH(l.enr)}</div>
+     <div class="badges">${badges(v,l)}</div><div class="tip">${esc(l.tip)}</div>`:""}
+   <div class="row">${st.step<2?`<button class="btn y" data-a="step">${st.step===0?"영한어 보기":"영어 보기"}</button>`:""}
+     <button class="btn" data-a="say">🔊 영어 듣기</button></div></div>
+  <div class="nav"><button class="btn" data-a="prev" ${st.i===0?"disabled":""}>← 이전</button>${dots(v)}<button class="btn" data-a="next" ${st.i===v.lines.length-1?"disabled":""}>다음 →</button></div>
+  <div class="row"><button class="btn y" data-a="auto">${st.auto?"■ 이어 듣기 멈추기":"▶ 이야기 전체 이어 듣기"}</button></div>
+  <p class="small">이어 듣기는 장면을 넘기며 영어 문장을 처음부터 끝까지 읽어 줘요.</p>`;
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function initBuild(v){const l=v.lines[st.i];const ids=l.p.map((_,k)=>k);let s=shuffle(ids);let g=0;while(ids.length>1&&s.join()===ids.join()&&g++<9)s=shuffle(ids);st.pool=s;st.pick=[];st.res=null;}
+function buildView(v){
+  const l=v.lines[st.i];if(!st.pool.length&&!st.pick.length)initBuild(v);
+  return `<div class="card"><div class="scene" aria-hidden="true">${l.s}</div><div class="pn">${st.i+1} / ${v.lines.length}</div>
+   <div class="ko">${esc(l.ko)}</div><div class="lab">영한어 힌트</div><div class="chips yh">${yhChips(l)}</div>
+   <div class="lab">영어 순서대로 누르세요</div>
+   <div class="slot" aria-label="고른 덩어리">${st.pick.map((k,j)=>`<button class="chip" data-a="unpick" data-j="${j}">${esc(l.p[k][1])}</button>`).join("")}</div>
+   <div class="pool" aria-label="남은 덩어리">${st.pool.map((k,j)=>`<button class="chip" data-a="pick" data-j="${j}">${esc(l.p[k][1])}</button>`).join("")}</div>
+   ${st.res?`<div class="res ${st.res}">${st.res==="ok"?"딩동댕! "+esc(l.en):"순서가 달라요. 다시 해 볼까요?"}</div>${st.res==="ok"?`<div class="badges">${badges(v,l)}</div><div class="tip">${esc(l.tip)}</div>`:""}`:""}
+   <div class="row"><button class="btn o" data-a="reset">다시 섞기</button><button class="btn" data-a="say">🔊 듣기</button></div></div>
+  <div class="nav"><button class="btn" data-a="prev" ${st.i===0?"disabled":""}>← 이전</button>${dots(v)}<button class="btn" data-a="next" ${st.i===v.lines.length-1?"disabled":""}>다음 →</button></div>`;
+}
+function reciteView(v){
+  const n=doneN(v);
+  return `<div class="score">우리말만 보고 영어로 소리 내 말한 뒤 <b>정답 보기</b>로 확인하세요. 맞으면 <b>외웠어요</b>.</div>
+  <div class="row" style="margin:0 0 12px"><button class="btn y" data-a="hideall">${st.hide?"영어 전부 보이기":"영어 전부 가리기"}</button><button class="btn" data-a="clearmk">기록 지우기</button></div>
+  <div class="list">${v.lines.map((l,i)=>`<div class="li ${mk(v,i)?"mk":""}"><div class="k">${i+1}. ${esc(l.ko)}</div>
+   <div class="e ${st.hide&&!(st.open||{})[i]?"hid":""}">${esc(l.en)}</div>
+   <div class="ctl"><button data-a="open" data-i="${i}">정답 보기</button><button data-a="sayi" data-i="${i}">🔊</button>
+   <button class="ok" data-a="mk" data-i="${i}" data-b="1">외웠어요</button><button class="no" data-a="mk" data-i="${i}" data-b="0">아직</button></div></div>`).join("")}</div>
+  <p class="score" style="margin-top:14px">${n===v.lines.length?"🎉 이야기 전체를 외웠어요! 이제 처음부터 끝까지 한 번에 말해 보세요.":`암송 완료 ${n} / ${v.lines.length}`}</p>`;
+}
+function useView(v){
+  const l=v.lines[st.i];const op=st.open||{};
+  return `<div class="card"><div class="pn">${st.i+1} / ${v.lines.length} · 외운 문장</div>
+   <div class="enline" style="margin-top:2px">${esc(l.en)}</div><div class="small" style="color:var(--muted)">${esc(l.ko)}</div>
+   <div class="badges">${badges(v,l)}</div>
+   <div class="lab">같은 틀로 회화 문장 만들기 — 우리말을 보고 먼저 말해 보세요</div>
+   ${l.u.map((u,k)=>`<div class="use"><div class="k">${esc(u[0])}</div>${op["u"+k]?`<div class="e">${esc(u[1])}</div>`:""}
+     <div class="row" style="justify-content:flex-start;margin-top:8px"><button class="btn o" data-a="uopen" data-k="${k}">${op["u"+k]?"가리기":"정답 보기"}</button><button class="btn" data-a="usay" data-k="${k}">🔊</button></div></div>`).join("")}
+  </div>
+  <div class="nav"><button class="btn" data-a="prev" ${st.i===0?"disabled":""}>← 이전</button>${dots(v)}<button class="btn" data-a="next" ${st.i===v.lines.length-1?"disabled":""}>다음 →</button></div>`;
+}
+function render(){st.view==="home"?home():volView();}
+function go(i){stop();st.auto=false;st.i=i;st.step=0;st.pool=[];st.pick=[];st.res=null;st.open={};render();}
+function autoPlay(){
+  const v=VOLS[st.v];if(!st.auto)return;st.step=2;render();
+  say(v.lines[st.i].en,()=>{if(!st.auto)return;setTimeout(()=>{if(!st.auto)return;if(st.i<v.lines.length-1){st.i++;autoPlay()}else{st.auto=false;render()}},900)});
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;const v=VOLS[st.v];
+  if(a==="home"){stop();st.auto=false;st.view="home";render();window.scrollTo(0,0);return}
+  if(a==="vol"){st.v=+b.dataset.k;st.view="vol";st.mode="read";st.hide=true;go(0);window.scrollTo(0,0);return}
+  if(a==="mode"){st.mode=b.dataset.m;st.open={};go(st.mode==="recite"?st.i:st.i);return}
+  if(a==="step"){st.step++;if(st.step===2)say(v.lines[st.i].en);render();return}
+  if(a==="say"){say(v.lines[st.i].en);return}
+  if(a==="prev"&&st.i>0){go(st.i-1);return}
+  if(a==="next"&&st.i<v.lines.length-1){go(st.i+1);return}
+  if(a==="auto"){if(st.auto){st.auto=false;stop();render()}else{st.auto=true;autoPlay()}return}
+  if(a==="pick"){const j=+b.dataset.j;st.pick.push(st.pool.splice(j,1)[0]);st.res=null;
+    if(!st.pool.length){const ok=st.pick.every((k,x)=>k===x);st.res=ok?"ok":"no";if(ok)say(v.lines[st.i].en)}render();return}
+  if(a==="unpick"){const j=+b.dataset.j;st.pool.push(st.pick.splice(j,1)[0]);st.res=null;render();return}
+  if(a==="reset"){st.pool=[];st.pick=[];initBuild(v);render();return}
+  if(a==="hideall"){st.hide=!st.hide;st.open={};render();return}
+  if(a==="open"){st.open=st.open||{};st.open[+b.dataset.i]=!st.open[+b.dataset.i];render();return}
+  if(a==="sayi"){say(v.lines[+b.dataset.i].en);return}
+  if(a==="mk"){setMk(v,+b.dataset.i,b.dataset.b==="1");render();return}
+  if(a==="clearmk"){S[v.id]={};save();render();return}
+  if(a==="uopen"){st.open=st.open||{};const k="u"+b.dataset.k;st.open[k]=!st.open[k];render();return}
+  if(a==="usay"){say(v.lines[st.i].u[+b.dataset.k][1]);return}
+});
+render();
+</script>
+</body>
+</html>

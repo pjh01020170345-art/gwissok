@@ -1,0 +1,640 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>영디슨 영한어 문법 훈련소</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&family=Lexend:wght@500;700&display=swap">
+<style>
+/* Layout: one column; home is a bookshelf of "dictionary pages" (one per lecture), each unit opens to a cream dictionary page + quiz-show stage. Unit accent color comes from the episode's setting. */
+:root{
+  --bg:#efe7f6; --paper:#fffaf0; --paper-line:#eadfca; --surface:#ffffff; --ink:#241a33; --muted:#6c6178; --line:#d9cfe6;
+  --stage:#1d1440; --stage-ink:#f4efff; --stage-muted:#b9add8;
+  --bar-tr:#4a4f5c; --bar-yh:#11788a; --bar-en:#c93a6a; --bar-ink:#ffffff;
+  --ok:#1f9d5a; --bad:#d9362b; --meh:#e0a100; --gold:#f2b705; --gold-ink:#2b2000;
+  --f-disp:"Jua","Noto Sans KR",system-ui,sans-serif;
+  --f-body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-en:"Lexend","Noto Sans KR",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#150f24; --paper:#231c33; --paper-line:#3a2f4d; --surface:#1d1630; --ink:#efe9f8; --muted:#a99fbc; --line:#3a2f4f;
+  --stage:#0e0920; --stage-ink:#f4efff; --stage-muted:#a99fcc;
+  --bar-tr:#3c414d; --bar-yh:#0e6878; --bar-en:#b0335d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#150f24; --paper:#231c33; --paper-line:#3a2f4d; --surface:#1d1630; --ink:#efe9f8; --muted:#a99fbc; --line:#3a2f4f;
+  --stage:#0e0920; --stage-ink:#f4efff; --stage-muted:#a99fcc;
+  --bar-tr:#3c414d; --bar-yh:#0e6878; --bar-en:#b0335d; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;display:flex;align-items:center;gap:10px}
+#back{border:1px solid var(--line);background:var(--surface);border-radius:999px;width:38px;height:38px;flex:none;font-size:18px}
+.brand{font-family:var(--f-disp);font-size:21px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stampcount{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+.stampcount b{color:var(--ink);font-variant-numeric:tabular-nums}
+h1{font-family:var(--f-disp);font-weight:400;font-size:clamp(28px,6.4vw,42px);line-height:1.2;margin:0;text-wrap:balance}
+h2{font-family:var(--f-disp);font-weight:400;font-size:clamp(22px,5vw,28px);margin:0;line-height:1.25;text-wrap:balance}
+.muted{color:var(--muted)}.small{font-size:14px}
+.hero{background:var(--stage);color:var(--stage-ink);border-radius:18px;padding:22px 20px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -40px -60px auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(242,183,5,.35),transparent 65%)}
+.hero p{color:var(--stage-muted);margin:8px 0 0;max-width:58ch;position:relative;z-index:1}
+.hero .row{position:relative;z-index:1}
+.chip{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;background:rgba(255,255,255,.12);color:var(--stage-ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:14px;position:relative;z-index:1}
+.flow div{border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700;color:var(--bar-ink)}
+.flow div span{display:block;font-size:11px;opacity:.8;font-weight:500}
+.f-tr{background:var(--bar-tr)}.f-yh{background:var(--bar-yh)}.f-en{background:var(--bar-en)}
+.grp{margin-top:22px}
+.grp h3{font-size:13.5px;margin:0 0 8px;color:var(--muted);letter-spacing:.06em;font-weight:700}
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.book{display:flex;gap:12px;align-items:stretch;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:0;overflow:hidden;min-height:96px}
+.book .spine{width:12px;flex:none;background:var(--acc)}
+.book .bd{padding:12px 12px 12px 0;flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.book .ep{font-size:12px;font-weight:700;color:var(--acc)}
+.book .tt{font-family:var(--f-disp);font-size:19px;line-height:1.25}
+.book .pt{font-size:12.5px;color:var(--muted)}
+.book .pg{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.book .pg i{flex:1;height:5px;border-radius:5px;background:var(--line);overflow:hidden;display:block}
+.book .pg i b{display:block;height:100%;background:var(--acc)}
+.book .st{font-family:var(--f-disp);color:var(--bad);border:2px solid var(--bad);border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font-size:12px;line-height:1.05;text-align:center;transform:rotate(-12deg);align-self:center;margin-right:10px;flex:none}
+.wide{grid-column:1/-1}
+.allstar{display:flex;align-items:center;gap:14px;text-align:left;border:0;width:100%;border-radius:14px;padding:16px;background:linear-gradient(110deg,var(--stage),#3a1f6b);color:var(--stage-ink);margin-top:12px}
+.allstar .ic{font-size:30px}
+.allstar b{font-family:var(--f-disp);font-weight:400;font-size:21px;display:block}
+.allstar span{font-size:13px;color:var(--stage-muted)}
+/* unit page */
+.uhead{border-radius:16px;padding:18px;background:var(--stage);color:var(--stage-ink);border-top:6px solid var(--acc)}
+.uhead .ep{color:var(--acc);font-weight:700;font-size:13px}
+.uhead p{color:var(--stage-muted);margin:4px 0 0;font-size:14px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.mode{display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:14px}
+.mode:hover{border-color:var(--acc)}
+.mode .k{font-family:var(--f-disp);font-size:20px}
+.mode .d{font-size:13px;color:var(--muted)}
+.mode .c{font-size:12.5px;font-weight:700;color:var(--acc);margin-top:4px;font-variant-numeric:tabular-nums}
+.mode .c.full{color:var(--ok)}
+/* dictionary page */
+.dict{background:var(--paper);border:1px solid var(--paper-line);border-radius:6px;padding:22px 20px;box-shadow:0 10px 28px -18px rgba(40,20,60,.45);position:relative}
+.dict .cap{font-size:12px;color:var(--bad);font-weight:700}
+.dict h2{border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:10px}
+.entry{padding:9px 0;border-bottom:1px dashed var(--paper-line)}
+.entry:last-child{border-bottom:0}
+.entry .hd{font-weight:900;color:var(--acc-ink,var(--acc))}
+.entry .ds{font-size:14.5px;margin-left:6px}
+.entry .ex{font-family:var(--f-en);font-size:14.5px;color:var(--bar-yh);margin-top:2px;cursor:pointer}
+.entry .ex:hover{text-decoration:underline}
+.dict .seal{position:absolute;right:14px;bottom:12px;font-family:var(--f-disp);color:var(--bad);border:3px solid var(--bad);border-radius:50%;width:70px;height:70px;display:grid;place-items:center;text-align:center;font-size:14px;line-height:1.1;transform:rotate(-14deg);opacity:.85}
+/* stage (quiz show) */
+.stage{background:var(--stage);color:var(--stage-ink);border-radius:16px;padding:18px;position:relative}
+.stage .top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--stage-muted);font-weight:700;font-variant-numeric:tabular-nums}
+.stage .q{font-family:var(--f-disp);font-size:clamp(22px,5.4vw,30px);line-height:1.35;margin:12px 0 4px;text-wrap:balance}
+.stage .q small{display:block;font-family:var(--f-body);font-size:14px;color:var(--stage-muted);font-weight:500}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:var(--stage-ink);border-radius:12px;padding:12px 14px;text-align:left;font-family:var(--f-en);font-weight:700;font-size:clamp(16px,4vw,19px);display:flex;gap:10px;align-items:center}
+.opt .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-family:var(--f-body);font-size:13px}
+.opt .tag{margin-left:auto;font-family:var(--f-disp);font-weight:400;font-size:20px;flex:none;transform:rotate(-6deg);padding:0 8px;border-radius:6px;border:2px solid currentColor}
+.opt.right{border-color:var(--ok);background:rgba(31,157,90,.2)}
+.opt.right .tag{color:#7ff0b0}
+.opt.wrong{border-color:var(--bad);background:rgba(217,54,43,.18)}
+.opt.wrong .tag{color:#ff9d93}
+.opt.meh{border-color:var(--meh);background:rgba(224,161,0,.16)}
+.opt.meh .tag{color:#ffd76a}
+.opt.dim{opacity:.45}
+.why{margin-top:12px;background:rgba(255,255,255,.08);border-radius:12px;padding:12px 14px;font-size:15px}
+.why b{color:var(--gold)}
+/* together */
+.bar{border-radius:12px;padding:10px 14px;color:var(--bar-ink)}
+.bar small{display:block;font-size:11.5px;font-weight:700;opacity:.85;letter-spacing:.04em}
+.bar div{font-weight:700;font-size:clamp(17px,4.4vw,21px);line-height:1.4}
+.bar.tr{background:var(--bar-tr)}.bar.yh{background:var(--bar-yh)}.bar.en{background:var(--bar-en)}
+.bar.en div{font-family:var(--f-en)}
+.bars{display:grid;gap:8px}
+.built{min-height:56px;border-bottom:2px dashed rgba(255,255,255,.25);display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 0;margin-top:12px}
+.built .ph{color:var(--stage-muted);font-size:14px}
+.tile{border:0;border-radius:9px;padding:7px 12px;font-family:var(--f-en);font-weight:700;font-size:16px;background:#fff;color:#241a33;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.tile.used{visibility:hidden}
+.built .tile{background:var(--bar-en);color:#fff}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.msg{min-height:24px;margin-top:10px;font-weight:700}
+.msg.good{color:#7ff0b0}.msg.bad{color:#ff9d93}
+.typing{width:100%;margin-top:12px;border:2px solid rgba(255,255,255,.25);border-radius:12px;background:rgba(255,255,255,.08);color:var(--stage-ink);padding:12px 14px;font:700 18px/1.5 var(--f-en);resize:vertical;min-height:70px}
+.typing:focus{outline:none;border-color:var(--gold)}
+.diff{font-family:var(--f-en);font-size:16px;line-height:1.9;margin-top:8px}
+.diff mark{background:transparent;color:#ffd76a;border-bottom:2px dashed #ffd76a}
+.diff s{color:var(--stage-muted)}
+/* lineup (3초 심문) */
+.lineup{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px;background:#2c3240;border-radius:12px;padding:14px 8px 10px;background-image:repeating-linear-gradient(0deg,transparent 0 22px,rgba(255,255,255,.06) 22px 23px)}
+.sus{border:0;background:transparent;color:#fff;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0}
+.sus .hat{width:34px;height:8px;background:#11131a;border-radius:3px;margin-bottom:-3px;position:relative}
+.sus .hat::before{content:"";position:absolute;left:7px;top:-8px;width:20px;height:9px;background:#11131a;border-radius:3px 3px 0 0}
+.sus .head{width:30px;height:30px;border-radius:50%;background:var(--sc)}
+.sus .body{width:52px;height:32px;border-radius:26px 26px 4px 4px;background:var(--sc)}
+.sus .nm{background:#fff;color:#241a33;font-family:var(--f-en);font-weight:700;border-radius:6px;padding:2px 10px;font-size:16px;margin-top:2px}
+.sus.pick .nm{background:var(--gold);color:var(--gold-ink)}
+.sus.out{opacity:.25}
+.sus.glow .head,.sus.glow .body{box-shadow:0 0 22px 6px rgba(242,183,5,.6)}
+.clock{width:46px;height:46px;border-radius:50%;border:3px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-family:var(--f-disp);font-size:24px;flex:none}
+.sent{font-family:var(--f-en);font-weight:700;font-size:clamp(18px,4.6vw,23px);color:#9fc2ff;margin-top:6px}
+.sent u{text-decoration:none;border-bottom:2px solid currentColor;padding:0 8px;color:var(--gold)}
+/* buttons */
+.btn{border:2px solid var(--ink);background:transparent;border-radius:10px;padding:9px 16px;font-weight:700}
+.btn.pri{background:var(--acc,var(--ink));border-color:var(--acc,var(--ink));color:#fff}
+.btn.ghost{border-color:var(--line)}
+.btn:disabled{opacity:.35;cursor:default}
+.stage .btn{border-color:rgba(255,255,255,.35);color:var(--stage-ink)}
+.stage .btn.pri{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.progress{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--muted);font-weight:700;margin:4px 0 10px;font-variant-numeric:tabular-nums}
+.done-card{text-align:center;padding:26px 18px}
+.done-card .big{font-family:var(--f-disp);font-size:clamp(46px,12vw,72px);line-height:1;color:var(--gold)}
+.foot{font-size:13px;color:var(--muted);margin-top:22px}
+.shake{animation:shake .35s}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+@media (max-width:560px){
+  .shelf,.modes{grid-template-columns:1fr}
+  .flow div{padding:7px 8px;font-size:12.5px}
+  .lineup{gap:4px}
+  .sus .body{width:44px}
+  .sus .nm{font-size:14px;padding:2px 6px}
+  .brand{font-size:19px}
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <button id="back" aria-label="뒤로" hidden>←</button>
+    <div class="brand">영디슨 영한어 문법 훈련소</div>
+    <div class="stampcount">수집 완료 <b id="stamps">0</b>/10</div>
+  </header>
+  <main id="main"></main>
+</div>
+
+<script src="native-voice.js"></script>
+<script>
+/* ─────────────── 데이터 ───────────────
+   영상 「스피킹 영어뇌 문법사전 시즌 2」 1~10편
+   quiz: [우리말, [[영어, 'x'(땡)|'m'(애매)], ...], 정답 영어, 해설]
+   tog : [번역식 우리말, 영한어, 영어, 다른 정답...]                                      */
+const UNITS=[
+{id:'u1',ep:'시즌 2 · 1편',title:'투명 단어를 찾아라',part:'주어 ① 투명 단어',acc:'#8b5cf6',
+ dict:[['it','날씨 · 시간 · 거리 · 상황의 빈 주어',"It's raining. / It's okay."],
+  ['a · the · ∅','처음 꺼냄(하나) · 서로 앎(그) · 셀 수 없음/전체(없음)','a dog · the door · coffee'],
+  ['they · you · one','막연한 사람들(가게·회사) · 누구나 · 같은 명사 대신',"They're closed. · You can't ~ · the big one"],
+  ['my · mine · this · that','우리 엄마 = my mom · 내 거 = mine','This is mine. / Is that yours?'],
+  ['a → an','모음 소리 앞에서는 an','an umbrella · an apple · an hour']],
+ quiz:[
+  ['비 와.',[['Is raining.','x']],"It's raining.",'날씨는 주인공이 없어요. 빈 주어 <b>It</b>을 꼭 넣어요.'],
+  ['(친구가 미안하다고 할 때) 괜찮아.',[["I'm okay.",'m']],"It's okay.","I'm okay는 '내 몸이 괜찮아'예요. 상황 전체가 괜찮을 땐 <b>It</b>."],
+  ['나 강아지 키워.',[['I have dog.','x']],'I have a dog.','처음 꺼내는 하나 → <b>a</b>'],
+  ['문 좀 닫아 줘.',[['Close a door, please.','x']],'Close the door, please.','서로 아는 그 문 → <b>the</b>'],
+  ['나 커피 좋아해.',[['I like the coffee.','x']],'I like coffee.','the coffee는 지금 여기 있는 그 커피만이에요. 커피 전체는 관사 없이!'],
+  ['그 가게, 오늘 문 닫았어.',[['The store closed today.','m']],"They're closed today.",'가게 · 회사 사람들은 막연한 <b>they</b>로 말해요.'],
+  ['여기서 사진 찍으면 안 돼요.',[['Picture is no here.','x']],"You can't take pictures here.",'규칙은 누구에게나 → <b>you</b>'],
+  ['(가게에서) 큰 걸로 주세요.',[["I'll take the big.",'x']],"I'll take the big one.",'같은 명사를 또 말하지 않고 <b>one</b>'],
+  ['우리 엄마는 선생님이야.',[['Our mom is a teacher.','x']],'My mom is a teacher.','우리말 "우리 엄마" = 영어 <b>my mom</b>'],
+  ['이거 내 거야.',[['This is my.','x']],'This is mine.','내 거 = <b>mine</b>'],
+  ['저거 네 거야?',[['Is that your?','x']],'Is that yours?','네 거 = <b>yours</b>']],
+ tog:[['지금 세 시야.','그것은 이다, 세 시.',"It's three o'clock."],
+  ['여기서 십 분 걸려.','그것은 걸린다, 십 분을, 여기서부터.','It takes ten minutes from here.'],
+  ['해가 떴어.','그 해가 있다, 위에.','The sun is up.'],
+  ['나 오늘 좋은 영화 하나 봤어.','나는 봤다, 좋은 영화 하나를, 오늘.','I watched a good movie today.'],
+  ['그 식당 음식 진짜 맛있어.','그들은 만든다, 훌륭한 음식을.','They make great food.'],
+  ['빨간 거 말고, 파란 거요.','그 빨간 하나 말고, 그 파란 하나.','Not the red one, the blue one.'],
+  ['우리 형은 키가 커.','나의 형은 이다, 키가 큰.','My brother is tall.'],
+  ['이거 네 가방이야?','이것은 이니, 너의 가방?','Is this your bag?']],
+ fin:['밖에 비가 와서, 우리 엄마가 나한테 우산 하나를 사 줬어.','그것은 비가 오고 있었다, 밖에. 그래서 나의 엄마가 사 줬다, 나에게, 우산 하나를.','It was raining outside, so my mom bought me an umbrella.']},
+
+{id:'u2',ep:'시즌 2 · 2편',title:'주어 자리 열쇠를 찾아라',part:'주어 ② 뭐가 자리 덩어리',acc:'#e64a8b',
+ dict:[['동작 열쇠 · -ing','하는 것은 → 동사 + -ing','Working out is fun.'],
+  ['그것 대역 · It ~ to','긴 주어는 뒤로, 앞자리는 It',"It's okay to make mistakes."],
+  ['포장 열쇠 · It ~ (that)','라는 것은 → 포장해서 뒤로',"It's clear (that) he lied."],
+  ['물음표 열쇠 · whether · 의문사','인지는 → 덩어리 안은 평범한 순서',"Who wins doesn't matter."],
+  ['무엇 · 든지 열쇠','하는 것은 = what · 누구든 = whoever','What you said is right.']],
+ quiz:[
+  ['운동하는 건 재밌어.',[['Work out is fun.','x']],'Working out is fun.','하는 것은 → 동사 + <b>-ing</b>'],
+  ['혼자 여행하는 건 위험할 수 있어.',[['Travel alone can be dangerous.','x']],'It can be dangerous to travel alone.','긴 주어는 뒤로 보내고, 앞자리는 <b>It</b>이 대신 서요.'],
+  ['무대에서 실수하는 건 괜찮아.',[['Make mistakes on stage is okay.','x']],"It's okay to make mistakes on stage.",'It이 앞자리, 진짜 주어 <b>to make mistakes</b>는 뒤로!'],
+  ['그가 거짓말했다는 건 분명해.',[['He lied is clear.','x']],"It's clear that he lied.",'라는 것은 → that으로 포장해서 뒤로. 말할 땐 that을 빼도 돼요.'],
+  ['그가 올지 안 올지는 중요하지 않아.',[['If he comes or not is not important.','x'],["He comes or not doesn't matter.",'x']],"Whether he comes or not doesn't matter.",'인지는 → 물음표 열쇠 <b>whether</b>'],
+  ['누가 이기는지는 상관없어.',[['Who wins is not matter.','x']],"Who wins doesn't matter.",'의문사는 그 자체가 열쇠! It doesn\'t matter who wins.도 정답이에요.'],
+  ['언제 시작하는지가 제일 중요해.',[['When do we start is the most important.','x'],['When start is important.','x']],'When we start is the most important thing.','덩어리 안에 들어가면 물음표가 사라지고 <b>평범한 순서</b>(we start)!'],
+  ['네가 말한 게 맞아.',[['That you said is right.','x']],'What you said is right.','하는 것은 = <b>what</b>'],
+  ['누구든 먼저 오는 사람이 이겨.',[['Who comes first wins.','m']],'Whoever comes first wins.','누구든 = <b>whoever</b>']],
+ tog:[['아침 먹는 건 중요해.','먹는 것, 아침을, 이다, 중요한.','Eating breakfast is important.'],
+  ['노래방 가는 건 재밌어.','가는 것, 노래방에, 이다, 재밌는.','Going to karaoke is fun.'],
+  ['외국어 배우는 건 쉽지 않아.','그것은 아니다 쉬운, 배우는 것, 외국어를.',"It's not easy to learn a foreign language."],
+  ['여기 주차하는 건 불가능해.','그것은 이다 불가능한, 주차하는 것, 여기에.',"It's impossible to park here."],
+  ['그녀가 우리 반이라는 게 놀라워.','그것은 이다 놀라운, 그녀가 있다는 것, 우리 반에.',"It's surprising that she's in our class."],
+  ['네가 괜찮다니 다행이야.','그것은 이다 다행인, 네가 괜찮다는 것.',"It's a relief that you're okay."],
+  ['어디서 만날지는 아직 안 정해졌어.','어디서 우리가 만날지는, 아직 정해지지 않았다.',"Where we'll meet hasn't been decided yet."],
+  ['얼마나 연습하는지가 실력을 정해.','얼마나 많이 네가 연습하는지가, 정한다, 너의 실력을.','How much you practice decides your skill.'],
+  ['내가 필요한 건 잠이야.','내가 필요로 하는 것은, 이다, 잠.','What I need is sleep.'],
+  ['원하는 사람은 누구든 와도 돼.','누구든 원하는 사람은, 와도 된다.','Whoever wants to can come.']],
+ fin:['무대에서 노래하는 건 내 꿈이었어요. 여러분이 와 줬다는 게 정말 큰 의미예요. 누가 우승하는지는 중요하지 않아요!','노래하는 것, 무대에서, 이었다, 나의 꿈. 그것은 의미한다 정말 많이, 여러분 모두가 와 줬다는 것을. 누가 우승하는지는, 중요하지 않다.',"Singing on stage was my dream. It means so much that you all came. Who wins doesn't matter."]},
+
+{id:'u3',ep:'시즌 2 · 3편',title:'사진이냐 동영상이냐',part:'서술어 ① 뉘앙스 · 상황',acc:'#3b82f6',
+ dict:[['형용사 + be','형용사는 혼자 못 선다 → 이다 단어 받침대',"I'm happy. / She's pretty."],
+  ['동사는 혼자','동의해 = 동사 → 받침대 없이','I agree with you.'],
+  ['📷 be · 🎬 get','상태는 사진, 변화는 동영상',"I'm married. / We got married."],
+  ['will · be going to','방금 정한 약속 · 미리 정한 계획',"I'll do it. / I'm going to ~"],
+  ['can · have to · might · should','해도 돼 · 해야 해 · 지도 몰라 · 하는 게 좋아','It might rain tomorrow.']],
+ quiz:[
+  ['나 행복해.',[['I happy.','x']],"I'm happy.",'형용사는 혼자 못 서요. 이다 단어 <b>be</b>가 받침대!'],
+  ['네 말에 동의해.',[["I'm agree with you.",'x']],'I agree with you.','agree는 동사라서 받침대 없이 혼자 서요.'],
+  ['(지금 결혼한 상태) 나 결혼했어.',[['I married.','x']],"I'm married.",'지금 그런 상태 = 📷 사진 = <b>be</b>'],
+  ['우리 작년에 결혼했어.',[['We married last year.','m']],'We got married last year.','그렇게 된 순간 = 🎬 동영상 = <b>get</b>'],
+  ['그 얘기 듣고 화났어.',[['I angry when I heard that.','x']],'I got angry when I heard that.','화가 난 상태로 변한 순간 → 🎬 <b>got</b>'],
+  ['갑자기 추워졌어.',[['It cold suddenly.','x']],'It got cold suddenly.','추운 상태로 변했어요 → 🎬 <b>got</b>'],
+  ['(설거지 누가 해?) 내가 할게!',[["I'm going to do it!",'x']],"I'll do it!",'지금 막 정한 약속 → <b>will</b>'],
+  ['(미리 정한 계획) 나 내일 영화 볼 거야.',[["I'll watch a movie tomorrow.",'m']],"I'm going to watch a movie tomorrow.",'미리 정해 둔 계획 → <b>be going to</b>'],
+  ['나 지금 가야 돼.',[['I must go now.','m']],'I have to go now.','일상 대화의 "해야 해"는 <b>have to</b>가 자연스러워요.'],
+  ['내일 비 올지도 몰라.',[['It will rain tomorrow.','x']],'It might rain tomorrow.','확신 바늘 50:50 → <b>might</b>. will은 너무 확신해요!']],
+ tog:[['나 지금 너무 졸려.','나는 이다, 너무 졸린, 지금.',"I'm so sleepy now."],
+  ['그 영화 지루했어.','그 영화는 이었다, 지루한.','The movie was boring.'],
+  ['나 지금 배불러.','나는 이다, 배부른, 지금.',"I'm full now."],
+  ['그 얘기 듣고 슬퍼졌어.','나는 되었다, 슬픈, 내가 들었을 때, 그 얘기를.','I got sad when I heard the story.'],
+  ['내가 문 열게.','나는 열게, 그 문을.',"I'll open the door."],
+  ['나 이번 주말에 이사할 거야.','나는 할 예정이다, 이사하는 것을, 이번 주말에.',"I'm going to move this weekend."],
+  ['나 운전할 수 있어.','나는 할 수 있다, 운전하다.','I can drive.'],
+  ['너 지금 자러 가야 해.','너는 해야 한다, 가다, 침대로, 지금.','You have to go to bed now.']],
+ fin:['나 너무 피곤해. 오늘 일찍 자야 해. 내일 전화할게!','나는 이다, 너무 피곤한. 나는 해야 한다, 가다, 침대로, 일찍, 오늘. 나는 전화할게, 너에게, 내일.',"I'm so tired. I have to go to bed early today. I'll call you tomorrow!"]},
+
+{id:'u4',ep:'시즌 2 · 4편',title:'현재형의 비밀',part:'서술어 ② 시간',acc:'#9b2c5a',
+ dict:[['현재형 · 늘 그런 일','습관 · 직업 · 사실 / 한 사람 주인공 → 동사 끝 꼬리','I drink coffee every morning. / He teaches English.'],
+  ['used to · 했었어','예전엔 그랬지만 지금은 아니다','I used to wear glasses.'],
+  ['have + p.p.','경험 · 완료 · 결과 · 계속 (언제 → 과거형)',"I've been to Jeju. / I've just finished. / I've lost my wallet."],
+  ['시간표 = 현재형','정해진 일정은 미래라도 현재형','The train leaves at seven tomorrow.'],
+  ['If · When 문 안 = 현재형','만약 · 때 문 안은 현재형, 미래는 문 밖에',"If it rains tomorrow, I'll stay home."]],
+ quiz:[
+  ['(매일 아침) 나 커피 마셔.',[["I'm drinking coffee every morning.",'x']],'I drink coffee every morning.','매일 반복되는 습관 = <b>현재형</b>. 지금 마시는 중이 아니에요!'],
+  ['우리 형은 영어를 가르쳐.',[['My brother teach English.','x']],'My brother teaches English.','한 사람이 주인공 → 동사 끝에 꼬리 <b>-es</b>!'],
+  ['해는 동쪽에서 떠.',[['The sun is rising in the east.','m']],'The sun rises in the east.','변하지 않는 사실 → <b>현재형</b>. 해도 하나니까 꼬리를 잊지 마세요!'],
+  ['어제 친구 만났어.',[['I have met my friend yesterday.','x']],'I met my friend yesterday.','어제는 과거의 한 순간 → <b>과거형</b>'],
+  ['나 예전에 안경 썼어. 지금은 안 써.',[['I wore glasses before.','m']],'I used to wear glasses.','틀린 건 아니지만 지금은 안 쓴다는 느낌이 약해요. 예전엔 그랬지만 지금은 아님 → <b>used to</b>'],
+  ['여기 예전엔 큰 공원이 있었어. 지금은 없어.',[['There was a big park here.','m']],'There used to be a big park here.','있었는데 지금은 없는 것도 <b>used to</b>!'],
+  ['나 제주도 가 봤어.',[['I went to Jeju.','x']],"I've been to Jeju.",'그냥 다녀왔다는 사실만 남아요. 지금 내 여권에 남은 경험 → <b>have been</b>'],
+  ['언제 제주도 가 봤어?',[['When have you been to Jeju?','x']],'When did you go to Jeju?','함정! <b>언제</b>라고 딱 짚으면 과거의 한 순간 → 과거형. 경험 도장은 언제와 함께 못 써요.'],
+  ['(숙제했니?) 응, 방금 다 끝냈어.',[['I finished my homework.','m']],"I've just finished my homework.",'막 끝내서 지금 끝나 있는 상태 → 완료 <b>have + p.p.</b>'],
+  ['나 지갑 잃어버렸어. 그래서 지금 돈이 없어.',[['I lost my wallet.','m']],"I've lost my wallet.",'틀린 건 아니지만 지금도 없다는 느낌이 약해요. 결과가 지금까지 → <b>have lost</b>'],
+  ['나 여기서 3년째 살고 있어.',[['I live here for three years.','x']],"I've lived here for three years.",'3년 전부터 지금까지 쭉 → 계속 <b>have + p.p.</b>'],
+  ['기차는 내일 7시에 출발해.',[['The train will leave at seven tomorrow.','m']],'The train leaves at seven tomorrow.','시간표처럼 이미 정해진 일정은 내일이어도 <b>현재형</b>'],
+  ['내일 비 오면 집에 있을게.',[["If it will rain tomorrow, I'll stay home.",'x']],"If it rains tomorrow, I'll stay home.",'만약 · 때 문 안은 <b>현재형</b>, 미래(will)는 문 밖에서!'],
+  ['너 도착하면 전화해.',[['Call me when you will arrive.','x']],'Call me when you arrive.','When 문 안도 똑같이 <b>현재형</b>']],
+ tog:[['나 주말마다 등산 가.','나는 간다, 등산하러, 주말마다.','I go hiking every weekend.'],
+  ['그녀는 병원에서 일해.','그녀는 일한다, 병원에서.','She works at a hospital.','She works in a hospital.'],
+  ['나 예전에 수영 자주 했었어.','나는 수영하곤 했다, 자주.','I used to swim a lot.','I used to swim often.'],
+  ['어제 비 왔어.','그것은 비가 왔다, 어제.','It rained yesterday.'],
+  ['나 그 영화 벌써 봤어.','나는 이미 본 적 있다, 그 영화를.',"I've already seen the movie.","I've already seen that movie."],
+  ['나 영어 공부한 지 일 년 됐어.','나는 공부해 왔다, 영어를, 일 년 동안.',"I've studied English for a year."],
+  ['네가 오면 출발하자.','출발하자, 네가 올 때.',"Let's leave when you come."],
+  ['그 영화 여덟 시에 시작해.','그 영화는 시작한다, 여덟 시에.','The movie starts at eight.']],
+ fin:['나 부산에 산 지 오 년 됐어. 예전엔 서울에 살았었어. 내일 비 오면, 집에서 쉴 거야.','나는 살아왔다, 부산에, 오 년 동안. 나는 살곤 했다, 서울에. 만약 비가 오면 내일, 나는 쉴 거다, 집에서.',"I've lived in Busan for five years. I used to live in Seoul. If it rains tomorrow, I'll rest at home."]},
+
+{id:'u5',ep:'시즌 2 · 5편',title:'하는 중이냐 당하는 중이냐',part:'서술어 ③ 형태',acc:'#ea7a1f',
+ dict:[['be + -ing','지금 하는 중 → 이다 단어 + 동작 꼬리',"I'm eating now. / What are you doing?"],
+  ['상태 동사 = 현재형','사랑해 · 알아 · 원해 → 하는 중 모양 X','I love you. / I know that.'],
+  ['be + p.p.','주인공이 당하는 쪽 → 이다 단어 + 당한 모양','My wallet was stolen. / It was built in 1990.'],
+  ['-ing vs -ed 감정','주는 쪽은 동작 꼬리 · 받는 쪽은 당한 모양',"The movie was boring. / I'm bored."],
+  ['be + being + p.p.','당하고 있는 중 → 두 모양 합체','My car is being repaired now.']],
+ quiz:[
+  ['나 지금 먹는 중이야.',[['I eat now.','x']],"I'm eating now.",'지금 하는 중 → <b>be + -ing</b>'],
+  ['너 뭐 하고 있어?',[['What do you doing?','x']],'What are you doing?','하는 중 질문도 be가 앞으로 → <b>are you doing</b>'],
+  ['사랑해.',[["I'm loving you.",'x']],'I love you.','사랑해 · 알아 · 원해 같은 상태 동사는 그냥 현재형!'],
+  ['나 그거 알아.',[["I'm knowing that.",'x']],'I know that.','know는 상태 → 하는 중 모양 X'],
+  ['내 지갑을 도둑맞았어.',[['My wallet stole.','x']],'My wallet was stolen.','지갑은 훔쳐진(당한) 쪽 → <b>be + p.p.</b>'],
+  ['그건 1990년에 지어졌어.',[['It built in 1990.','x']],'It was built in 1990.','건물은 지어진 쪽 → <b>was built</b>'],
+  ['그 영화 지루했어.',[['The movie was bored.','x']],'The movie was boring.','지루함을 주는 쪽 → <b>-ing</b>'],
+  ['나 지루해.',[["I'm boring.",'x']],"I'm bored.","I'm boring은 '나는 지루한 사람이야'. 받는 쪽 → <b>-ed</b>"],
+  ['내 차 지금 수리 중이야.',[['My car is repairing now.','x']],'My car is being repaired now.','당하고 있는 중 → <b>be + being + p.p.</b> 두 모양 합체!']],
+ tog:[['비 오고 있어.','그것은 이다, 비 오는 중.',"It's raining."],
+  ['나 그거 알아.','나는 안다, 그것을.','I know that.'],
+  ['이 사진은 우리 아빠가 찍었어.','이 사진은 찍혔다, 나의 아빠에 의해.','This photo was taken by my dad.'],
+  ['그 가게는 일요일마다 닫혀 있어.','그 가게는 닫혀 있다, 일요일마다.','The store is closed on Sundays.'],
+  ['나 그 수업에 관심 있어.','나는 이다, 흥미를 느낀, 그 수업에.',"I'm interested in that class."],
+  ['그 소식 충격적이었어.','그 소식은 이었다, 충격적인.','The news was shocking.'],
+  ['내 방 지금 청소되고 있어.','나의 방은 이다, 청소되는 중, 지금.','My room is being cleaned now.'],
+  ['이 공원은 매일 청소돼.','이 공원은 청소된다, 매일.','This park is cleaned every day.']],
+ fin:null},
+
+{id:'u6',ep:'시즌 2 · 6편',title:'동작 꼬리냐 방향 꼬리냐',part:'목적어 · 보어 ① 하는 것을',acc:'#0ea5b7',
+ dict:[['동사 + -ing','즐기다 · 끝내다 · 그만두다 · 꺼리다 · 피하다','I enjoy watching stars. / Would you mind opening ~?'],
+  ['동사 + to 동사','원하다 · 계획하다 · 결정하다 · 바라다 · 약속하다 (안 하겠다 = not to)','I want to go to Mars. / I promise not to be late.'],
+  ['remember · forget · stop','-ing = 이미 한 일 · to = 앞으로 할 일',"I stopped smoking. / Don't forget to turn off the lights."],
+  ['보어 자리','꿈 · 목표 = to 동사 · 취미 = -ing','My dream is to become an astronaut.'],
+  ['start · like · love','두 꼬리 다 OK','It started to snow. = It started snowing.']],
+ quiz:[
+  ['나 별 보는 걸 즐겨.',[['I enjoy to watch stars.','x']],'I enjoy watching stars.','enjoy는 동작 꼬리 행성 → <b>-ing</b>'],
+  ['나 숙제 다 했어.',[['I finished to do my homework.','x']],'I finished doing my homework.','finish도 동작 꼬리 → <b>-ing</b>'],
+  ['창문 좀 열어 줄래요?',[['Would you mind to open the window?','x']],'Would you mind opening the window?','mind(꺼리다)도 동작 꼬리 → <b>-ing</b>'],
+  ['나 화성에 가고 싶어.',[['I want going to Mars.','x']],'I want to go to Mars.','want는 방향 꼬리 행성 → <b>to 동사</b>'],
+  ['다시는 늦지 않겠다고 약속해.',[['I promise not being late again.','x']],'I promise not to be late again.','안 하겠다 → <b>not to</b>'],
+  ['나 담배 끊었어.',[['I stopped to smoke.','x']],'I stopped smoking.','stop to smoke는 "담배 피우려고 멈췄다"예요! 하던 일을 그만 → <b>-ing</b>'],
+  ['불 끄는 거 잊지 마.',[["Don't forget turning off the lights.",'x']],"Don't forget to turn off the lights.",'앞으로 할 일 → <b>to</b>'],
+  ['내 꿈은 우주비행사가 되는 거야.',[['My dream is become an astronaut.','x']],'My dream is to become an astronaut.','꿈 · 목표 보어 → <b>to 동사</b>'],
+  ['눈이 오기 시작했어.',[['It started to snow.','m'],['It started snowing.','m']],'둘 다 맞아요!','start · like · love는 <b>두 꼬리 다 OK</b>!']],
+ tog:[['나 노래하는 거 그만뒀어.','나는 그만뒀다, 노래하는 것을.','I quit singing.'],
+  ['그는 운동하는 걸 피해.','그는 피한다, 운동하는 것을.','He avoids exercising.'],
+  ['나 영어 배우고 싶어.','나는 원한다, 배우는 것을, 영어를.','I want to learn English.'],
+  ['그녀는 새 차를 사기로 했어.','그녀는 결정했다, 사는 것을, 새 차를.','She decided to buy a new car.'],
+  ['우유 사 오는 거 기억해.','기억해라, 사 오는 것을, 우유를.','Remember to buy milk.'],
+  ['그 영화 본 기억이 안 나.','나는 기억하지 않는다, 본 것을, 그 영화를.',"I don't remember watching that movie."],
+  ['내 목표는 매일 영어로 말하는 거야.','나의 목표는 이다, 말하는 것, 영어로, 매일.','My goal is to speak English every day.'],
+  ['나 요리하는 거 좋아해.','나는 좋아한다, 요리하는 것을.','I like cooking.','I like to cook.']],
+ fin:['내 꿈은 지구에 가는 거였어. 그래서 영어 공부하는 걸 한 번도 그만두지 않았어. 다음엔 서울에 가 보고 싶어!','나의 꿈은 이었다, 가는 것, 지구에. 그래서 나는 절대 그만두지 않았다, 공부하는 것을, 영어를. 다음에, 나는 원한다, 방문하는 것을, 서울을.','My dream was to go to Earth. So I never stopped studying English. Next, I want to visit Seoul!']},
+
+{id:'u7',ep:'시즌 2 · 7편',title:'놀이공원 열쇠 대작전',part:'목적어 · 보어 ② 긴 덩어리',acc:'#ec4899',
+ dict:[['무엇 열쇠 · what','네가 말한 것 · 내가 원하던 것 (것을 또 붙이지 않기)','I understood what you said. / This is what I wanted.'],
+  ['포장 열쇠 · (that)','다고 · 라는 것 → 말할 땐 that 생략',"I think he's busy. / I'm sure you'll like it."],
+  ['물음표 열쇠 · if','인지 → 인지 문 안엔 will OK (만약 문과 다름!)',"I don't know if he'll come."],
+  ['의문사 덩어리','어디 사는지 · 몇 시인지 → 평범한 순서','Do you know where he lives?'],
+  ['든지 열쇠','뭐든 = whatever · 누구든 = whoever','Choose whatever you want. / Bring whoever you like.']],
+ quiz:[
+  ['네가 사 준 거 먹었어.',[['I ate that you bought me.','x']],'I ate what you bought me.','~한 것 = 무엇 열쇠 <b>what</b>'],
+  ['네가 한 말 이해했어.',[['I understood what you said it.','x']],'I understood what you said.','what 안에 "것"이 들어 있어요. it을 또 붙이지 않기!'],
+  ['나 그가 바쁘다고 생각해.',[['I think he busy.','x']],"I think he's busy.",'다고 → 포장 열쇠 안에도 완전한 문장(he\'s busy)'],
+  ['너 오늘 온다고 들었어.',[['I heard you coming today.','x']],"I heard you're coming today.",'포장 열쇠 안은 완전한 문장 → <b>you\'re coming</b>'],
+  ['그가 올지 모르겠어.',[["I don't know if he comes.",'x']],"I don't know if he'll come.",'함정! 만약 문 안엔 will이 못 들어가지만, <b>인지</b> 문 안엔 will OK'],
+  ['그가 어디 사는지 알아?',[['Do you know where does he live?','x']],'Do you know where he lives?','덩어리 안은 평범한 순서 → <b>where he lives</b>'],
+  ['지금 몇 시인지 알려 줄래?',[['Can you tell me what time is it?','x']],'Can you tell me what time it is?','덩어리 안은 평범한 순서 → <b>what time it is</b>'],
+  ['먹고 싶은 거 뭐든 골라.',[['Choose anything what you want.','x']],'Choose whatever you want.','뭐든 = <b>whatever</b>'],
+  ['좋아하는 사람 누구든 데려와.',[['Bring who you like anyone.','x']],'Bring whoever you like.','누구든 = <b>whoever</b>']],
+ tog:[['나 네가 한 말 기억해.','나는 기억한다, 네가 말한 것을.','I remember what you said.'],
+  ['그게 내가 필요한 거야.','그것이 이다, 내가 필요로 하는 것.',"That's what I need."],
+  ['나 그게 사실이라고 믿어.','나는 믿는다, 그것이 사실이라고.',"I believe it's true."],
+  ['나 네가 맞았다는 거 알아.','나는 안다, 네가 옳았다는 것을.','I know you were right.'],
+  ['그녀가 집에 있는지 모르겠어.','나는 모른다, 그녀가 집에 있는지.',"I don't know if she's home."],
+  ['그 가게가 언제 여는지 알아?','너는 아니, 언제 그 가게가 여는지?','Do you know when the store opens?'],
+  ['원하는 거 뭐든 말해.','말해라, 무엇이든 네가 원하는 것을.','Say whatever you want.']],
+ fin:['네가 원하는 거 알아. 너 놀이기구 좋아한다고 들었어. 네가 원하는 거 뭐든 타자!','나는 안다, 네가 원하는 것을. 나는 들었다, 네가 좋아한다고, 놀이기구를. 타자, 무엇이든 네가 원하는 것을.',"I know what you want. I heard you like rides. Let's ride whatever you want!"]},
+
+{id:'u8',ep:'시즌 2 · 8편',title:'꾸밈말은 뒤에 매달린다',part:'수식어 ① 중간 덩어리',acc:'#0284c7',
+ dict:[['명사 ← 꾸밈','우리말은 앞, 영어는 뒤! 짧은 위치 단어 덩어리도','the chair by the pool · the woman in the red swimsuit'],
+  ['-ing · p.p. · to 동사','하고 있는 · 놓여 있는 · 마실 (앉을 의자 → to sit on)','the girl swimming there · something to drink'],
+  ['who · that · 생략','사람 고리 · 그것 고리 · 새 주인공이면 생략','the lifeguard who saved me · the person I met'],
+  ['where · when · why','곳 · 때 · 이유 + 완전한 문장','the place where I learned to swim'],
+  ['동격 that','소식 · 사실의 내용을 통째로','the news that you won']],
+ quiz:[
+  ['저기서 수영하는 여자애가 내 친구야.',[['The swimming over there girl is my friend.','x']],'The girl swimming over there is my friend.','우리말 순서 그대로 꾸몄어요! 영어는 <b>여자애 먼저</b>, 꾸밈말은 뒤에.'],
+  ['의자 위에 놓인 수건 좀 건네줄래?',[['Can you pass me the left on the chair towel?','x']],'Can you pass me the towel left on the chair?','놓여 있는 → p.p. 꾸밈말을 명사 뒤에 매달아요.'],
+  ['뭐 마실 거 있어?',[['Do you have drink something?','x']],'Do you have something to drink?','마실 → <b>to 동사</b>가 뒤에서 꾸며요.'],
+  ['영어 잘하는 친구 있어?',[['Do you have a friend speaks English well?','x']],'Do you have a friend who speaks English well?','사람을 꾸미는 문장 → 사람 고리 <b>who</b>'],
+  ['저분이 날 구해 준 안전요원이야.',[['That\'s the lifeguard saved me.','x']],"That's the lifeguard who saved me.",'꾸미는 문장의 주인공이 바로 그 사람이면 who를 빼면 안 돼요.'],
+  ['여기가 내가 수영을 배운 곳이야.',[['This is the place which I learned to swim.','x']],'This is the place where I learned to swim.','곳 + 완전한 문장 → <b>where</b>'],
+  ['우리 처음 만난 날 기억나?',[['Do you remember the day where we first met?','x']],'Do you remember the day when we first met?','때 → <b>when</b>']],
+ tog:[['저기 뛰어가는 아이 내 동생이야.','그 아이, 뛰고 있는 저기서, 이다 나의 남동생.','The kid running over there is my brother.'],
+  ['나 오늘 할 일이 많아.','나는 가지고 있다, 많은 일을, 할, 오늘.','I have a lot of work to do today.'],
+  ['나 프랑스어 하는 사람 알아.','나는 안다, 사람을, 그 사람은 말한다, 프랑스어를.','I know someone who speaks French.'],
+  ['네가 추천한 식당 갔어.','나는 갔다, 그 식당에, 네가 추천한.','I went to the restaurant you recommended.','I went to the restaurant that you recommended.'],
+  ['여기가 내가 태어난 도시야.','여기가 이다, 그 도시, 곳 고리 내가 태어난.','This is the city where I was born.'],
+  ['그가 거짓말했다는 사실이 날 화나게 했어.','그 사실, 그가 거짓말했다는, 만들었다 나를 화나게.','The fact that he lied made me angry.']],
+ fin:['수영장 옆에 앉아 있는 사람이 내가 어제 만난 친구야. 여기가 우리가 처음 만난 곳이야.','그 사람, 앉아 있는 수영장 옆에, 이다 그 친구, 내가 만난 어제. 이곳이 이다, 그 곳, 우리가 처음 만난.','The person sitting by the pool is the friend I met yesterday. This is the place where we first met.']},
+
+{id:'u9',ep:'시즌 2 · 9편',title:'세계 절경 부사어 탐험대',part:'부사어 ① 왜 · 어떻게',acc:'#16a34a',
+ dict:[['3단 구조','짧게 = 위치 단어 · 중간 = 동사 덩어리 · 상세설명 = 접속 단어 + 문장','because of the rain · to see · because the spray is strong'],
+  ['왜 · 이유','명사 → because of · 감정 → to 동사 · 문장 → because / since',"I'm happy to see the falls."],
+  ['왜 · 목적','명사 → for · 동작 → to 동사 · 다른 주인공 → so that','for my health · to see the lake · so that everyone could see'],
+  ['어떻게 · 방법','by bike · listening to music · as the guide said','I walked listening to music.'],
+  ['어떻게 · 양보','despite + 명사 · although / even if / however + 문장 (but 금지!)','Although it was cold, the aurora was beautiful.']],
+ quiz:[
+  ['비 때문에 못 갔어.',[["I couldn't go because the rain.",'x']],"I couldn't go because of the rain.",'명사 앞 이유 → <b>because of</b>'],
+  ['폭포를 보니 행복해.',[["I'm happy because of see the falls.",'x']],"I'm happy to see the falls.",'감정의 이유 → <b>to 동사</b>'],
+  ['건강을 위해 걸어.',[['I walk to my health.','x']],'I walk for my health.','명사 목적 → <b>for</b>'],
+  ['모두가 볼 수 있게 사진을 올렸어.',[['I posted the photo for everyone could see.','x']],'I posted the photo so that everyone could see.','다른 주인공(everyone)이 하는 목적 → <b>so that</b> + 문장'],
+  ['음악 들으면서 걸었어.',[['I walked listen to music.','x']],'I walked listening to music.','~하면서 → <b>-ing</b> 덩어리'],
+  ['추웠지만 밤새 기다렸어.',[['Despite it was cold, we waited all night.','x']],'Despite the cold, we waited all night.','despite 뒤에는 <b>명사</b>만! 문장이면 although'],
+  ['추웠지만 오로라는 아름다웠어.',[['Although it was cold, but the aurora was beautiful.','x']],'Although it was cold, the aurora was beautiful.','although와 but은 같이 쓰지 않아요.']],
+ tog:[['감기 때문에 못 갔어.','나는 못 갔다, 감기 때문에.',"I couldn't go because of a cold."],
+  ['피곤하니까 일찍 잘게.','나는 잘게, 일찍, 내가 피곤하니까.',"I'll go to bed early because I'm tired."],
+  ['나 영어 공부하려고 일찍 일어나.','나는 일어난다, 일찍, 공부하려고, 영어를.','I get up early to study English.'],
+  ['모두 들을 수 있게 크게 말해.','말해라, 크게, 모두가 들을 수 있도록.','Speak loudly so that everyone can hear.'],
+  ['나 젓가락으로 피자 먹어.','나는 먹는다, 피자를, 젓가락으로.','I eat pizza with chopsticks.'],
+  ['운전하는 동안 전화하지 마.','전화하지 마라, 네가 운전하는 동안.',"Don't call while you're driving."],
+  ['비가 와도 갈 거야.','나는 갈 거다, 비가 오더라도.',"I'll go even if it rains."],
+  ['아무리 바빠도 아침은 먹어.','아무리 바빠도 내가, 나는 먹는다, 아침을.','However busy I am, I eat breakfast.']],
+ fin:['오로라를 보려고 여기 왔어. 너무 추웠지만, 끝까지 기다렸어.','나는 왔다 여기에, 보려고 오로라를. 비록 그것은 너무 추웠지만, 나는 기다렸다 끝까지.','I came here to see the aurora. Although it was very cold, I waited until the end.']},
+
+{id:'u10',ep:'시즌 2 · 10편 최종화',title:'왕중왕전',part:'부사어 ② 언제 · 어디',acc:'#d4a20a',
+ dict:[['언제 · 짧게','at 7 · on Sunday · in July · during · for · until / by','I have to buy the ticket by Friday.'],
+  ['같은 후에, 세 길이','after lunch · after eating lunch · after we ate lunch / during + 명사 · while + 문장','We practiced after eating lunch.'],
+  ['언제 · 상세설명','while · as soon as · by the time · whenever (앞날 일도 현재형)',"When I arrive home, I'll call you."],
+  ['어디','in front of · near (짧게) · where · wherever (상세설명) · 중간 없음',"Wherever I go, I'll remember this song."]],
+ quiz:[
+  ['금요일까지 표를 사야 해.',[['I have to buy the ticket until Friday.','x']],'I have to buy the ticket by Friday.','같은 "까지"라도 마감이면 <b>by</b>, 계속이면 until'],
+  ['점심 먹고 연습했어.',[['We practiced after eat lunch.','x']],'We practiced after eating lunch.','after 뒤 동작 → <b>-ing</b> (after lunch · after we ate lunch도 OK)'],
+  ['공연하는 동안 비가 왔어.',[['It rained during we were performing.','x']],'It rained while we were performing.','함정! 명사 앞은 during, <b>문장 앞은 while</b>'],
+  ['집에 도착하면 전화할게.',[["When I will arrive home, I'll call you.",'x']],"When I arrive home, I'll call you.",'때 덩어리 안에선 앞날 일도 <b>현재형</b>'],
+  ['내가 어디 가든 이 노래 기억할게.',[["I'll remember this song where I go.",'x']],"Wherever I go, I'll remember this song.",'어디든 → <b>wherever</b>'],
+  ['우리 집 근처에 공원이 있어.',[['There is a park my house near.','x']],"There's a park near my house.",'위치 단어는 명사 앞에 → <b>near my house</b>']],
+ tog:[['나 두 시간 동안 기다렸어.','나는 기다렸다, 두 시간 동안.','I waited for two hours.'],
+  ['여름 방학 동안 영어 공부했어.','나는 공부했다, 영어를, 여름 방학 동안.','I studied English during the summer vacation.'],
+  ['숙제 끝내고 나서 게임했어.','나는 했다, 게임을, 숙제를 끝내고 나서.','I played games after finishing my homework.'],
+  ['자는 동안 꿈을 꿨어.','나는 꿨다, 꿈을, 내가 자는 동안.','I had a dream while I was sleeping.'],
+  ['집에 오자마자 잤어.','나는 잤다, 내가 집에 오자마자.','I slept as soon as I came home.'],
+  ['내가 돌아올 때까지 기다려.','기다려라, 내가 돌아올 때까지.','Wait until I come back.'],
+  ['내 집 근처에 공원이 있어.','있다, 공원이, 내 집 근처에.',"There's a park near my house."],
+  ['네가 원하는 곳 어디든 앉아.','앉아라, 네가 원하는 곳 어디든지.','Sit wherever you want.']],
+ fin:['공연이 끝나자마자, 네가 어디 있든 달려갈게.','그 공연이 끝나자마자, 나는 달려갈게, 네가 어디 있든.',"As soon as the show ends, I'll run wherever you are."]},
+];
+const UNIT_GROUPS=[['주어',['u1','u2']],['서술어',['u3','u4','u5']],['목적어 · 보어',['u6','u7']],['수식어 · 부사어',['u8','u9','u10']]];
+
+/* ─────────────── 공통 ─────────────── */
+const $=s=>document.querySelector(s);
+const main=$('#main');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const U=id=>UNITS.find(u=>u.id===id);
+const KEY='ydsn-grammar-s2-v1';
+let prog={};
+try{prog=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){prog={}}
+function mark(k){if(!prog[k]){prog[k]=1;try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}}updateStamps()}
+const items=u=>[...(u.quiz||[]).map((_,i)=>'q:'+u.id+':'+i),...(u.suspects||[]).map((_,i)=>'s:'+u.id+':'+i),...u.tog.map((_,i)=>'t:'+u.id+':'+i),...(u.fin?['f:'+u.id]:[])];
+const doneOf=u=>items(u).filter(k=>prog[k]).length;
+const complete=u=>doneOf(u)===items(u).length;
+function updateStamps(){$('#stamps').textContent=UNITS.filter(complete).length}
+
+function speak(t){NV.say(t)}
+const CONTR={"i'm":"i am","it's":"it is","you're":"you are","he's":"he is","she's":"she is","we're":"we are","they're":"they are","that's":"that is","there's":"there is","what's":"what is","i'll":"i will","you'll":"you will","he'll":"he will","she'll":"she will","we'll":"we will","they'll":"they will","don't":"do not","doesn't":"does not","didn't":"did not","can't":"cannot","couldn't":"could not","won't":"will not","isn't":"is not","aren't":"are not","wasn't":"was not","hasn't":"has not","haven't":"have not","let's":"let us","i've":"i have","o'clock":"oclock"};
+function norm(s){return String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean).map(w=>CONTR[w]||w.replace(/^'+|'+$/g,'')).join(' ').split(' ').filter(Boolean)}
+const same=(a,b)=>norm(a).join(' ')===norm(b).join(' ');
+function lcs(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},()=>new Array(n+1).fill(0));
+  for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)d[i][j]=a[i]===b[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+  const ka=new Set(),kb=new Set();let i=0,j=0;while(i<m&&j<n){if(a[i]===b[j]){ka.add(i);kb.add(j);i++;j++}else if(d[i+1][j]>=d[i][j+1])i++;else j++}return{ka,kb}}
+function diffHtml(typed,ans){const a=norm(ans),b=norm(typed),r=lcs(a,b);
+  return `<div class="diff"><div>내 답: ${b.map((w,i)=>r.kb.has(i)?esc(w):`<s>${esc(w)}</s>`).join(' ')||'(빈칸)'}</div><div>정답: ${a.map((w,i)=>r.ka.has(i)?esc(w):`<mark>${esc(w)}</mark>`).join(' ')}</div></div>`}
+
+let backTo=null;
+$('#back').onclick=()=>{NV.stop();clearTimeout(timer);(backTo||home)()};
+function screen(acc,back){window.scrollTo(0,0);document.documentElement.style.setProperty('--acc',acc||'#6d28d9');backTo=back;$('#back').hidden=!back;clearTimeout(timer)}
+
+/* ─────────────── 홈 ─────────────── */
+function home(){
+  screen(null,null);
+  const book=u=>{const d=doneOf(u),t=items(u).length;return `<button class="book" data-u="${u.id}" style="--acc:${u.acc}"><span class="spine"></span><span class="bd"><span class="ep">${esc(u.ep)}</span><span class="tt">${esc(u.title)}</span><span class="pt">${esc(u.part)}</span><span class="pg"><i><b style="width:${Math.round(d/t*100)}%"></b></i>${d}/${t}</span></span>${complete(u)?'<span class="st">수집<br>완료</span>':''}</button>`};
+  main.innerHTML=`<section class="hero">
+    <span class="chip">스피킹 영어뇌 문법사전 시즌 2</span>
+    <h1 style="margin-top:10px;position:relative;z-index:1">퀴즈쇼로 익히는 영어뇌 문법</h1>
+    <p>강의 한 편이 사전 한 쪽이에요. 퀴즈쇼에서 땡과 정답을 가려내고, "같이 풀어요"처럼 번역식 → 영한어 → 영어 순서로 문장을 조립해요.</p>
+    <div class="flow"><div class="f-tr">번역식<span>우리말 그대로</span></div><div class="f-yh">영한어<span>영어 순서 우리말</span></div><div class="f-en">영어<span>완성 문장</span></div></div>
+  </section>
+  ${UNIT_GROUPS.map(([g,ids])=>`<div class="grp"><h3>${g}</h3><div class="shelf">${ids.map(id=>book(U(id))).join('')}</div></div>`).join('')}
+  <button class="allstar" id="allstar"><span class="ic">👑</span><span><b>왕중왕전 · 전 범위 랜덤 퀴즈</b><span>모든 강의의 퀴즈쇼 문제가 10개씩 섞여 나와요</span></span></button>
+  <p class="foot">기록은 이 기기의 브라우저에만 저장돼요.</p>`;
+  main.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>unit(b.dataset.u));
+  $('#allstar').onclick=()=>{const pool=shuffle(UNITS.filter(u=>u.quiz).flatMap(u=>u.quiz.map((q,i)=>({u,i})))).slice(0,10);quiz(null,pool,0,0)};
+}
+
+/* ─────────────── 단원 ─────────────── */
+function unit(id){
+  const u=U(id);screen(u.acc,home);
+  const cnt=(pre,n)=>{let d=0;for(let i=0;i<n;i++)if(prog[pre+u.id+':'+i])d++;return `<span class="c ${d>=n?'full':''}">${d} / ${n}</span>`};
+  const m=(k,ic,t,d,c)=>`<button class="mode" data-m="${k}"><span class="k">${ic} ${t}</span><span class="d">${d}</span>${c||''}</button>`;
+  main.innerHTML=`<section class="uhead"><span class="ep">${esc(u.ep)}</span><h2>${esc(u.title)}</h2><p>${esc(u.part)}</p></section>
+  <div class="modes">
+    ${m('dict','📖','사전 페이지','강의 끝에 나오는 문법사전 요약',`<span class="c">${u.dict.length}개 항목</span>`)}
+    ${u.prep?m('sus','🕵️','3초 심문','우리말 조사를 보고 범인 전치사를 3초 안에!',cnt('s:',u.suspects.length)):m('quiz','🔔','퀴즈쇼','땡 · 애매 · 정답! 맞는 영어를 골라요',cnt('q:',u.quiz.length))}
+    ${m('tog','📝',u.prep?'확인문제':'같이 풀어요','번역식 → 영한어 → 영어 블록 조립',cnt('t:',u.tog.length))}
+    ${u.fin?m('fin','🏆',u.prep?'오늘의 미션':'결승전','긴 문장을 직접 써서 우승!',`<span class="c ${prog['f:'+u.id]?'full':''}">${prog['f:'+u.id]?'우승 ✓':'도전 전'}</span>`):''}
+  </div>`;
+  main.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const k=b.dataset.m;
+    if(k==='dict')dict(u);else if(k==='quiz')quiz(u,u.quiz.map((_,i)=>({u,i})),0,0);else if(k==='sus')suspect(u,0,0);else if(k==='tog')together(u,0);else fin(u)});
+}
+
+function dict(u){
+  screen(u.acc,()=>unit(u.id));
+  main.innerHTML=`<article class="dict"><div class="cap">스피킹 영어뇌 문법사전 · ${esc(u.ep)}</div><h2>${esc(u.part)}</h2>
+  ${u.dict.map(([h,d,e])=>`<div class="entry"><span class="hd">${esc(h)}</span><span class="ds">${esc(d)}</span><div class="ex" data-say="${esc(e)}">🔊 ${esc(e)}</div></div>`).join('')}
+  ${complete(u)?'<div class="seal">수집<br>완료</div>':''}</article>
+  <div class="actions"><button class="btn pri" id="go">${u.prep?'3초 심문 시작':'퀴즈쇼 시작'} →</button></div>`;
+  main.querySelectorAll('[data-say]').forEach(e=>e.onclick=()=>speak(e.dataset.say.replace(/\s*[\/·=]\s*/g,'. ')));
+  $('#go').onclick=()=>u.prep?suspect(u,0,0):quiz(u,u.quiz.map((_,i)=>({u,i})),0,0);
+}
+
+/* ─────────────── 퀴즈쇼 ─────────────── */
+function quiz(unitObj,list,pos,score){
+  const it=list[pos],u=it.u,[ko,wrongs,right,why]=u.quiz[it.i];
+  screen(unitObj?unitObj.acc:'#6d28d9',unitObj?()=>unit(unitObj.id):home);
+  const both=right==='둘 다 맞아요!';
+  const opts=shuffle([...wrongs.map(([t,k])=>({t,k})),{t:right,k:'o'}]);
+  main.innerHTML=`<div class="progress"><span>${unitObj?'🔔 퀴즈쇼':'👑 왕중왕전 · '+esc(u.ep)}</span><span>${pos+1} / ${list.length} · 점수 ${score}</span></div>
+  <section class="stage"><div class="top"><span>문제 ${pos+1}</span><span>맞는 영어를 골라요</span></div>
+  <div class="q">「${esc(ko)}」</div>
+  <div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="n">${k+1}</span><span>${esc(o.t)}</span></button>`).join('')}</div>
+  <div id="res"></div></section>`;
+  main.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const o=opts[+b.dataset.k],ok=o.k==='o';
+    main.querySelectorAll('.opt').forEach((x,k)=>{x.disabled=true;const oo=opts[k];
+      const cls=oo.k==='o'?'right':oo.k==='m'?'meh':'wrong',tag=oo.k==='o'?'정답!':oo.k==='m'?'애매!':'땡!';
+      if(oo.k==='o'||x===b){x.classList.add(cls);x.insertAdjacentHTML('beforeend',`<span class="tag">${tag}</span>`)}else x.classList.add('dim')});
+    if(ok)mark('q:'+u.id+':'+it.i);
+    const say=both?wrongs.map(w=>w[0]).join(' '):right;
+    const last=pos+1>=list.length,ns=score+(ok?100:0);
+    $('#res').innerHTML=`<div class="why">${ok?'⭕ 정답! +100':'❌ 아쉬워요. 정답은 <b>'+esc(right)+'</b>'}<br>${why}</div>
+      <div class="actions"><button class="btn" id="say">🔊 원어민 리듬 듣기</button><button class="btn pri" id="nx">${last?'결과 보기':'다음 문제 →'}</button></div>`;
+    $('#say').onclick=()=>speak(say);speak(say);
+    $('#nx').onclick=()=>last?quizEnd(unitObj,list.length,ns):quiz(unitObj,list,pos+1,ns);
+  });
+}
+function quizEnd(u,n,score){
+  screen(u?u.acc:'#6d28d9',u?()=>unit(u.id):home);
+  main.innerHTML=`<section class="stage done-card"><div class="top" style="justify-content:center">${u?'퀴즈쇼 결과':'왕중왕전 결과'}</div>
+  <div class="big">${score}</div><p style="margin:6px 0 0">${n}문제 중 ${score/100}문제 정답 ${score===n*100?'· 퍼펙트! 🏆':''}</p>
+  <div class="actions" style="justify-content:center">${u?`<button class="btn pri" id="a">같이 풀어요 →</button>`:`<button class="btn pri" id="a">한 판 더</button>`}<button class="btn" id="b">${u?'단원으로':'처음으로'}</button></div></section>`;
+  $('#a').onclick=()=>u?together(u,0):$('#allstar')||(home(),$('#allstar').click());
+  $('#b').onclick=()=>u?unit(u.id):home();
+}
+
+/* ─────────────── 3초 심문 (전치사) ─────────────── */
+let timer=null;
+function suspect(u,pos,score){
+  screen(u.acc,()=>unit(u.id));
+  const [ko,sent,opts,ans,why]=u.suspects[pos];
+  const colors=['#5b7bb5','#8a68b8','#4f9a74','#b07850'];
+  main.innerHTML=`<div class="progress"><span>🕵️ 3초 심문실</span><span>${pos+1} / ${u.suspects.length} · 검거 ${score}</span></div>
+  <section class="stage"><div class="top"><span>우리말 조사를 보고 범인 전치사를 지목하세요!</span><span class="clock" id="clk">3</span></div>
+  <div class="q">"${esc(ko)}"</div><div class="sent" id="sent">${esc(sent).replace('_','<u>&nbsp;?&nbsp;</u>')}</div>
+  <div class="lineup">${opts.map((o,k)=>`<button class="sus" data-o="${o}" style="--sc:${colors[k]}"><span class="hat"></span><span class="head"></span><span class="body"></span><span class="nm">${o}</span></button>`).join('')}</div>
+  <div id="res"></div></section>`;
+  let left=3,done=false;
+  const tick=()=>{if(done)return;left--;const c=$('#clk');if(!c)return;c.textContent=left>0?left:'⏰';if(left>0)timer=setTimeout(tick,1000)};
+  timer=setTimeout(tick,1000);
+  main.querySelectorAll('.sus').forEach(b=>b.onclick=()=>{
+    if(done)return;done=true;clearTimeout(timer);
+    const ok=b.dataset.o===ans;
+    main.querySelectorAll('.sus').forEach(x=>{x.disabled=true;if(x.dataset.o===ans)x.classList.add('pick','glow');else x.classList.add('out')});
+    $('#sent').innerHTML=esc(sent).replace('_',`<u>${ans}</u>`);
+    if(ok)mark('s:'+u.id+':'+pos);
+    const full=sent.replace('_',ans),last=pos+1>=u.suspects.length,ns=score+(ok?1:0);
+    $('#res').innerHTML=`<div class="why">${ok?(left>0?'🚨 검거 성공! 3초 컷 ⚡':'🚨 검거 성공! 다음엔 3초 안에!'):'😵 놓쳤어요! 범인은 <b>'+ans+'</b>'}<br>${esc(why)}</div>
+      <div class="actions"><button class="btn" id="say">🔊 듣기</button><button class="btn pri" id="nx">${last?'사건 종결':'다음 심문 →'}</button></div>`;
+    $('#say').onclick=()=>speak(full);speak(full);
+    $('#nx').onclick=()=>{if(!last)return suspect(u,pos+1,ns);
+      screen(u.acc,()=>unit(u.id));
+      main.innerHTML=`<section class="stage done-card"><div class="top" style="justify-content:center">사건 종결 보고서</div><div class="big">${ns} / ${u.suspects.length}</div><p>범인 전치사 검거!</p>
+      <div class="actions" style="justify-content:center"><button class="btn pri" id="a">확인문제 →</button><button class="btn" id="b">단원으로</button></div></section>`;
+      $('#a').onclick=()=>together(u,0);$('#b').onclick=()=>unit(u.id)};
+  });
+}
+
+/* ─────────────── 같이 풀어요 (블록 조립) ─────────────── */
+const tilesOf=en=>en.split(' ');
+function together(u,pos){
+  screen(u.acc,()=>unit(u.id));
+  const [tr,yh,en,...alts]=u.tog[pos];
+  const words=tilesOf(en);let order=shuffle(words.map((_,i)=>i));let g=0;while(order.every((v,i)=>v===i)&&words.length>1&&g++<10)order=shuffle(order);
+  let built=[],showYh=false,done=false;
+  const name=u.prep?'확인문제':'같이 풀어요';
+  main.innerHTML=`<div class="progress"><span>📝 ${name}</span><span>${pos+1} / ${u.tog.length}</span></div>
+  <section class="stage"><div class="bars"><div class="bar tr"><small>번역식</small><div>${esc(tr)}</div></div><div id="yh"></div><div id="en"></div></div>
+  <div class="built" id="built"></div><div class="pool" id="pool"></div><div class="msg" id="msg"></div>
+  <div class="actions" id="act"><button class="btn" id="hint">영한어 힌트</button><button class="btn" id="reset">다시</button><button class="btn" id="show">정답 보기</button></div></section>
+  <div class="actions"><button class="btn ghost" id="prev" ${pos===0?'disabled':''}>← 이전</button><button class="btn pri" id="next">${pos+1<u.tog.length?'다음 →':(u.fin?(u.prep?'오늘의 미션 →':'결승전 →'):'단원으로')}</button></div>`;
+  const showBar=(id,cls,lab,txt)=>{$(id).innerHTML=`<div class="bar ${cls}"><small>${lab}</small><div>${esc(txt)}</div></div>`};
+  const draw=()=>{
+    $('#built').innerHTML=built.length?built.map((k,n)=>`<button class="tile" data-n="${n}">${esc(words[k])}</button>`).join(''):'<span class="ph">영어 블록을 눌러 순서대로 조립해요</span>';
+    $('#pool').innerHTML=order.map(k=>`<button class="tile ${built.includes(k)?'used':''}" data-k="${k}" ${built.includes(k)||done?'disabled':''}>${esc(words[k])}</button>`).join('');
+    $('#built').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{if(done)return;built.splice(+b.dataset.n,1);draw()});
+    $('#pool').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{built.push(+b.dataset.k);draw();check()});
+  };
+  const finish=ok=>{done=true;showBar('#yh','yh','영한어',yh);showBar('#en','en','영어',en);speak(en);
+    if(ok)mark('t:'+u.id+':'+pos);
+    $('#act').innerHTML=`<button class="btn" id="say">🔊 듣고 따라 말하기</button>`;$('#say').onclick=()=>speak(en);draw()};
+  const check=()=>{if(built.length<words.length)return;const s=built.map(k=>words[k]).join(' ');
+    if(same(s,en)||alts.some(a=>same(s,a))){$('#msg').className='msg good';$('#msg').textContent='⭕ 정답! 영한어 순서 그대로 영어가 됐어요.';finish(true)}
+    else{$('#msg').className='msg bad';$('#msg').textContent='순서가 달라요. 영한어 힌트를 보고 블록을 눌러 빼서 다시 조립해요.'}};
+  $('#hint').onclick=()=>{showYh=true;showBar('#yh','yh','영한어',yh)};
+  $('#reset').onclick=()=>{built=[];$('#msg').textContent='';draw()};
+  $('#show').onclick=()=>{$('#msg').className='msg';$('#msg').textContent='정답을 보고 소리 내어 따라 해 봐요.';built=words.map((_,i)=>i);finish(false)};
+  $('#prev').onclick=()=>together(u,pos-1);
+  $('#next').onclick=()=>pos+1<u.tog.length?together(u,pos+1):(u.fin?fin(u):unit(u.id));
+  draw();
+}
+
+/* ─────────────── 결승전 (직접 쓰기) ─────────────── */
+function fin(u){
+  screen(u.acc,()=>unit(u.id));
+  const [ko,yh,en]=u.fin;
+  main.innerHTML=`<div class="progress"><span>🏆 ${u.prep?'오늘의 미션 · 마지막 단서':'결승전 · 원어민 리듬'}</span><span>${esc(u.ep)}</span></div>
+  <section class="stage"><div class="bars"><div class="bar tr"><small>우리말</small><div>${esc(ko)}</div></div><div id="yh"></div></div>
+  <textarea class="typing" id="typed" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="영어로 직접 써 보세요"></textarea>
+  <div id="res"></div>
+  <div class="actions" id="act"><button class="btn pri" id="chk">채점</button><button class="btn" id="hint">영한어 힌트</button><button class="btn" id="show">정답 보기</button></div></section>`;
+  const reveal=ok=>{if(ok)mark('f:'+u.id);
+    $('#res').innerHTML=`${ok?'<div class="msg good">🏆 우승! 완벽해요.</div>':''}<div class="bars" style="margin-top:10px"><div class="bar en"><small>영어</small><div>${esc(en)}</div></div></div>`;
+    $('#act').innerHTML=`<button class="btn" id="say">🔊 원어민 리듬 듣기</button><button class="btn pri" id="back2">단원으로</button>`;
+    $('#say').onclick=()=>speak(en);$('#back2').onclick=()=>unit(u.id);speak(en)};
+  $('#hint').onclick=()=>{$('#yh').innerHTML=`<div class="bar yh"><small>영한어</small><div>${esc(yh)}</div></div>`};
+  $('#chk').onclick=()=>{const t=$('#typed').value;if(!t.trim())return;
+    if(same(t,en))reveal(true);
+    else $('#res').innerHTML=`<div class="msg bad">아깝다! 다른 곳을 확인하고 다시 써 봐요.</div>${diffHtml(t,en)}<div class="small" style="color:var(--stage-muted)">밑줄 = 빠진 단어 · 취소선 = 필요 없는 단어</div>`};
+  $('#show').onclick=()=>reveal(false);
+}
+
+updateStamps();
+home();
+</script>
+
+</body></html>

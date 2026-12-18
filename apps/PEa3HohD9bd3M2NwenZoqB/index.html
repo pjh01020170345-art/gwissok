@@ -1,0 +1,400 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>영어뇌 동사사전 훈련소</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: same dark-navy board as the other 영디슨 tests (series look); 특허 cards for the five verbs, then one problem card. The Korean verb is underlined, the English blank is the slot to fill. Single dark look by choice. */
+:root{
+  color-scheme: dark;
+  --ground:#0b1324; --board:#13213d; --board-2:#192a4c; --grid:rgba(140,170,230,.07);
+  --line:#2b3f68; --ink:#eef2fb; --muted:#93a3c4; --en:#b9f26d; --cue:#ffd43b;
+  --ok:#5fd68a; --no:#ff7a7a; --accent:#ffd43b;
+  --s1:#7fb0ff; --s2:#ffa94d; --s3:#c49bff; --s4:#2ecfb0; --s5:#ff8fa3;
+  --len-s:#4dd4f0; --len-m:#ffd43b; --len-l:#ff6b6b;
+  --f-display:"Black Han Sans","IBM Plex Sans KR",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.board{background:var(--board);border:1px solid var(--line);border-radius:14px;padding:22px clamp(16px,4vw,32px);box-shadow:0 20px 50px -20px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:18px;min-width:0}
+h1,h2,h3{text-wrap:balance;margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.display{font-family:var(--f-display);font-weight:400;letter-spacing:.01em}
+.label{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:2px}
+
+/* intro */
+.hero{display:flex;flex-direction:column;gap:10px}
+.hero h1{font-size:clamp(34px,7vw,52px);line-height:1.1}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{margin:0;color:var(--muted);max-width:60ch}
+.flow{border:1px dashed var(--line);border-radius:10px;padding:14px;background:var(--board-2);display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:600}
+.flow .st{border:1.5px solid var(--line);border-radius:8px;padding:4px 10px}
+.flow .st b{color:var(--cue)} .flow .st i{font-style:normal;color:var(--en);font-family:var(--f-mono)}
+.flow .ar{color:var(--muted)}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.stage-card{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.stage-card b{font-size:15px}
+.stage-card span{color:var(--muted);font-size:13.5px;line-height:1.5}
+.start-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.field{flex:1 1 200px;min-width:0;background:var(--board-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);font:inherit}
+.btn{border-radius:10px;padding:12px 20px;font-weight:700;border:1px solid var(--line);background:var(--board-2)}
+.btn.primary{background:var(--accent);color:#1a1606;border-color:var(--accent)}
+.btn.primary:disabled{opacity:.35;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--muted)}
+.btn:hover:not(:disabled){filter:brightness(1.08)}
+.last{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.last b{color:var(--ink)}
+
+/* status bar */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar .sec{font-weight:700;font-size:15px}
+.bar .sec small{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;color:var(--muted);font-weight:500}
+.battery{display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cells{display:flex;gap:3px;border:1.5px solid var(--muted);border-radius:4px;padding:2px;position:relative}
+.cells::after{content:"";position:absolute;right:-5px;top:30%;width:3px;height:40%;background:var(--muted);border-radius:0 2px 2px 0}
+.cell{width:16px;height:12px;border-radius:2px;background:rgba(255,255,255,.06);position:relative;overflow:hidden}
+.cell i{position:absolute;inset:0 auto 0 0;background:var(--en);transition:width .4s}
+.prog{height:4px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);transition:width .35s}
+
+/* problem */
+.kind{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--muted)}
+.tag.new{color:var(--accent);border-color:var(--accent)}
+.prompt{font-size:clamp(19px,3.4vw,23px);font-weight:700;line-height:1.4}
+.ko{font-size:clamp(20px,4vw,26px);font-weight:600;line-height:1.45}
+.cue{color:var(--cue);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.en-big{font-family:var(--f-mono);color:var(--en);font-size:clamp(19px,3.8vw,26px);font-weight:600;line-height:1.55;word-break:keep-all}
+.blank{display:inline-block;min-width:4.2em;border-bottom:2.5px solid var(--cue);text-align:center;color:var(--cue);padding:0 4px}
+.blank.right{color:var(--ok);border-color:var(--ok)}
+.blank.wrong{color:var(--no);border-color:var(--no)}
+.hl{color:#14203a;background:var(--accent);border-radius:4px;padding:0 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{border:1.5px solid var(--line);background:var(--board-2);border-radius:12px;padding:11px 20px;font-size:18px;font-weight:600;min-width:72px;font-family:var(--f-mono);color:var(--en)}
+.opt.kr{font-family:var(--f-body);color:var(--ink);font-size:16.5px}
+.opt.sent{font-family:var(--f-mono);font-size:16px;text-align:left;width:100%;line-height:1.5}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.picked{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--board-2))}
+.opt.miss{border-color:var(--no);background:color-mix(in srgb,var(--no) 14%,var(--board-2))}
+.opt:disabled{cursor:default}
+.opt.dim{opacity:.35}
+.gauge{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gauge .opt{border-radius:8px;padding:14px 8px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--f-body)}
+.gauge .opt small{font-size:12px;font-weight:500;opacity:.8;color:var(--ink)}
+.len-s{color:var(--len-s)!important}.len-m{color:var(--len-m)!important}.len-l{color:var(--len-l)!important}
+.yh{font-size:16.5px;color:var(--muted)}
+.yh b{color:var(--ink);font-weight:600}
+
+/* blocks */
+.tray{min-height:58px;border:1.5px dashed var(--line);border-radius:10px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tray.empty::before{content:attr(data-ph);color:var(--muted);font-size:14px}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.blk{border:1px solid var(--line);background:var(--board-2);border-radius:8px;padding:8px 14px;font-size:17px;font-weight:600;font-family:var(--f-mono);color:var(--en)}
+.blk.used{visibility:hidden}
+.tray .blk{border-color:var(--muted)}
+.tray.right .blk{border-color:var(--ok)}
+.tray.wrong .blk{border-color:var(--no)}
+
+.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.fb{border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);background:var(--board-2)}
+.fb.ok{border-color:color-mix(in srgb,var(--ok) 60%,var(--line))}
+.fb.no{border-color:color-mix(in srgb,var(--no) 60%,var(--line))}
+.fb .verdict{font-family:var(--f-display);font-size:24px;font-weight:400}
+.fb.ok .verdict{color:var(--ok)} .fb.no .verdict{color:var(--no)}
+.fb .en-line{font-family:var(--f-mono);color:var(--en);font-size:18px;font-weight:600}
+.fb .why{margin:0;font-size:15px;opacity:.92}
+.fb .root{font-size:14px;color:var(--muted)}
+.fb .root b{color:var(--s5)}
+.fb .nextrow{display:flex;justify-content:flex-end}
+
+/* results */
+.lv{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.lv-badge{width:110px;height:110px;border-radius:50%;border:3px solid var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
+.lv-badge b{font-family:var(--f-display);font-size:44px;line-height:1;color:var(--accent);font-weight:400}
+.lv-badge span{font-family:var(--f-mono);font-size:12px;color:var(--muted);letter-spacing:.1em}
+.lv-text{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.lv-text h2{font-size:clamp(24px,5vw,32px)}
+.lv-text p{margin:0;color:var(--muted)}
+.score{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.next{border:1px solid var(--accent);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.next .label{color:var(--accent)}
+.next b{font-size:17px}
+.det{border:1px dashed var(--s5);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.det b{color:var(--s5);font-size:17px}
+.det span{color:var(--muted);font-size:14px}
+.sect h3{font-size:16px;margin-bottom:10px}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar-row{display:grid;grid-template-columns:minmax(0,170px) 1fr 52px;gap:10px;align-items:center;font-size:14.5px}
+.bar-row .track{height:12px;border-radius:6px;background:rgba(255,255,255,.07);position:relative;overflow:hidden}
+.bar-row .track i{position:absolute;inset:0 auto 0 0;border-radius:6px}
+.bar-row .track .pass{position:absolute;left:70%;top:-2px;bottom:-2px;width:2px;background:var(--muted);opacity:.7}
+.bar-row .pct{font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right}
+.legend{font-size:12.5px;color:var(--muted);margin-top:6px}
+.tagrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tg{border:1px solid var(--line);border-left:3px solid var(--c);border-radius:10px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.tg b{font-size:14px;font-weight:600}
+.tg span{font-family:var(--f-mono);font-size:13px;font-variant-numeric:tabular-nums}
+.tg.weak span{color:var(--no)}
+.weakrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.weakrow span{border:1.5px solid var(--no);color:var(--ink);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600}
+.weakrow small{font-family:var(--f-mono);color:var(--no);margin-left:4px}
+.review{display:flex;flex-direction:column;gap:12px}
+.rv{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.rv .top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.rv .k{font-weight:600}
+.rv .en-line{font-family:var(--f-mono);color:var(--en);font-weight:600}
+.rv .why{margin:0;font-size:14px;color:var(--muted)}
+.rv .mine{font-size:13.5px;color:var(--no)}
+.toast{font-size:13px;color:var(--ok);min-height:1em}
+@media (max-width:480px){.bar-row{grid-template-columns:104px 1fr 44px}.opt{padding:10px 15px;font-size:17px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes pop{from{transform:translateY(4px);opacity:.4}to{transform:none;opacity:1}}
+.board.fresh{animation:pop .25s ease-out}
+</style>
+
+<div class="wrap" id="app"></div>
+
+<style>
+/* 동사사전 additions: 특허 증서 cards */
+.dex{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.gem{border:1.5px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px;align-items:flex-start;position:relative;min-width:0}
+.gem .w{font-family:var(--f-display);font-size:26px;line-height:1.1;color:var(--muted)}
+.gem small{font-size:12.5px;color:var(--muted)}
+.gem .p{font-family:var(--f-mono);font-size:13px;font-variant-numeric:tabular-nums}
+.gem .stamp{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;border:1.5px solid currentColor;border-radius:4px;padding:1px 6px;color:var(--muted)}
+.gem.found{border-color:var(--c)}
+.gem.found .w{color:var(--c)}
+.gem.found .stamp{color:var(--c);transform:rotate(-6deg)}
+</style>
+<script>
+const TYPE={fill:"빈칸 채우기",correct:"NG · OK 고르기",english:"영어 블록 조립"};
+const STAGES=[
+ {n:1,c:"var(--s1)",w:"보다",ep:"1편 · 동사 연구소 「보다」",place:"동사 연구소",what:"see · look at · watch · look + 상태 · see 사람 · take a look · Watch out"},
+ {n:2,c:"var(--s2)",w:"듣다",ep:"2편 · 영어뇌 라디오 「듣다」",place:"FM 영어뇌",what:"hear · listen to · sound · hear about/of/from · I heard · catch · work"},
+ {n:3,c:"var(--s3)",w:"말하다",ep:"3편 · 영어뇌 라디오 「말하다」",place:"FM 영어뇌",what:"say · tell · speak · talk to/about · tell 사람 to · mention · tell = 구별"},
+ {n:4,c:"var(--s4)",w:"먹다",ep:"4편 · 영어뇌 라디오 「먹다」",place:"FM 영어뇌",what:"eat · have · drink · take · grab a bite · get older · make up my mind · get yelled at · use"},
+ {n:5,c:"var(--s5)",w:"타다",ep:"5편 · 영어뇌 라디오 「타다」",place:"FM 영어뇌",what:"take · get on/off · get in/out of · ride · burn · sunburned · make · get paid · win"},
+];
+const LEVELS=["연구소 견학생","인턴 연구원","선임 연구원","수석 연구원","동사 발명가","노벨 동사상 수상자"];
+
+/* 문제은행: 대본 예문과 다른 새 문장. cue = 동사가 숨은 우리말, root = 근본 의미 */
+const ITEMS=[
+ // 보다
+ {s:1,t:"fill",tag:"see",root:"저절로 눈에 들어오다",ko:"창밖으로 눈이 내리는 게 보여.",cue:"보여",en:"I can ___ snow falling outside.",opts:["see","look at","watch"],a:"see",why:"일부러가 아니라 저절로 눈에 들어옴 → see."},
+ {s:1,t:"fill",tag:"look at",root:"일부러 눈길을 한 점에",ko:"칠판 좀 봐.",cue:"봐",en:"___ the board.",opts:["See","Look at","Watch"],a:"Look at",why:"일부러 눈길을 칠판 한 점에 보냄 → look at."},
+ {s:1,t:"fill",tag:"watch",root:"움직임을 시간 들여 지켜보다",ko:"우리 아빠는 매일 밤 야구를 봐.",cue:"봐",en:"My dad ___ baseball every night.",opts:["sees","looks at","watches"],a:"watches",why:"움직이는 경기를 시간 들여 지켜봄 → watch."},
+ {s:1,t:"fill",tag:"look + 상태",root:"~해 보이다 (뒤에 어때?)",ko:"너 오늘 멋져 보여.",cue:"멋져 보여",en:"You ___ nice today.",opts:["see","look","watch","look at"],a:"look",why:"뒤에 상태(어때?)가 오면 보이는 쪽 → look + B블록."},
+ {s:1,t:"fill",tag:"see = 이해하다",root:"머리에 들어오다",ko:"아, 이제 알겠다.",cue:"알겠다",en:"Oh, now I ___.",opts:["see","look","watch"],a:"see",why:"눈에 들어오듯 머리에 들어옴 → I see."},
+ {s:1,t:"fill",tag:"see + 사람",root:"만나다 · 사귀다 · 진료받다",ko:"그녀는 요즘 누군가를 만나고 있어.",cue:"만나고 있어",en:"She's ___ someone these days.",opts:["seeing","looking at","watching"],a:"seeing",why:"사람을 보는 see → 사귀다. Are you seeing anyone?"},
+ {s:1,t:"fill",tag:"take a look",root:"한 번 보기를 취하다",ko:"제가 엔진 한번 볼게요.",cue:"한번 볼게요",en:"I'll ___ a look at the engine.",opts:["take","see","watch","do"],a:"take",why:"보다를 명사(a look)로 만들어 한 번 취함 → take a look."},
+ {s:1,t:"fill",tag:"Watch out",root:"지켜보다 → 조심해",ko:"길 건널 때 조심해!",cue:"조심해",en:"___ out when you cross the street!",opts:["Watch","See","Look at"],a:"Watch",why:"지켜보는 watch가 조심하라는 말이 됨 → Watch out! (Look out!도 같은 뜻)"},
+ {s:1,t:"correct",tag:"watch",root:"움직임을 시간 들여 지켜보다",ko:"나 어제 집에서 드라마 봤어.",cue:"봤어",opts:["I saw a drama at home yesterday.","I watched a drama at home yesterday."],a:"I watched a drama at home yesterday.",en:"I watched a drama at home yesterday.",why:"화면 속 움직임을 시간 들여 지켜봄 → watch. 한국 사람이 가장 많이 틀리는 보다!"},
+ // 듣다
+ {s:2,t:"fill",tag:"hear",root:"저절로 귀에 들어오다",ko:"위층에서 발소리가 들려.",cue:"들려",en:"I can ___ footsteps upstairs.",opts:["hear","listen to","sound"],a:"hear",why:"귀를 열고 있으면 저절로 들어옴 → hear."},
+ {s:2,t:"fill",tag:"listen to",root:"일부러 귀를 기울이다",ko:"나는 자기 전에 라디오를 들어.",cue:"들어",en:"I ___ the radio before bed.",opts:["hear","listen to","catch"],a:"listen to",why:"일부러 귀를 기울여 들음 → listen to (짝꿍 전치사까지 한 덩어리)."},
+ {s:2,t:"fill",tag:"sound + 상태",root:"듣기에 ~하다",ko:"그 계획 재밌겠다.",cue:"재밌겠다",en:"That plan ___ interesting.",opts:["hears","sounds","listens"],a:"sounds",why:"들은 내용이 어떤 상태로 느껴짐 → sound + B블록."},
+ {s:2,t:"fill",tag:"hear about",root:"무엇에 대한 소식을 듣다",ko:"새로 생긴 카페 얘기 들었어?",cue:"얘기 들었어",en:"Did you hear ___ the new cafe?",opts:["about","from","to"],a:"about",why:"무엇에 대한 소식 → hear about."},
+ {s:2,t:"fill",tag:"hear of",root:"이름 정도만 들어 보다",ko:"그 가수 이름 들어 봤어?",cue:"들어 봤어",en:"Have you heard ___ that singer?",opts:["of","from","to"],a:"of",why:"이름 정도만 들어 봄 → hear of."},
+ {s:2,t:"fill",tag:"hear from",root:"연락을 받다",ko:"졸업한 뒤로 그에게서 연락이 없어.",cue:"연락이 없어",en:"I haven't heard ___ him since graduation.",opts:["about","of","from"],a:"from",why:"그 사람으로부터 소식이 옴 = 연락 → hear from."},
+ {s:2,t:"fill",tag:"I heard",root:"~래, ~라며 (전해 들은 말)",ko:"너 다음 달에 결혼한다며?",cue:"결혼한다며",en:"I ___ you're getting married next month.",opts:["heard","listened","caught"],a:"heard",why:"우리말의 ~래, ~라며는 I heard로 시작."},
+ {s:2,t:"fill",tag:"catch",root:"말을 잡다 = 알아듣다",ko:"죄송한데, 마지막 부분 못 알아들었어요.",cue:"못 알아들었어요",en:"Sorry, I didn't ___ the last part.",opts:["listen","catch","sound"],a:"catch",why:"날아오는 공을 잡듯 말을 잡으면 알아들은 것 → catch."},
+ {s:2,t:"fill",tag:"work",root:"약이 일하다 = 듣다",ko:"이 진통제는 빨리 들어.",cue:"들어",en:"This painkiller ___ fast.",opts:["hears","works","sounds"],a:"works",why:"귀가 없는 듣다! 약이 일함 → work."},
+ // 말하다
+ {s:3,t:"fill",tag:"say",root:"말 그대로 옮기다",ko:"그는 \"미안해\"라고 말했다.",cue:"말했다",en:"He ___ \"I'm sorry.\"",opts:["said","told","talked"],a:"said",why:"한 말을 그대로 옮김 → say."},
+ {s:3,t:"fill",tag:"tell",root:"누구에게 전하다",ko:"나한테 네 계획을 말해 줘.",cue:"말해 줘",en:"___ me your plan.",opts:["Say","Tell","Speak"],a:"Tell",why:"듣는 사람(me)에게 내용을 전함 → tell + 사람."},
+ {s:3,t:"fill",tag:"speak",root:"언어 · 공식적으로 말하다",ko:"우리 할머니는 일본어를 하셔.",cue:"하셔",en:"My grandma ___ Japanese.",opts:["says","tells","speaks"],a:"speaks",why:"언어를 말함 → speak."},
+ {s:3,t:"fill",tag:"talk",root:"이야기를 주고받다",ko:"우리는 밤새 이야기했다.",cue:"이야기했다",en:"We ___ all night.",opts:["said","told","talked"],a:"talked",why:"서로 이야기를 주고받음 → talk."},
+ {s:3,t:"fill",tag:"talk to",root:"~와 이야기하다",ko:"선생님께 그 일에 대해 말씀드렸어?",cue:"말씀드렸어",en:"Did you talk ___ the teacher about it?",opts:["to","about","for"],a:"to",why:"누구와 이야기함 → talk to, 무엇에 대해 → about."},
+ {s:3,t:"english",tag:"tell + 사람 + to",root:"~하라고 말하다 (시키다)",ko:"선생님이 우리에게 일찍 오라고 하셨다.",cue:"오라고 하셨다",en:"The teacher told us to come early.",blocks:["The teacher","told","us","to","come","early"],why:"tell + 사람 + to 동사 = ~하라고 말하다."},
+ {s:3,t:"fill",tag:"mention",root:"언급하다 · 말을 꺼내다",ko:"그녀가 회의에서 네 이름을 꺼냈어.",cue:"꺼냈어",en:"She ___ your name at the meeting.",opts:["mentioned","told","spoke"],a:"mentioned",why:"지나가듯 말을 꺼냄 → mention."},
+ {s:3,t:"fill",tag:"tell = 구별하다",root:"알아보다 · 구별하다",ko:"네 얼굴 보니까 화난 거 알겠어.",cue:"알겠어",en:"I can ___ you're upset.",opts:["say","tell","speak"],a:"tell",why:"보고 알아봄 → can tell."},
+ {s:3,t:"correct",tag:"tell",root:"누구에게 전하다",ko:"그는 나에게 늦을 거라고 말했어.",cue:"말했어",opts:["He said me he'd be late.","He told me he'd be late."],a:"He told me he'd be late.",en:"He told me he'd be late.",why:"듣는 사람(me)이 바로 오면 tell. say는 say to me처럼 써요."},
+ // 먹다
+ {s:4,t:"fill",tag:"have",root:"식사를 하다",ko:"우리 같이 아침 먹을래?",cue:"아침 먹을래",en:"Do you want to ___ breakfast together?",opts:["have","drink","take"],a:"have",why:"아침·점심·저녁 식사 → have."},
+ {s:4,t:"fill",tag:"drink",root:"마시다 (물 · 커피)",ko:"운동할 때 물 많이 먹어.",cue:"먹어",en:"___ plenty of water when you exercise.",opts:["Drink","Eat","Take"],a:"Drink",why:"물은 우리말로 먹어도 영어는 마시는 것 → drink."},
+ {s:4,t:"fill",tag:"take",root:"약을 먹다",ko:"이 약은 자기 전에 먹어.",cue:"먹어",en:"___ this pill before bed.",opts:["Take","Eat","Drink"],a:"Take",why:"약은 씹지 않고 몸에 취함 → take."},
+ {s:4,t:"fill",tag:"eat",root:"씹어서 먹다",ko:"나는 매운 음식을 못 먹어.",cue:"못 먹어",en:"I can't ___ spicy food.",opts:["eat","drink","take"],a:"eat",why:"음식을 씹어서 먹음 → eat."},
+ {s:4,t:"fill",tag:"grab a bite",root:"간단히 먹다",ko:"회의 전에 간단히 뭐 좀 먹자.",cue:"간단히 뭐 좀 먹자",en:"Let's ___ a quick bite before the meeting.",opts:["grab","take","drink"],a:"grab",why:"한 입 낚아채듯 간단히 먹음 → grab a bite."},
+ {s:4,t:"fill",tag:"get older",root:"나이를 먹다",ko:"나이를 먹을수록 더 바빠져.",cue:"나이를 먹을수록",en:"I get busier as I get ___.",opts:["older","eaten","taken"],a:"older",why:"나이는 먹는 게 아니라 더 늙은 상태가 됨 → get older."},
+ {s:4,t:"fill",tag:"make up my mind",root:"마음먹다 · 결심하다",ko:"나 매일 일찍 일어나기로 마음먹었어.",cue:"마음먹었어",en:"I made ___ my mind to get up early every day.",opts:["up","out","on"],a:"up",why:"마음을 만들어 완성함 → make up my mind."},
+ {s:4,t:"fill",tag:"get yelled at",root:"욕먹다 · 혼나다",ko:"그는 거짓말해서 아빠한테 혼났다.",cue:"혼났다",en:"He got ___ at by his dad for lying.",opts:["yelled","eaten","taken"],a:"yelled",why:"고함을 당한 상태가 됨 → get yelled at."},
+ {s:4,t:"fill",tag:"use",root:"기름 · 전기를 먹다 = 쓰다",ko:"이 프린터는 잉크를 너무 많이 먹어.",cue:"먹어",en:"This printer ___ too much ink.",opts:["uses","eats","drinks"],a:"uses",why:"기계가 먹는 건 쓰는 것 → use."},
+ // 타다
+ {s:5,t:"fill",tag:"take",root:"교통수단을 이용하다",ko:"우리는 기차 타고 부산에 갔다.",cue:"기차 타고",en:"We ___ the train to Busan.",opts:["took","rode","burned"],a:"took",why:"교통수단을 골라 이용함 → take."},
+ {s:5,t:"fill",tag:"get on",root:"버스 · 기차에 올라타다",ko:"버스에 타면 전화해.",cue:"버스에 타면",en:"Call me when you get ___ the bus.",opts:["on","in","off"],a:"on",why:"버스·기차처럼 서서 걸어 다닐 수 있는 탈것에 올라탐 → get on. 내리면 get off."},
+ {s:5,t:"fill",tag:"get out of",root:"(차에서) 내리다",ko:"택시에서 내릴 때 조심해.",cue:"내릴 때",en:"Be careful when you get ___ the taxi.",opts:["out of","off","down"],a:"out of",why:"몸을 숙여 타는 승용차·택시에서 나옴 → get out of. 탈 때는 get in."},
+ {s:5,t:"fill",tag:"ride",root:"올라앉아 타다",ko:"나는 매일 자전거를 타.",cue:"자전거를 타",en:"I ___ my bike every day.",opts:["ride","take","burn"],a:"ride",why:"자전거·말 위에 올라앉아 탐 → ride."},
+ {s:5,t:"fill",tag:"burn",root:"불에 타다 · 음식이 타다",ko:"케이크가 다 탔어.",cue:"다 탔어",en:"The cake is ___.",opts:["burnt","ridden","taken"],a:"burnt",why:"불에 타 버린 상태 → burnt."},
+ {s:5,t:"fill",tag:"get sunburned",root:"햇볕에 타다",ko:"등산하다가 얼굴이 햇볕에 탔어.",cue:"햇볕에 탔어",en:"My face got ___ while hiking.",opts:["sunburned","ridden","made"],a:"sunburned",why:"햇볕에 데인 상태가 됨 → get sunburned. 보기 좋게 그을리면 get a tan."},
+ {s:5,t:"fill",tag:"make",root:"커피 · 차를 타다",ko:"엄마한테 차 한 잔 타 드릴게.",cue:"타 드릴게",en:"I'll ___ Mom a cup of tea.",opts:["make","ride","take"],a:"make",why:"커피·차는 만들어 줌 → make."},
+ {s:5,t:"fill",tag:"get paid",root:"월급을 타다",ko:"나는 매달 25일에 월급을 타.",cue:"월급을 타",en:"I get ___ on the 25th of every month.",opts:["paid","pay","won"],a:"paid",why:"돈을 받은 상태가 됨 → get paid."},
+ {s:5,t:"fill",tag:"win",root:"상을 타다",ko:"그녀는 글짓기 대회에서 상을 탔다.",cue:"상을 탔다",en:"She ___ a prize in the writing contest.",opts:["won","rode","made"],a:"won",why:"상은 이겨서 얻음 → win."},
+];
+
+const LS_KEY="yeongdison-verb-test-v1";
+function lsGet(){try{return JSON.parse(localStorage.getItem(LS_KEY)||"null")}catch(e){return null}}
+function lsSet(v){try{localStorage.setItem(LS_KEY,JSON.stringify(v))}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}
+  if(b.length>1&&b.every((x,i)=>x===a[i]))return shuffle(a);return b}
+function koHTML(it){const t=esc(it.ko);if(!it.cue)return t;const c=esc(it.cue);const i=t.indexOf(c);return i<0?t:t.slice(0,i)+`<span class="cue">${c}</span>`+t.slice(i+c.length)}
+function blankHTML(it,state){const p=it.en.split("___");let inner="&nbsp;",cls="";if(state){inner=esc(state.show);cls=state.cls}
+  return esc(p[0])+`<span class="blank ${cls}">${inner}</span>`+esc(p[1]||"")}
+function fullEn(it){return it.t==="fill"?it.en.replace("___",it.a==="맨손"?"":it.a).replace(/  +/g," "):it.en}
+const showOpt=o=>o==="맨손"?"맨손 (없음)":o;
+
+let S={phase:"intro",i:0,res:[],name:""},W=null;
+const app=document.getElementById("app");
+function initWork(){const it=ITEMS[S.i];W={graded:false,choice:null,tray:[],pool:it.t==="english"?shuffle(it.blocks):null,optOrder:it.t==="correct"?shuffle(it.opts):it.opts}}
+function render(){if(S.phase==="intro")return renderIntro();if(S.phase==="test")return renderTest();renderResult()}
+
+function renderIntro(){
+  const last=lsGet();
+  app.innerHTML=`
+  <section class="board">
+    <div class="hero">
+      <div class="eyebrow">영디슨 동사 연구소 · 영어뇌 동사사전 1~5편 진단</div>
+      <h1 class="display">영어뇌 <em>동사사전</em> 훈련소</h1>
+      <p>우리말 동사 하나가 영어로 열 가지로 갈라질 때 알맞은 동사를 골라 말할 수 있는지 실험합니다. 동사 다섯 개를 차례로 풀면 연구원 등급과 다시 볼 편을 알려 드려요.</p>
+    </div>
+    <div class="flow" aria-label="동사 고르는 법">
+      <span class="st">① 우리말 <b>동사</b> 찾기</span><span class="ar">→</span>
+      <span class="st">② 일부러? 저절로? 뒤에 뭐가 오나?</span><span class="ar">→</span>
+      <span class="st">③ <i>영어 동사</i> 고르기</span>
+    </div>
+    <div class="dex">${STAGES.map(s=>`<div class="gem found" style="--c:${s.c}"><span class="w">${esc(s.w)}</span><small>${esc(s.ep.split(" · ")[0])} · ${esc(s.place)}</small><small>${ITEMS.filter(x=>x.s===s.n).length}문제</small></div>`).join("")}</div>
+    <div class="start-row">
+      <input class="field" id="nm" placeholder="이름 (선택)" maxlength="20" value="${esc(S.name)}" aria-label="이름">
+      <button class="btn primary" id="go">실험 시작 · ${ITEMS.length}문제 약 12분</button>
+    </div>
+    ${last?`<div class="last">지난 결과 · ${esc(last.date)} · <b>${esc(LEVELS[last.level])}</b> · 특허 ${last.level}/5 · ${last.score}점</div>`:""}
+  </section>`;
+  document.getElementById("go").onclick=()=>{S.name=document.getElementById("nm").value.trim();S.phase="test";S.i=0;S.res=[];initWork();render();window.scrollTo(0,0)};
+}
+function promptOf(it){
+  if(it.t==="fill")return "밑줄 친 우리말에 맞는 영어 동사를 고르세요";
+  if(it.t==="english")return "밑줄 친 부분에 주의해서 영어 블록을 조립하세요";
+  return "NG 문장과 OK 문장 중 OK를 고르세요";
+}
+function renderTest(){
+  const it=ITEMS[S.i],st=STAGES[it.s-1],first=S.i===0||ITEMS[S.i-1].s!==it.s;
+  const sp=STAGES.map(s=>{const all=ITEMS.filter(x=>x.s===s.n).length;return S.res.filter(r=>ITEMS[r.i].s===s.n).length/all});
+  let body=`<div><div class="label">우리말</div><div class="ko">${koHTML(it)}</div></div>`;
+  if(it.t==="fill"){
+    body+=`<div class="en-big">${blankHTML(it,W.graded?{show:showOpt(it.a),cls:W.score?"right":"wrong"}:null)}</div>`;
+    body+=`<div class="opts">${it.opts.map(o=>{const cls=W.graded?(o===it.a?" picked":o===W.choice?" miss":" dim"):"";return `<button class="opt${o==="맨손"?" kr":""}${cls}" data-opt="${esc(o)}" ${W.graded?"disabled":""}>${esc(showOpt(o))}</button>`}).join("")}</div>`;
+  }
+  if(it.t==="correct"){
+    body+=`<div class="opts">${W.optOrder.map(o=>{const cls=W.graded?(o===it.a?" picked":o===W.choice?" miss":" dim"):"";return `<button class="opt sent${cls}" data-opt="${esc(o)}" ${W.graded?"disabled":""}>${esc(o)}</button>`}).join("")}</div>`;
+  }
+  if(it.t==="english"){
+    const right=W.graded?(W.score?" right":" wrong"):"";
+    body+=`<div><div class="label">영어</div><div class="tray${W.tray.length?"":" empty"}${right}" data-ph="아래 블록을 순서대로 누르세요">${W.tray.map((k,j)=>`<button class="blk" data-tray="${j}" ${W.graded?"disabled":""}>${esc(W.pool[k])}</button>`).join("")}</div></div>`;
+    if(!W.graded)body+=`<div class="pool">${W.pool.map((b,k)=>`<button class="blk${W.tray.includes(k)?" used":""}" data-pool="${k}">${esc(b)}</button>`).join("")}</div>`;
+  }
+  const ready=it.t==="english"&&W.tray.length===W.pool.length;
+  app.innerHTML=`
+  <header class="bar">
+    <div class="sec"><small>VERB ${it.s} / ${STAGES.length} · ${esc(st.place)}</small>${esc(st.ep)}</div>
+    <div class="battery"><div class="cells" aria-hidden="true">${sp.map(p=>`<div class="cell"><i style="width:${Math.round(p*100)}%"></i></div>`).join("")}</div>${S.i+1} / ${ITEMS.length}</div>
+  </header>
+  <div class="prog"><i style="width:${S.i/ITEMS.length*100}%"></i></div>
+  <section class="board fresh" aria-live="polite">
+    <div class="kind"><span class="tag">${TYPE[it.t]}</span><span class="tag" style="color:${st.c};border-color:${st.c}">동사 「${esc(st.w)}」</span>${first&&!W.graded?`<span class="tag new">새 실험 대상</span>`:""}</div>
+    <h2 class="prompt">${esc(promptOf(it))}</h2>
+    ${body}
+    ${W.graded?feedbackHTML(it):`<div class="actions"><button class="btn ghost" id="skip">모르겠어요</button>${it.t==="english"?`<button class="btn primary" id="check" ${ready?"":"disabled"}>채점하기</button>`:""}</div>`}
+  </section>`;
+  app.querySelectorAll("[data-opt]").forEach(b=>b.onclick=()=>{W.choice=b.dataset.opt;grade(it)});
+  app.querySelectorAll("[data-pool]").forEach(b=>b.onclick=()=>{const k=+b.dataset.pool;if(!W.tray.includes(k)){W.tray.push(k);renderTest()}});
+  app.querySelectorAll("[data-tray]").forEach(b=>b.onclick=()=>{W.tray.splice(+b.dataset.tray,1);renderTest()});
+  const c=document.getElementById("check");if(c)c.onclick=()=>grade(it);
+  const sk=document.getElementById("skip");if(sk)sk.onclick=()=>{W.skipped=true;grade(it,true)};
+  const nx=document.getElementById("next");if(nx){nx.onclick=next;nx.focus({preventScroll:true})}
+}
+function feedbackHTML(it){
+  const ok=W.score===1;
+  return `<div class="fb ${ok?"ok":"no"}">
+    <div class="verdict">${ok?"특허 승인!":W.skipped?"넘어갔어요":"특허 반려"}</div>
+    <div class="en-line">${esc(fullEn(it))}</div>
+    <div class="root">동사 · <b style="color:${STAGES[it.s-1].c}">${esc(it.tag)}</b> = ${esc(it.root)}</div>
+    <p class="why">${esc(it.why)}</p>
+    <div class="nextrow"><button class="btn primary" id="next">${S.i+1<ITEMS.length?"다음 문제 →":"결과 보기 →"}</button></div>
+  </div>`;
+}
+function grade(it,skip){
+  let score=0,mine;
+  if(it.t==="english"){const got=W.tray.map(k=>W.pool[k]);score=!skip&&got.length===it.blocks.length&&got.every((x,i)=>x===it.blocks[i])?1:0;mine=skip?"모르겠어요":got.join(" ")}
+  else{score=!skip&&W.choice===it.a?1:0;mine=skip?"모르겠어요":showOpt(W.choice)}
+  W.graded=true;W.score=score;
+  S.res=S.res.filter(r=>r.i!==S.i);S.res.push({i:S.i,score,mine});
+  renderTest();
+}
+function next(){
+  if(S.i+1<ITEMS.length){S.i++;initWork();renderTest();window.scrollTo({top:0})}
+  else{S.phase="result";const c=compute(),d=new Date();lsSet({date:`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`,level:c.level,score:c.total});render();window.scrollTo({top:0})}
+}
+document.addEventListener("keydown",e=>{if(S.phase!=="test"||!W)return;if(e.key==="Enter"){const nx=document.getElementById("next");if(nx&&document.activeElement!==nx){e.preventDefault();nx.click()}}});
+
+function compute(){
+  const stage=STAGES.map(s=>{const rs=S.res.filter(r=>ITEMS[r.i].s===s.n);return rs.length?Math.round(rs.reduce((a,r)=>a+r.score,0)/rs.length*100):0});
+  const tags={};S.res.forEach(r=>{const it=ITEMS[r.i],k=it.s+"|"+it.tag;tags[k]=tags[k]||{s:0,n:0,st:it.s,tag:it.tag,root:it.root};tags[k].s+=r.score;tags[k].n++});
+  const total=Math.round(S.res.reduce((a,r)=>a+r.score,0)/ITEMS.length*100);
+  const level=stage.filter(p=>p>=70).length;
+  return{stage,tags,total,level};
+}
+const pct=o=>Math.round(o.s/o.n*100);
+function renderResult(){
+  const c=compute();
+  const failed=STAGES.map((s,i)=>({s,p:c.stage[i]})).filter(x=>x.p<70).sort((a,b)=>a.p-b.p);
+  const nextTxt=failed.length?`${failed[0].s.ep} 다시 보기`:"실전 미션 · 오늘 하루 보고 · 듣고 · 말하고 · 먹고 · 탄 것을 영어로 말하기";
+  const desc=failed.length?`동사 ${c.level}개의 특허를 받았어요. 가장 약한 동사는 「${failed[0].s.w}」(${failed[0].p}%)입니다. 그 편의 판별 기준을 다시 보고 오면 등급이 올라가요.`:"동사 다섯 개 모두 특허 승인! 우리말 동사 하나를 보면 알맞은 영어 동사를 바로 골라내는 영어뇌가 켜져 있습니다.";
+  const weak=Object.values(c.tags).filter(t=>pct(t)<100).sort((a,b)=>pct(a)-pct(b));
+  const wrong=S.res.filter(r=>r.score<1).sort((a,b)=>a.i-b.i);
+  app.innerHTML=`
+  <section class="board">
+    <div class="eyebrow">${S.name?esc(S.name)+" 님의 ":""}동사사전 실험 결과</div>
+    <div class="lv">
+      <div class="lv-badge"><span>특허</span><b>${c.level}</b><span>/ 5</span></div>
+      <div class="lv-text"><h2 class="display">${esc(LEVELS[c.level])}</h2><p>${esc(desc)}</p><div class="score">총점 ${c.total} / 100</div></div>
+    </div>
+    <div class="next"><span class="label">다음에 볼 편</span><b>${esc(nextTxt)}</b></div>
+    <div class="dex">${STAGES.map((s,i)=>{const f=c.stage[i]>=70;return `<div class="gem${f?" found":""}" style="--c:${s.c}"><span class="stamp">${f?"PATENT":"심사 중"}</span><span class="w">${esc(s.w)}</span><small>${esc(s.ep.split(" · ")[0])}</small><span class="p">${c.stage[i]}%</span></div>`}).join("")}</div>
+    <div class="legend">한 편에서 70% 이상 맞히면 그 동사의 특허를 받아요. 받은 특허 수로 등급이 정해집니다.</div>
+    <div class="start-row"><button class="btn primary" id="again">다시 풀기</button><button class="btn" id="copy">결과 복사</button><span class="toast" id="toast" role="status"></span></div>
+  </section>
+  <section class="board sect">
+    <h3>헷갈린 영어 동사</h3>
+    ${weak.length?`<div class="tagrid">${weak.map(t=>`<div class="tg weak" style="--c:${STAGES[t.st-1].c}"><b>「${esc(STAGES[t.st-1].w)}」 ${esc(t.tag)}</b><span>${pct(t)}%</span></div>`).join("")}</div>`:`<p class="why" style="margin:0">헷갈린 동사가 없어요.</p>`}
+  </section>
+  <section class="board sect">
+    <h3>오답 노트 · ${wrong.length}문제</h3>
+    ${wrong.length?`<div class="review">${wrong.map(r=>{const it=ITEMS[r.i];return `<div class="rv">
+      <div class="top"><span>${r.i+1}번 · ${esc(STAGES[it.s-1].ep)}</span><span>${esc(it.tag)} = ${esc(it.root)}</span></div>
+      <div class="k">${koHTML(it)}</div>
+      <div class="mine">내 답: ${esc(r.mine||"-")}${it.t!=="english"?` → 정답: ${esc(showOpt(it.a))}`:""}</div>
+      <div class="en-line">${esc(fullEn(it))}</div>
+      <p class="why">${esc(it.why)}</p></div>`}).join("")}</div>`:`<p class="why" style="margin:0">모든 문제를 맞혔어요. 오늘의 미션: 오늘 본 것, 들은 것, 먹은 것을 하나씩 골라 영어 문장 세 개로 말해 보세요.</p>`}
+  </section>`;
+  document.getElementById("again").onclick=()=>{S={phase:"intro",i:0,res:[],name:S.name};W=null;render();window.scrollTo(0,0)};
+  document.getElementById("copy").onclick=()=>{
+    const txt=`[영디슨 영어뇌 동사사전 훈련소]${S.name?" "+S.name:""}\n${LEVELS[c.level]} · 특허 ${c.level}/5 · ${c.total}점\n${STAGES.map((s,i)=>`${s.w} ${c.stage[i]}%`).join(" · ")}\n다음: ${nextTxt}`;
+    const t=document.getElementById("toast");
+    const fb=()=>{t.style.whiteSpace="pre-line";t.style.color="var(--ink)";t.textContent="복사가 막혀 있어요. 아래 내용을 길게 눌러 복사하세요.\n"+txt};
+    try{navigator.clipboard.writeText(txt).then(()=>{t.textContent="복사했어요."},fb)}catch(e){fb()}
+  };
+}
+function start(data){if(data&&data.S){S=data.S;if(S.phase==="test")initWork()}render()}
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+
+</body></html>

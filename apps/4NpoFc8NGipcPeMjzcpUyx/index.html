@@ -1,0 +1,681 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>영디슨 영작 조립 훈련소</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gothic+A1:wght@400;600;800&family=Nanum+Pen+Script&display=swap">
+<style>
+/* Layout: one centered exam-paper column on a desk; sticky header carries the 내신 grade meter like the video. */
+:root{
+  --desk:#e6d8bf; --paper:#fffdf7; --grid:rgba(52,84,170,.075); --rule:#d8cdb8;
+  --ink:#1d2130; --muted:#6c6a63; --red:#d9362b; --blue:#2447c9; --green:#14864a; --amber:#f2b705; --amber-ink:#3a2b00;
+  --chip:#f3eee3; --shadow:0 1px 0 rgba(0,0,0,.04),0 8px 24px -12px rgba(60,40,10,.35);
+  --c1:#e5483b; --c2:#f29a1d; --c3:#1f9a5a; --c4:#2a4fd6; --c5:#8a4fd1; --c6:#13979b; --c7:#ef6a2c; --c8:#2b2f3c;
+  --f-disp:"Black Han Sans","Gothic A1",system-ui,sans-serif;
+  --f-body:"Gothic A1","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-hand:"Nanum Pen Script","Gothic A1",cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --desk:#17150f; --paper:#23211b; --grid:rgba(150,170,235,.06); --rule:#3a362c;
+  --ink:#ece6d8; --muted:#a8a194; --red:#ff6a5c; --blue:#8ea6ff; --green:#4fcf8d; --amber:#f2c437; --amber-ink:#2a2000;
+  --chip:#2d2a23; --shadow:0 1px 0 rgba(0,0,0,.3),0 10px 26px -14px rgba(0,0,0,.8); --c8:#4a4f60; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --desk:#17150f; --paper:#23211b; --grid:rgba(150,170,235,.06); --rule:#3a362c;
+  --ink:#ece6d8; --muted:#a8a194; --red:#ff6a5c; --blue:#8ea6ff; --green:#4fcf8d; --amber:#f2c437; --amber-ink:#2a2000;
+  --chip:#2d2a23; --shadow:0 1px 0 rgba(0,0,0,.3),0 10px 26px -14px rgba(0,0,0,.8); --c8:#4a4f60; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{background:var(--desk);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--desk)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--desk);padding-block:10px;display:flex;align-items:center;gap:10px}
+#back{border:0;background:var(--paper);border-radius:999px;width:38px;height:38px;flex:none;box-shadow:var(--shadow);font-size:18px}
+.brand{font-family:var(--f-disp);font-size:19px;letter-spacing:.01em;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meter{display:flex;align-items:center;gap:8px;background:var(--c8);color:#fff;border-radius:10px;padding:5px 10px;font-size:13px;font-weight:800;flex:none}
+.meter .bar{width:70px;height:7px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}
+.meter .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--amber),var(--green));transition:width .5s}
+.meter b{color:var(--amber);font-variant-numeric:tabular-nums}
+.paper{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;border-radius:6px;box-shadow:var(--shadow);padding:22px 20px;position:relative}
+.paper.rings{padding-top:30px}
+.paper.rings::before{content:"";position:absolute;left:14px;right:14px;top:10px;height:8px;background:radial-gradient(circle,var(--ink) 3.2px,transparent 3.6px) 0 0/22px 8px repeat-x;opacity:.75}
+h1{font-family:var(--f-disp);font-weight:400;font-size:clamp(28px,6.4vw,40px);line-height:1.15;margin:0;text-wrap:balance}
+h1 em{font-style:normal;color:var(--amber);-webkit-text-stroke:0}
+h2{font-family:var(--f-disp);font-weight:400;font-size:22px;margin:0 0 4px;text-wrap:balance}
+.hand{font-family:var(--f-hand);color:var(--red);font-size:26px;line-height:1.1}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.steps3 div{border:2px solid var(--ink);border-radius:10px;padding:10px 8px;text-align:center;background:var(--paper)}
+.steps3 b{display:block;font-family:var(--f-disp);font-weight:400;font-size:18px}
+.steps3 span{font-size:12.5px;color:var(--muted)}
+.modes{display:grid;gap:12px;margin-top:18px}
+.mode{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;border:0;background:var(--paper);border-radius:8px;padding:14px 16px;box-shadow:var(--shadow)}
+.mode .ic{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font-size:26px;background:var(--chip)}
+.mode b{font-size:17px;display:block}
+.mode span{font-size:13.5px;color:var(--muted);display:block}
+.mode .cnt{font-variant-numeric:tabular-nums;font-weight:800;font-size:14px;color:var(--muted);white-space:nowrap}
+.mode .cnt.full{color:var(--green)}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:2px 7px;background:var(--chip);color:var(--muted);letter-spacing:.02em}
+.tag.red{background:var(--red);color:#fff}.tag.blue{background:var(--blue);color:#fff}.tag.green{background:var(--green);color:#fff}.tag.amber{background:var(--amber);color:var(--amber-ink)}
+.grp{margin-top:18px}
+.grp h3{font-size:14px;margin:0 0 8px;color:var(--muted);letter-spacing:.04em}
+.list{display:grid;gap:8px}
+.item{display:flex;gap:10px;align-items:center;text-align:left;border:0;background:var(--paper);border-radius:8px;padding:12px 14px;box-shadow:var(--shadow);width:100%}
+.item .ko{flex:1;min-width:0;font-weight:600}
+.item .ok{color:var(--green);font-weight:800;flex:none}
+.item .no{flex:none;font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;width:22px}
+.stepper{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.stepper span{font-size:12.5px;font-weight:800;border-radius:999px;padding:4px 10px;background:var(--chip);color:var(--muted)}
+.stepper span.on{background:var(--ink);color:var(--paper)}
+.stepper span.done{background:var(--green);color:#fff}
+.ko-big{font-size:clamp(19px,4.6vw,24px);font-weight:800;line-height:1.5}
+.btn{border:2px solid var(--ink);background:var(--paper);border-radius:10px;padding:9px 16px;font-weight:800}
+.btn.pri{background:var(--ink);color:var(--paper)}
+.btn.red{border-color:var(--red);background:var(--red);color:#fff}
+.btn.ghost{border-color:var(--rule)}
+.btn:disabled{opacity:.4;cursor:default}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+/* step 1: cutting */
+.cutline{display:flex;flex-wrap:wrap;align-items:center;row-gap:12px;font-size:clamp(19px,4.8vw,24px);font-weight:800;margin:14px 0 4px}
+.eo{padding:2px 2px;border-radius:5px}
+.gap{border:0;background:transparent;width:22px;height:38px;display:inline-grid;place-items:center;position:relative;padding:0}
+.gap::after{content:"";width:2px;height:22px;border-radius:2px;background:var(--rule)}
+.gap:hover::after{background:var(--muted)}
+.gap.cut::after{width:4px;height:30px;background:var(--red);transform:rotate(14deg)}
+.gap.ok::after{background:var(--green)}
+.gap.miss::after{width:4px;height:30px;background:transparent;border:2px dashed var(--red);transform:rotate(14deg)}
+.gap.extra::after{background:var(--amber)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border-radius:7px;padding:3px 9px;color:#fff;font-weight:800;font-size:clamp(15px,3.8vw,18px)}
+/* step 2: ordering */
+.lane{min-height:54px;border:2px dashed var(--rule);border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;background:var(--paper)}
+.placed{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.placed small{font-size:11.5px;font-weight:800;color:#fff;background:var(--blue);border-radius:5px;padding:1px 6px}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tile{border:0;border-radius:8px;padding:8px 12px;color:#fff;font-weight:800;font-size:16px;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.tile.used{visibility:hidden}
+.shake{animation:shake .35s}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none;outline:3px solid var(--red)}.meter .bar i{transition:none}}
+.msg{min-height:24px;font-weight:700;font-size:15px}
+.msg.bad{color:var(--red)}.msg.good{color:var(--green)}
+/* step 3: dressing */
+.dress{font-size:clamp(18px,4.4vw,22px);font-weight:700;line-height:2.3;word-break:keep-all}
+.blank{display:inline-block;min-width:54px;text-align:center;border-bottom:3px solid var(--ink);padding:0 6px;line-height:1.3;margin:0 2px}
+.blank.cur{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent);border-radius:4px 4px 0 0}
+.blank.done{color:var(--red);border-color:var(--green)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.opt{border:2px solid var(--blue);color:var(--blue);background:var(--paper);border-radius:9px;padding:8px 16px;font-weight:800;font-size:17px}
+.why{font-size:14px;color:var(--muted)}
+/* answers */
+textarea{width:100%;min-height:76px;resize:vertical;border:2px solid var(--rule);border-radius:10px;background:var(--paper);color:var(--blue);font:700 18px/1.5 var(--f-body);padding:10px 12px}
+.ans{color:var(--blue);font-weight:800;font-size:clamp(18px,4.4vw,22px);position:relative;display:inline-block;padding:2px 6px}
+.ans.circled{border:2px solid var(--red);border-radius:50%/60%;padding:4px 14px}
+.stamp{font-family:var(--f-hand);color:var(--red);font-size:42px;line-height:1;border:3px solid var(--red);border-radius:50%;width:74px;height:74px;display:grid;place-items:center;transform:rotate(-12deg);flex:none}
+.tip{color:var(--green);font-weight:800}
+.diff{font-size:17px;font-weight:700;line-height:1.9}
+.diff mark{background:transparent;color:var(--red);border-bottom:2px dashed var(--red)}
+.diff s{color:var(--muted)}
+/* exam */
+.exam .hdr{display:flex;justify-content:space-between;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:6px;font-weight:800;font-size:15px}
+.exam .hdr .pts{color:var(--red)}
+.exam .q{font-weight:800;font-size:clamp(18px,4.6vw,23px);margin:8px 0 10px}
+.cond{border:2px dashed var(--red);border-radius:8px;padding:7px 12px;font-weight:700;font-size:15px}
+.cond b{color:var(--red);margin-right:6px}
+.cond .bad{color:var(--red);text-decoration:underline}
+.cond .good{color:var(--green)}
+.wtiles{display:flex;flex-wrap:wrap;gap:8px}
+.wtile{border:2px solid var(--blue);background:var(--paper);color:var(--ink);border-radius:8px;padding:6px 12px;font-weight:800;font-size:17px}
+.wtile.used{opacity:.25}
+.built{min-height:52px;border-bottom:2px solid var(--rule);display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 0;color:var(--blue);font-weight:800;font-size:19px}
+.built button{border:0;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue);border-radius:6px;padding:3px 8px;font-weight:800}
+.result{display:flex;gap:14px;align-items:center;margin-top:12px}
+.result>div{min-width:0}
+.up{display:inline-block;background:var(--amber);color:var(--amber-ink);border:2px solid var(--ink);border-radius:8px;padding:2px 10px;font-weight:800}
+/* red pen */
+.wrong{font-size:clamp(19px,4.8vw,24px);font-weight:800;color:var(--blue)}
+.wrong.x{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:3px}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.types button{border:2px solid var(--red);color:var(--red);background:var(--paper);border-radius:10px;padding:10px 0;font-weight:800}
+.types button.right{background:var(--green);border-color:var(--green);color:#fff}
+.types button.picked{background:var(--red);color:#fff}
+.fix{color:var(--green);font-weight:800;font-size:clamp(19px,4.8vw,24px)}
+/* cards */
+.card{min-height:250px;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center;cursor:pointer;border:0;width:100%;font:inherit;color:inherit}
+.card .front{font-family:var(--f-disp);font-size:clamp(22px,5.4vw,30px);line-height:1.3;text-wrap:balance}
+.card .back{font-size:17px;font-weight:600;white-space:pre-line;text-align:left;max-width:56ch;margin:0 auto}
+.card .flip{font-size:13px;color:var(--muted)}
+.progress{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:14px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+.src{font-size:12.5px;color:var(--muted)}
+.note{font-size:13.5px;color:var(--muted);border-left:3px solid var(--rule);padding-left:10px}
+@media (max-width:480px){
+  .paper{padding:18px 14px}.paper.rings{padding-top:28px}
+  .meter .bar{width:44px}
+  .types{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps3 b{font-size:16px}
+  .brand{font-size:17px}
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <button id="back" aria-label="처음으로" hidden>←</button>
+    <div class="brand">영디슨 영작 조립 훈련소</div>
+    <div class="meter" title="연습할수록 등급이 올라가요"><span>내신</span><span class="bar"><i id="gbar"></i></span><b id="gtxt">9등급</b></div>
+  </header>
+  <main id="main"></main>
+</div>
+
+<script src="native-voice.js"></script>
+<script>
+/* ───────── 데이터: 영상 「영디슨 영작 조립법 · 이거 하면 내신 1등급」 ───────── */
+// ch: [한국어 덩어리, 영어식 질문]  ord: 영어 순서(덩어리 번호)  en: [정답/오답...:이유] = 옷 입히기 빈칸
+const S = [
+ {id:'v1',g:'v',ch:[['나는','누가?'],['어제','언제?'],['친구와','누구와?'],['도서관에','어디로?'],['갔다','결론!']],ord:[0,4,3,2,1],
+  en:'I [went/go/gone:었다 → 과거형] [to:에(방향) → to] [the:관사(정해진 곳)] library [with:와 → with] [my:소유격] friend yesterday.',
+  tip:'한국어 순서대로 쓰면 어순 -2, 관사 -1! 결론부터 쓰면 만점.'},
+ {id:'v2',g:'v',ch:[['나는','누가?'],['엄마와 함께','어떻게?'],['동생 생일을 위한','어떤 케이크?'],['케이크를','뭘?'],['사러','왜?'],['명동에 있는','어떤 제과점?'],['제과점에','어디로?'],['갔다','결론!']],ord:[0,7,6,5,4,3,2,1],
+  en:"I [went/go/goes:었다 → 과거형] [to:에(방향) → to] [the:관사] bakery [in:에 있는 → in] Myeongdong [to:러(목적) → to] buy [a:처음 나온 하나 → a] cake [for:위한 → for] [my:소유격] brother's birthday [with:와 함께 → with] [my:소유격] mom.",
+  tip:'영어는 성격 급함! 나는 갔다 → 어디로? → 어떤 제과점? → 왜? → 뭘? → 어떤 케이크? → 어떻게?'},
+ {id:'v3',g:'v',ch:[['나는','누가?'],['엄마가 만들어 주신','어떤 쿠키? 👑'],['쿠키를','뭘? 💘짝꿍'],['슬픔을','뭘?'],['잊기 위해','왜? ⚔'],['친구와','어떻게? 🪖'],['어제','언제? 🪖'],['먹었다','결론!']],ord:[0,7,2,1,4,3,5,6],
+  en:'I [ate/eat/eaten:었다 → 과거형] [the:그(정해진 것) → the] cookies [that:ㄴ(꾸밈) → that] my mom made [to:기 위해 → to] forget sadness [with:와 → with] my friend yesterday.',
+  tip:'짝꿍(먹었다💘쿠키를) → 조사 변신(어떤 쿠키?) → 계급순 줄 서기: 대장 👑 → 행동대장 ⚔ → 일반병 🪖'},
+ {id:'p1',g:'p',ch:[['나는','누가?'],['그녀가 좋아하는','어떤 책?'],['책을','뭘?'],['샀다','결론!']],ord:[0,3,2,1],
+  en:'I [bought/buy/buys:샀다 → 과거형] [the:관사] book she [likes/like/liking:주어 she → likes]',end:'.',alt:['I bought the book that she likes.'],
+  tip:'결론 먼저, 아이 보트! 뭘? 더 북! 어떤 책? 쉬 라익스!'},
+ {id:'p2',g:'p',ch:[['그는','누가?'],['시험에 합격하기 위해','왜? ⚔'],['열심히','어떻게?'],['공부했다','결론!']],ord:[0,3,2,1],
+  en:'He [studied/study/studies:했다 → 과거형] hard [to:기 위해 → to] pass [the:관사] exam.',
+  tip:'공부했다의 짝꿍은 열심히! 그다음 행동대장, 투 패스!'},
+ {id:'p3',g:'p',ch:[['나는','누가?'],['친구와','누구와?'],['공원에서','어디서?'],['축구를','뭘?'],['했다','결론!']],ord:[0,4,3,1,2],alto:[[0,4,3,2,1]],
+  en:'I [played/play/plays:했다 → 과거형] soccer [with:와 → with] [my:소유격] friend [in:에서 → in] [the:관사] park.',alt:['I played soccer in the park with my friend.'],
+  tip:'했다의 짝꿍 축구를! 그다음 친구와, 공원에서! 마이 프렌드, 더 파크까지!'},
+ {id:'p4',g:'p',ch:[['나는','누가?'],['어제','언제? 🪖'],['엄마가 만들어 주신','어떤 김밥? 👑'],['김밥을','뭘?'],['먹었다','결론!']],ord:[0,4,3,2,1],
+  en:'I [ate/eat/eaten:었다 → 과거형] [the:관사] gimbap [that:ㄴ(꾸밈) → that] [my:소유격] mom made yesterday.',
+  tip:'대장 덩어리 댓 마이 맘 메이드, 일반병 어제는 맨 뒤로!'},
+ {id:'p5',g:'p',ch:[['비가 오면','조건?'],['나는','누가?'],['집에','어디?'],['있을 거야','결론!']],ord:[1,3,2,0],
+  en:'I [will/would/am:ㄹ 거야 → will] stay home [if:면 → if] it [rains/will rain/rain:if절은 현재형 → rains]',end:'.',
+  tip:'결론 먼저, 아이 윌 스테이 홈! 조건은 대장 덩어리, 이프 잇 레인즈! 미래라도 이프 절은 현재형!'},
+ {id:'p6',g:'p',ch:[['나는','누가?'],['우리가 처음 만났던','어떤 카페? 👑'],['그 카페를','뭘?'],['기억해','결론!']],ord:[0,3,2,1],
+  en:'I remember [the:그 → the] cafe [where/which/when:만났던 곳(장소 꾸밈) → where] we first [met/meet/meets:었던 → 과거형]',end:'.',
+  tip:'결론 아이 리멤버! 뭘? 더 카페! 어떤 카페? 대장 덩어리, 웨어 위 퍼스트 멧!'},
+ {id:'p7',g:'p',ch:[['나는','누가?'],['스트레스를 받을 때마다','언제? 👑'],['음악을','뭘?'],['들어','결론!']],ord:[0,3,2,1],
+  en:'I listen [to:listen의 짝 → to] music [whenever/when/where:할 때마다 → whenever] I feel stressed.',
+  tip:'결론 아이 리슨 투 뮤직! 언제? 할 때마다, 대장 덩어리 웬에버 아이 필 스트레스드!'},
+ {id:'p8',g:'p',ch:[['내가 정말 원하는 건','주어 덩어리 👑'],['너의 진심 어린 사과야','결론! is + 뭐?']],ord:[0,1],
+  en:'[What/That/Which:원하는 것 → what] I really [want/wants/wanted:주어 I → want] [is/are/am:주어 덩어리는 하나 → is] [your:너의 → your] sincere apology.',
+  tip:'주어가 통째로 대장 덩어리! 왓 아이 리얼리 원트가 주어, 그다음 이즈!'},
+ {id:'m1',g:'p',ch:[['나는','누가?'],['그가 잘생겼는지가','뭘? 👑'],['궁금하다','결론!']],ord:[0,2,1],
+  en:'I wonder [if/that/when:는지 → if] he [is/are/was:지금 → is] handsome.',alt:['I wonder whether he is handsome.'],
+  tip:'오늘의 미션! 끊기 → 순서 잡기 → 옷 입히기. (영상에는 정답이 없어서 모범 답안은 예시예요)'},
+ /* 강의안 Ep14 · 신 개발 영작법 훈련 문장 */
+ {id:'e1',g:'e',ch:[['새로운 체육관이','누가?'],['그때','언제?'],['학교에','어디?'],['지어지고 있었다','결론!']],ord:[0,3,2,1],
+  en:'[A:처음 나온 하나 → a] new gym [was/were/is:있었다 → 과거·하나] being [built/build/building:지어지다 → 수동(p.p.)] [in:에 → in] [the:관사] school then.',
+  tip:'중등 2학년 수준 · 결론(was being built) 다음 어디? 언제?'},
+ {id:'e2',g:'e',ch:[['아침 식사를 거르지 않는 것은','누가? (주어 덩어리)'],['당신의 건강을 위해','왜?'],['중요하다','결론!']],ord:[0,2,1],
+  en:'Not [skipping/skip/skipped:하는 것(주어) → -ing] breakfast [is/are/be:주어는 하나 → is] important [for:위해 → for] [your:소유격] health.',alt:['Not skipping breakfast for your health is important.'],
+  tip:'중등 2학년 수준 · "~하는 것"은 행동대장 -ing로!'},
+ {id:'e3',g:'e',ch:[['나는','누가?'],['정동진 해변에서','어디서?'],['아름다운 일출을','뭘?'],['본 것을','뭘? ⚔'],['절대 잊지 않을 것이다','결론!']],ord:[0,4,3,2,1],
+  en:"I'll never forget [seeing/see/saw:본 것 → -ing] [the:관사] beautiful sunrise [at:에서(한 지점) → at] Jeong-Dong-Jin Beach.",alt:["I'll never forget seeing the beautiful sunrise at the Jeong-Dong-Jin Beach.","I'll never forget seeing the beautiful sunrise at Jeongdongjin Beach."],
+  tip:'중등 2학년 수준 · 결론 → 뭘? 본 것을 → 뭘? 일출을 → 어디서?'},
+ {id:'e4',g:'e',ch:[['광고주들은','누가?'],['감정에','어디에?'],['호소하는','어떤 언어? 👑'],['언어를','뭘?'],['사용함으로써','어떻게? ⚔'],['사람들의 생각을','뭘?'],['바꾼다','결론!']],ord:[0,6,5,4,3,2,1],
+  en:"Advertisers [change/changes/changed:주어가 여럿 → change] people's thinking [by:함으로써 → by] [using/use/used:함으로써 → by -ing] language [which/who/where:하는(꾸밈) → which] appeals [to:에 → to] emotions.",alt:["Advertisers change people's thinking by using language that appeals to emotions."],
+  tip:'중등 3학년 수준 · 7덩어리도 결론부터 질문하며 줄 세우면 끝!'},
+ {id:'e5',g:'e',ch:[['나의 아이들은','누가?'],['그들의 피부의 색에 의해','어떻게?'],['그들이 판단되어지지 않을','어떤 나라? 👑'],['나라에서','어디서?'],['살 것이다','결론!']],ord:[0,4,3,2,1],
+  en:'My children will live [in:에서 → in] [a:처음 나온 하나 → a] nation [where/which/when:나라(장소) 꾸밈 → where] they will not be [judged/judge/judging:되어지다 → 수동(p.p.)] [by:에 의해 → by] [the:관사] color [of:의 → of] their skin.',
+  tip:'중등 3학년 수준 · 마틴 루터 킹 연설 문장!'},
+ /* 추가 연습 (같은 공식으로 새로 만든 문장) */
+ {id:'x1',g:'x',ch:[['그녀는','누가?'],['친구에게','누구에게?'],['편지를','뭘?'],['썼다','결론!']],ord:[0,3,2,1],
+  en:'She [wrote/write/written:었다 → 과거형] [a:처음 나온 하나 → a] letter [to:에게 → to] [her:소유격] friend.'},
+ {id:'x2',g:'x',ch:[['나는','누가?'],['영어를 배우기 위해','왜? ⚔'],['매일','언제? 🪖'],['책을','뭘?'],['읽는다','결론!']],ord:[0,4,3,2,1],
+  en:'I read [books/book/a books:셀 수 있는 명사 여럿 → 복수] every day [to:기 위해 → to] learn English.',alt:['I read books to learn English every day.']},
+ {id:'x3',g:'x',ch:[['나는','누가?'],['네가 추천한','어떤 영화? 👑'],['영화를','뭘?'],['봤다','결론!']],ord:[0,3,2,1],
+  en:'I [watched/watch/watches:았다 → 과거형] [the:관사] movie [that:ㄴ(꾸밈) → that] you recommended.'},
+ {id:'x4',g:'x',ch:[['나는','누가?'],['어제 산','어떤 가방? 👑'],['가방을','뭘?'],['잃어버렸다','결론!']],ord:[0,3,2,1],
+  en:'I [lost/lose/loses:었다 → 과거형] [the:관사] bag [that:ㄴ(꾸밈) → that] I bought yesterday.'},
+ {id:'x5',g:'x',ch:[['무대에서 노래하는','어떤 소녀? ⚔'],['그 소녀는','누가?'],['내 여동생이다','결론!']],ord:[1,0,2],
+  en:'[The:그 → the] girl [singing/sing/sang:하는 → -ing] [on:에서(무대 위) → on] [the:관사] stage [is/are/am:주어는 하나 → is] [my:소유격] sister.'},
+ {id:'x6',g:'x',ch:[['나는','누가?'],['집에 왔을 때','언제? 👑'],['아주','어때?'],['피곤했다','결론!']],ord:[0,3,2,1],
+  en:'I [was/were/am:했다 → 과거, I → was] very tired [when/if/where:때 → when] I came home.'},
+ {id:'x7',g:'x',ch:[['나는','누가?'],['그가 올지','뭘? 👑'],['모르겠다','결론!']],ord:[0,2,1],
+  en:"I don't know [if/that/what:는지 → if] he will come.",alt:["I don't know whether he will come."]},
+ {id:'x8',g:'x',ch:[['매일 운동하는 것은','누가? (주어 덩어리)'],['건강에','어디에?'],['좋다','결론!']],ord:[0,2,1],
+  en:'[Exercising/Exercise/Exercised:하는 것(주어) → -ing] every day [is/are/am:주어는 하나 → is] good [for:에(좋다) → for] [your:소유격] health.',alt:['Exercising every day is good for health.']},
+ {id:'x9',g:'x',ch:[['나는','누가?'],['아침에','언제?'],['커피를 마시는 것을','뭘? ⚔'],['좋아한다','결론!']],ord:[0,3,2,1],
+  en:'I like [drinking/drink/drank:하는 것을 → -ing] coffee [in:에(아침) → in] [the:관사] morning.',alt:['I like to drink coffee in the morning.']},
+ {id:'x10',g:'x',ch:[['그는','누가?'],['버스를 타려고','왜? ⚔'],['역으로','어디로?'],['뛰어갔다','결론!']],ord:[0,3,2,1],
+  en:'He [ran/run/runs:갔다 → 과거형] [to:으로(방향) → to] [the:관사] station [to:려고(목적) → to] catch [the:관사] bus.'},
+ {id:'x11',g:'x',ch:[['우리는','누가?'],['강아지 두 마리를','뭘?'],['키운다','결론!']],ord:[0,2,1],
+  en:'We [have/has/had:키운다 → have] two [dogs/dog/dog\'s:둘 이상 → 복수 -s]',end:'.'},
+ {id:'x12',g:'x',ch:[['그녀는','누가?'],['친구들과','누구와?'],['해변에서','어디서?'],['사진을','뭘?'],['찍었다','결론!']],ord:[0,4,3,1,2],alto:[[0,4,3,2,1]],
+  en:'She [took/take/taken:었다 → 과거형] [pictures/picture/a pictures:여러 장 → 복수] [with:과 → with] [her:소유격] friends [at:에서(한 지점) → at] [the:관사] beach.',alt:['She took pictures at the beach with her friends.','She took a picture with her friends at the beach.']},
+];
+const GROUPS={v:'영상 예문',p:'영상 서술형 8제 + 오늘의 미션',e:'강의안 Ep14 · 중등 실전 문장',x:'추가 연습 · 같은 공식으로 만든 문장'};
+
+const EX=[
+ {sid:'p1',kind:'배열 영작',tiles:['likes','bought','I','she','the book']},
+ {sid:'p2',kind:'배열 영작',tiles:['to pass','he','the exam','studied','hard']},
+ {sid:'p3',kind:'조건 영작',cond:{use:'with',words:9,note:'관사 · 소유격 주의'}},
+ {sid:'p4',kind:'조건 영작',cond:{use:'that',last:'yesterday',note:'관사 · 소유격 주의'}},
+ {sid:'p5',kind:'배열 영작 · if',tiles:['it rains','will stay','I','if','home']},
+ {sid:'p6',kind:'배열 영작 · where',tiles:['we first met','remember','I','where','the cafe']},
+ {sid:'p7',kind:'조건 영작 · whenever',cond:{use:'whenever',words:8,note:'주어+동사 덩어리 주의'}},
+ {sid:'p8',kind:'조건 영작 · what',cond:{use:'what',words:8,note:'주어 자리 주의'}},
+ {sid:'m1',kind:'오늘의 미션',mission:true},
+];
+
+const RED=[
+ ['I have dog.','나는 개가 있다.','관사','I have a dog.','셀 수 있는 개 한 마리 → a를 꼭!'],
+ ['I met friend yesterday.','나는 어제 친구를 만났다.','소유격','I met my friend yesterday.','누구 친구? 한국어는 생략해도 영어는 my를 꼭!'],
+ ['I yesterday to school went.','나는 어제 학교에 갔다.','어순','I went to school yesterday.','결론(I went)부터! 언제(yesterday)는 맨 뒤로.'],
+ ['I like cat.','나는 고양이를 좋아한다.','복수','I like cats.','고양이라는 종류 전체를 좋아할 때 → cats'],
+ ['I went to library with my friend yesterday.','나는 어제 친구와 도서관에 갔다.','관사','I went to the library with my friend yesterday.','정해진 장소 도서관 → the library'],
+ ['I played soccer with friend in the park.','나는 친구와 공원에서 축구를 했다.','소유격','I played soccer with my friend in the park.','친구와 → with my friend'],
+ ['I yesterday ate the gimbap that my mom made.','나는 어제 엄마가 만들어 주신 김밥을 먹었다.','어순','I ate the gimbap that my mom made yesterday.','일반병 yesterday는 맨 뒤로!'],
+ ['We have two dog.','우리는 강아지 두 마리를 키운다.','복수','We have two dogs.','둘 이상이면 -s'],
+ ['He studied hard to pass exam.','그는 시험에 합격하기 위해 열심히 공부했다.','관사','He studied hard to pass the exam.','정해진 그 시험 → the exam'],
+ ['I ate the cookies that mom made.','나는 엄마가 만들어 주신 쿠키를 먹었다.','소유격','I ate the cookies that my mom made.','누구 엄마? → my mom'],
+ ['I listen to music whenever stressed I feel.','나는 스트레스를 받을 때마다 음악을 들어.','어순','I listen to music whenever I feel stressed.','대장 덩어리 안에서도 주어+동사 순서!'],
+ ['She wrote letter to her friend.','그녀는 친구에게 편지를 썼다.','관사','She wrote a letter to her friend.','처음 나온 편지 한 통 → a letter'],
+ ['I have many friend.','나는 친구가 많다.','복수','I have many friends.','many 뒤에는 복수!'],
+ ['I remember the cafe where met we first.','나는 우리가 처음 만났던 그 카페를 기억해.','어순','I remember the cafe where we first met.','where 뒤는 주어(we)+동사(met) 순서!'],
+];
+
+const JOSA=[
+ ['~와 / ~과','with','A','친구와 → with my friend'],
+ ['~에서 (장소)','in / at','A','공원에서 → in the park'],
+ ['~에게','to','A','친구에게 → to her friend'],
+ ['~기 위해','to','B','잊기 위해 → to forget'],
+ ['~하는 것','-ing / to','B','본 것을 → seeing'],
+ ['~하는 (명사 뒤에서 꾸밈)','-ing','B','노래하는 소녀 → the girl singing'],
+ ['~ㄴ / ~는 (문장이 명사를 꾸밈)','that / which','C','엄마가 만들어 주신 쿠키 → the cookies that my mom made'],
+ ['~때','when','C','집에 왔을 때 → when I came home'],
+ ['~는지','if','C','그가 잘생겼는지 → if he is handsome'],
+ ['~면 (조건)','if','C','비가 오면 → if it rains'],
+ ['~할 때마다','whenever','C','스트레스를 받을 때마다 → whenever I feel stressed'],
+ ['~한 (장소를 꾸밈)','where','C','우리가 처음 만났던 카페 → the cafe where we first met'],
+ ['~하는 것 (무엇)','what','C','내가 정말 원하는 건 → What I really want'],
+ ['~함으로써','by -ing','B','언어를 사용함으로써 → by using language'],
+ ['~에 의해','by','A','피부색에 의해 → by the color of their skin'],
+ ['~의','of','A','피부의 색 → the color of their skin'],
+ ['~러 / ~려고 (목적)','to','B','케이크를 사러 → to buy a cake'],
+];
+const JOSA_LV={A:'짧게 · A',B:'중간 · B',C:'길게 · C'};
+
+const CARDS=[
+ ['서술형에서 등급이 떨어지는\n진짜 원인은?','객관식은 다 맞혀도 서술형 영작 하나 틀리면 등급 컷 탈락.\n원인은 한국어를 그대로 번역하기 때문!\n영작 = 레고 블록 조립 🧱'],
+ ['영디슨 3단계 조립 공식','① 끊기 ✂\n② 순서 잡기 🧭\n③ 옷 입히기 👕'],
+ ['① 끊기','한국어 문장을 일단 의미 단위로 부숴요.\n나는 / 엄마와 함께 / 동생 생일을 위한 / 케이크를 / 사러 / 명동에 있는 / 제과점에 / 갔다.'],
+ ['② 순서 잡기\n한국어 vs 영어','한국어: 나는 … … … 갔다! (결론이 맨 끝)\n영어: 나는 갔다! (결론부터)\n→ 그다음 질문하며 줄 세우기: 어디로? 어떤? 왜? 뭘? 어떻게?\n영어는 성격 급함 ⚡'],
+ ['영작에서 순서가\n왜 그렇게 중요할까?','영어는 한국어처럼 조사가 없어서, 순서가 곧 문장 안에서의 역할이에요.\n같은 단어라도 순서가 바뀌면 뜻이 달라져요. (강의안 Ep14)'],
+ ['비법 1 · 짝꿍 찾기 💘','동사와 바로 붙는 짝을 먼저 찾아요.\n먹었다의 이상형은 "뭘?"\n엄마가 만들어 주신 ❌  친구와 ❌  쿠키를 ✅\n→ It\'s a Match! 먹었다 💘 쿠키를'],
+ ['비법 2 · 조사 변신술 🔧','꾸미는 말인지 헷갈리면 "어떤 ○○?"로 바꿔 봐요.\n엄마가 만들어 주신 → 엄마가 만들어 주신 쿠키 ✅\n슬픔을 → 슬픔인 쿠키? ❌\n→ 나는 먹었다 / 쿠키를 / 엄마가 만들어 주신'],
+ ['비법 3 · 블록 계급표 🎖','👑 대장: 주어+동사 (절)\n   내가 어제 산 → that I bought yesterday\n⚔ 행동대장: 동사 출신 (to, -ing)\n   공부하기 위해 → to study / 노래하는 → singing\n🪖 일반병: 명사 덩어리\n   친구와 → with my friend / 도서관에서 → in the library / 어제 → yesterday'],
+ ['계급 순서대로 줄 서기','엄마가 만들어 주신 👑 → 잊기 위해 ⚔ → 슬픔을 → 친구와 🪖 → 어제 🪖\n\n나는 먹었다 / 뭘 쿠키를 / 어떤 엄마가 만들어 주신 / 왜 잊기 위해 / 뭘 슬픔을 / 어떻게 친구와 / 언제 어제'],
+ ['③ 옷 입히기 · 조사법 🧩','한국어 조사 = 영어 문법 단어로 변신!\n조사는 접착제 🧴\n영단어만 줄 세우면? I ate / cookies / mom made / forget / sadness / friend / yesterday\n→ 흔들흔들 불안한 문장!'],
+ ['조사법 · 짧게 A\n명사에 붙는 조사','~와 → with\n~에서 → in / at\n~에게 → to'],
+ ['조사법 · 중간 B\n동사가 변신하는 조사','~기 위해 → to\n~하는 것 → -ing / to\n~하는 → -ing'],
+ ['조사법 · 길게 C\n문장과 문장을 잇는 조사','~ㄴ / ~는 (꾸밈) → that / which\n~때 → when\n~는지 → if'],
+ ['문법 단어 장착 🎮','먹었다 → ate\n그 쿠키 → the\n(만들어 주신) ~ㄴ → that\n잊기 위해 → to\n친구와 → with\n\nI ate the cookies that my mom made to forget sadness with my friend yesterday.'],
+ ['🚨 빨간펜 감점 TOP 4','관사: I have dog. → I have a dog.\n소유격: I met friend yesterday. → I met my friend yesterday.\n어순: I yesterday to school went. → I went to school yesterday.\n복수: I like cat. → I like cats.\n(이거 시험에 나와요 ⭐)'],
+ ['오늘의 정리 · 영작 조립법','① 의미 단위로 끊기 ✂\n② 질문하며 순서 잡기 · 짝꿍 → 조사 변신 → 계급표\n③ 조사법으로 문법 단어 옷 입히기 👕\n\n이제 영작은 머리 쥐어뜯는 공부가 아니라, 즐거운 조립 놀이!'],
+];
+
+/* ───────── 공통 ───────── */
+const $=s=>document.querySelector(s);
+const main=$('#main');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const COLORS=['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)','var(--c6)','var(--c7)','var(--c8)'];
+const byId=id=>S.find(s=>s.id===id);
+const koOf=s=>s.ch.map(c=>c[0]).join(' ')+'.';
+
+const KEY='ydsn-yjj-v1';
+let prog={};
+try{prog=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){prog={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}}
+function mark(k){if(!prog[k]){prog[k]=1;save()}updateGrade()}
+const TOTAL=S.length+EX.length+RED.length+JOSA.length;
+function doneCount(){return Object.keys(prog).length}
+function grade(){const d=doneCount();return d>=TOTAL?1:Math.max(1,9-Math.floor(d/TOTAL*8))}
+function updateGrade(){$('#gtxt').textContent=grade()+'등급';$('#gbar').style.width=Math.round(doneCount()/TOTAL*100)+'%'}
+
+function speak(t){NV.say(t)}
+
+const POOLS=[['to','in','at','with','for','by','on','of'],['a','the','an'],['my','his','her','their','your','our'],['that','which','where','when','if','what','whenever','who']];
+function parseEn(en){
+  const parts=[];let last=0;
+  en.replace(/\[([^\]]+)\]/g,(m,inner,idx)=>{
+    if(idx>last)parts.push({t:en.slice(last,idx)});
+    const ci=inner.indexOf(':');const opts=(ci<0?inner:inner.slice(0,ci)).split('/');
+    parts.push({b:true,ans:opts[0],opts,why:ci<0?'':inner.slice(ci+1)});last=idx+m.length;return m});
+  if(last<en.length)parts.push({t:en.slice(last)});
+  return parts;
+}
+const fullEn=s=>parseEn(s.en).map(p=>p.b?p.ans:p.t).join('')+(s.end||'');
+function optsFor(b){
+  if(b.opts.length>1)return shuffle(b.opts.slice());
+  const low=b.ans.toLowerCase();const pool=POOLS.find(p=>p.includes(low))||POOLS[0];
+  const cap=b.ans[0]!==b.ans[0].toLowerCase();
+  const others=shuffle(pool.filter(x=>x!==low)).slice(0,2).map(x=>cap?x[0].toUpperCase()+x.slice(1):x);
+  return shuffle([b.ans,...others]);
+}
+const CONTR={"i'll":"i will","i'm":"i am","don't":"do not","doesn't":"does not","didn't":"did not","it's":"it is","he's":"he is","she's":"she is","won't":"will not","can't":"cannot","isn't":"is not","aren't":"are not","we're":"we are","you're":"you are","they're":"they are","that's":"that is","what's":"what is","i've":"i have"};
+function norm(s){
+  s=String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/-/g,' ').replace(/[^a-z0-9' ]+/g,' ');
+  return s.split(/\s+/).filter(Boolean).map(w=>CONTR[w]||w.replace(/^'+|'+$/g,'')).join(' ').split(' ').filter(Boolean);
+}
+const answersOf=s=>[fullEn(s),...(s.alt||[])];
+const isMatch=(typed,s)=>{const t=norm(typed).join(' ');return answersOf(s).some(a=>norm(a).join(' ')===t)};
+function lcs(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},()=>new Array(n+1).fill(0));
+  for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)d[i][j]=a[i]===b[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+  const ka=new Set(),kb=new Set();let i=0,j=0;while(i<m&&j<n){if(a[i]===b[j]){ka.add(i);kb.add(j);i++;j++}else if(d[i+1][j]>=d[i][j+1])i++;else j++}
+  return{len:d[0][0],ka,kb}}
+function diffHtml(typed,s){
+  const b=norm(typed);let best=null;
+  for(const ans of answersOf(s)){const a=norm(ans);const r=lcs(a,b);if(!best||r.len>best.r.len)best={a,r}}
+  const exp=best.a.map((w,i)=>best.r.ka.has(i)?esc(w):`<mark>${esc(w)}</mark>`).join(' ');
+  const mine=b.map((w,i)=>best.r.kb.has(i)?esc(w):`<s>${esc(w)}</s>`).join(' ')||'<span class="muted">(빈칸)</span>';
+  return `<div class="diff small"><div><span class="tag">내 답</span> ${mine}</div><div><span class="tag green">정답</span> ${exp}</div><div class="muted small">밑줄 = 빠진 단어, 취소선 = 필요 없는 단어</div></div>`;
+}
+
+/* ───────── 화면 전환 ───────── */
+let screen='home';
+$('#back').onclick=()=>{if(screen==='asm')openList();else go('home')};
+function go(name,...args){screen=name;$('#back').hidden=name==='home';window.scrollTo(0,0);({home,list:openList,exam,red,josa,cards}[name])(...args)}
+
+function home(){
+  screen='home';$('#back').hidden=true;
+  const aDone=S.filter(s=>prog['a:'+s.id]).length, eDone=EX.filter(e=>prog['s:'+e.sid]).length;
+  const rDone=RED.filter((_,i)=>prog['r:'+i]).length, jDone=JOSA.filter((_,i)=>prog['j:'+i]).length;
+  const c=(d,t)=>`<span class="cnt ${d>=t?'full':''}">${d} / ${t}</span>`;
+  main.innerHTML=`
+  <section class="paper rings">
+    <div class="hand">영디슨 영작 조립법</div>
+    <h1>이거 하면 <em>내신 1등급</em></h1>
+    <p class="muted" style="margin:8px 0 0">한국어를 그대로 번역하지 말고, 레고 블록처럼 조립해요. 문제를 풀수록 오른쪽 위 내신 등급이 올라가요.</p>
+    <div class="steps3"><div><b>① 끊기</b><span>의미 단위로 부수기</span></div><div><b>② 순서 잡기</b><span>결론부터, 질문하며</span></div><div><b>③ 옷 입히기</b><span>조사 → 문법 단어</span></div></div>
+  </section>
+  <div class="modes">
+    <button class="mode" data-go="list"><span class="ic">🧩</span><span><b>3단계 조립 훈련</b><span>한 문장씩 끊기 → 순서 잡기 → 옷 입히기 → 완성 문장 쓰기</span></span>${c(aDone,S.length)}</button>
+    <button class="mode" data-go="exam"><span class="ic">📝</span><span><b>실전 서술형 8제 + 미션</b><span>영상 속 내신 기출 스타일 · 배열 영작 + 조건 영작</span></span>${c(eDone,EX.length)}</button>
+    <button class="mode" data-go="red"><span class="ic">🚨</span><span><b>빨간펜 감점 찾기</b><span>관사 · 소유격 · 어순 · 복수 중 어디서 깎였을까?</span></span>${c(rDone,RED.length)}</button>
+    <button class="mode" data-go="josa"><span class="ic">👕</span><span><b>조사법 퀴즈</b><span>한국어 조사가 어떤 영어 문법 단어로 변신할까?</span></span>${c(jDone,JOSA.length)}</button>
+    <button class="mode" data-go="cards"><span class="ic">📇</span><span><b>개념 카드</b><span>3단계 공식 · 비법 1~3 · 조사법 · 감점 TOP 4</span></span><span class="cnt">${CARDS.length}장</span></button>
+  </div>
+  <p class="note" style="margin-top:18px">기록은 이 기기의 브라우저에만 저장돼요. 휴대폰과 PC의 기록은 따로 쌓여요.</p>`;
+  main.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+}
+
+/* ───────── 3단계 조립 훈련 ───────── */
+function openList(){
+  screen='list';$('#back').hidden=false;window.scrollTo(0,0);
+  let html=`<section class="paper"><h2>3단계 조립 훈련</h2><p class="muted small" style="margin:0">문장을 고르면 ① 끊기 → ② 순서 잡기 → ③ 옷 입히기 → ④ 완성 순서로 연습해요.</p></section>`;
+  for(const g of Object.keys(GROUPS)){
+    const items=S.filter(s=>s.g===g);
+    html+=`<div class="grp"><h3>${GROUPS[g]}</h3><div class="list">`+items.map(s=>{
+      const n=S.indexOf(s);return `<button class="item" data-i="${n}"><span class="no">${items.indexOf(s)+1}</span><span class="ko">${esc(koOf(s))}</span>${prog['a:'+s.id]?'<span class="ok">✓</span>':''}</button>`}).join('')+`</div></div>`;
+  }
+  main.innerHTML=html;
+  main.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>startAsm(+b.dataset.i));
+}
+
+let A=null;
+function startAsm(i){
+  screen='asm';$('#back').hidden=false;window.scrollTo(0,0);
+  const s=S[i];
+  A={i,s,step:1,cuts:new Set(),checked:false,placed:[],miss:0,bi:0,opts:null,filled:[],tries:0};
+  renderAsm();
+}
+function stepper(){const names=['① 끊기','② 순서 잡기','③ 옷 입히기','④ 완성'];
+  return `<div class="stepper">${names.map((n,k)=>`<span class="${k+1===A.step?'on':k+1<A.step?'done':''}">${n}</span>`).join('')}</div>`}
+function srcLine(s){return `<div class="src">${GROUPS[s.g]}</div>`}
+function renderAsm(){
+  const s=A.s;
+  if(A.step===1)return stepCut(s);
+  if(A.step===2)return stepOrder(s);
+  if(A.step===3)return stepDress(s);
+  return stepWrite(s);
+}
+function eojeols(s){const eo=[],bounds=new Set();let n=0;s.ch.forEach((c,k)=>{const w=c[0].split(' ');w.forEach(x=>eo.push({w:x,k}));n+=w.length;if(k<s.ch.length-1)bounds.add(n-1)});return{eo,bounds}}
+function stepCut(s){
+  const {eo,bounds}=eojeols(s);
+  let line='';
+  eo.forEach((e,i)=>{
+    line+=`<span class="eo">${esc(e.w)}${i===eo.length-1?'.':''}</span>`;
+    if(i<eo.length-1){
+      let cls=A.cuts.has(i)?'cut':'';
+      if(A.checked){if(bounds.has(i)&&A.cuts.has(i))cls='cut ok';else if(bounds.has(i))cls='miss';else if(A.cuts.has(i))cls='cut extra'}
+      line+=`<button class="gap ${cls}" data-g="${i}" aria-label="${esc(e.w)} 뒤에서 끊기" ${A.checked?'disabled':''}></button>`;
+    }
+  });
+  let res='';
+  if(A.checked){
+    const hit=[...bounds].filter(b=>A.cuts.has(b)).length, extra=[...A.cuts].filter(c=>!bounds.has(c)).length;
+    const perfect=hit===bounds.size&&!extra;
+    res=`<div class="msg ${perfect?'good':'bad'}">${perfect?'완벽하게 끊었어요! 별거 아니죠? 😎':`끊을 곳 ${bounds.size}개 중 ${hit}개 맞혔어요.${extra?` 한 덩어리로 묶을 곳 ${extra}군데를 끊었어요.`:''}`}</div>
+    <div class="chips" style="margin-top:8px">${s.ch.map((c,k)=>`<span class="chip" style="background:${COLORS[k%8]}">${esc(c[0])}</span>`).join('')}</div>
+    <p class="muted small" style="margin:8px 0 0">빨간 점선 = 끊어야 하는 곳 · 노란 줄 = 묶어 두는 게 좋은 곳</p>`;
+  }
+  main.innerHTML=`<section class="paper">${stepper()}${srcLine(s)}
+    <div class="hand" style="margin-top:6px">1단계 · 일단 부숴라! 🔪</div>
+    <p class="muted small" style="margin:4px 0 0">단어 사이 세로줄을 눌러 의미 단위로 끊어요.</p>
+    <div class="cutline">${line}</div>${res}
+    <div class="actions">${A.checked?`<button class="btn pri" id="next">다음: 순서 잡기 →</button>`:`<button class="btn pri" id="chk">확인</button>`}</div></section>`;
+  main.querySelectorAll('.gap').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;A.cuts.has(g)?A.cuts.delete(g):A.cuts.add(g);b.classList.toggle('cut')});
+  if(A.checked)$('#next').onclick=()=>{A.step=2;A.miss=0;renderAsm()};
+  else $('#chk').onclick=()=>{A.checked=true;stepCut(s)};
+}
+function stepOrder(s){
+  const orders=[s.ord,...(s.alto||[])];
+  const done=A.placed.length===s.ch.length;
+  const nextTag=()=>{const o=orders.find(o=>A.placed.every((v,i)=>o[i]===v));return o?s.ch[o[A.placed.length]][1]:''};
+  main.innerHTML=`<section class="paper">${stepper()}${srcLine(s)}
+    <div class="ko-big" style="margin-top:6px">${esc(koOf(s))}</div>
+    <p class="muted small" style="margin:6px 0 10px">영어 순서대로 덩어리를 눌러요. <b>누가 + 결론(동사)</b> 먼저, 그다음은 질문하며 줄 세우기!</p>
+    <div class="lane" id="lane">${A.placed.map(k=>`<span class="placed"><small>${esc(s.ch[k][1])}</small><span class="chip" style="background:${COLORS[k%8]}">${esc(s.ch[k][0])}</span></span>`).join('')||'<span class="muted small" style="padding:6px">여기에 영어 순서로 쌓여요</span>'}</div>
+    <div class="pool">${s.ch.map((c,k)=>`<button class="tile ${A.placed.includes(k)?'used':''}" data-k="${k}" style="background:${COLORS[k%8]}">${esc(c[0])}</button>`).join('')}</div>
+    <div class="msg ${done?'good':A.miss?'bad':''}" id="omsg" style="margin-top:10px">${done?'순서 완성! 이제 문법 단어 옷을 입혀요.':''}</div>
+    <div class="actions">${done?`<button class="btn pri" id="next">다음: 옷 입히기 →</button>`:`<button class="btn ghost" id="hint">힌트</button>`}</div></section>`;
+  main.querySelectorAll('.tile:not(.used)').forEach(b=>b.onclick=()=>{
+    const k=+b.dataset.k,pos=A.placed.length;
+    const ok=orders.some(o=>A.placed.every((v,i)=>o[i]===v)&&o[pos]===k);
+    if(ok){A.placed.push(k);A.miss=0;stepOrder(s)}
+    else{A.miss++;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
+      $('#omsg').className='msg bad';
+      $('#omsg').textContent=pos===0?'영어는 결론부터! 먼저 "누가?"에 해당하는 주어를 골라요.':pos===1&&s.ch[s.ord[1]][1].startsWith('결론')?'주어 다음엔 바로 결론(동사)!':A.miss>=2?`힌트: 다음은 「${nextTag()}」에 답하는 덩어리예요.`:'아직이에요. 지금 필요한 질문을 떠올려 봐요.'}
+  });
+  if(done)$('#next').onclick=()=>{A.step=3;A.bi=0;A.opts=null;renderAsm()};
+  else $('#hint').onclick=()=>{$('#omsg').className='msg';$('#omsg').textContent=`힌트: 다음은 「${nextTag()}」에 답하는 덩어리예요.`};
+}
+function stepDress(s){
+  const parts=parseEn(s.en);const blanks=parts.filter(p=>p.b);
+  const done=A.bi>=blanks.length;
+  if(!done&&!A.opts)A.opts=optsFor(blanks[A.bi]);
+  let bn=0;
+  const sent=parts.map(p=>{if(!p.b)return esc(p.t);const n=bn++;
+    if(n<A.bi)return `<span class="blank done">${esc(p.ans)}</span>`;
+    return `<span class="blank ${n===A.bi?'cur':''}">${n===A.bi?'?':'&nbsp;'}</span>`}).join('')+(s.end||'');
+  const learned=blanks.slice(0,A.bi).map(b=>`<div class="why"><b style="color:var(--red)">${esc(b.ans)}</b> ← ${esc(b.why)}</div>`).join('');
+  main.innerHTML=`<section class="paper">${stepper()}${srcLine(s)}
+    <div class="ko-big" style="margin-top:6px">${esc(koOf(s))}</div>
+    <p class="muted small" style="margin:6px 0 0">조사는 접착제! 빨간 빈칸에 들어갈 문법 단어를 골라요.</p>
+    <div class="dress">${sent}</div>
+    ${done?'':`<div class="opts">${A.opts.map(o=>`<button class="opt">${esc(o)}</button>`).join('')}</div>`}
+    <div class="msg" id="dmsg" style="margin-top:8px">${done?'<span class="tip">문법 단어 장착 완료! 🎮</span>':''}</div>
+    <div style="margin-top:6px">${learned}</div>
+    <div class="actions">${done?`<button class="btn" id="say">🔊 듣기</button><button class="btn pri" id="next">다음: 완성 문장 쓰기 →</button>`:''}</div></section>`;
+  if(done){$('#say').onclick=()=>speak(fullEn(s));$('#next').onclick=()=>{A.step=4;A.tries=0;renderAsm()};speak(fullEn(s));return}
+  main.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const cur=blanks[A.bi];
+    if(b.textContent===cur.ans){A.bi++;A.opts=null;stepDress(s)}
+    else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');$('#dmsg').className='msg bad';$('#dmsg').textContent='힌트: '+(cur.why||'다시 골라 봐요')}
+  });
+}
+function stepWrite(s){
+  const ans=fullEn(s);
+  main.innerHTML=`<section class="paper">${stepper()}${srcLine(s)}
+    <div class="ko-big" style="margin-top:6px">${esc(koOf(s))}</div>
+    <p class="muted small" style="margin:6px 0 10px">이제 보지 않고 영어 문장 전체를 써 봐요. 끊기 → 순서 → 옷 입히기를 머릿속으로!</p>
+    <textarea id="typed" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="영어 문장을 입력하세요"></textarea>
+    <div id="wres"></div>
+    <div class="actions" id="wact"><button class="btn pri" id="chk">채점</button><button class="btn ghost" id="reveal">정답 보기</button><button class="btn ghost" id="say">🔊 듣기</button></div></section>`;
+  $('#say').onclick=()=>speak(ans);
+  const finish=(ok)=>{
+    $('#wres').innerHTML=`<div class="result">${ok?'<div class="stamp">100</div>':''}<div><div class="ans ${ok?'circled':''}">${esc(ans)}</div>${s.tip?`<div class="tip small" style="margin-top:6px">💡 ${esc(s.tip)}</div>`:''}<div class="small muted" style="margin-top:4px">🔊 듣고 소리 내어 따라 말해 보세요.</div></div></div>`;
+    const nxt=A.i+1<S.length?`<button class="btn pri" id="nx">다음 문장 →</button>`:'';
+    $('#wact').innerHTML=`${ok?'':'<button class="btn" id="again">다시 써 보기</button>'}<button class="btn" id="say2">🔊 따라 말하기</button>${nxt}<button class="btn ghost" id="tolist">목록</button>`;
+    $('#say2').onclick=()=>speak(ans);
+    if($('#again'))$('#again').onclick=()=>stepWrite(s);
+    if($('#nx'))$('#nx').onclick=()=>startAsm(A.i+1);
+    $('#tolist').onclick=openList;
+    speak(ans);
+  };
+  $('#chk').onclick=()=>{
+    const t=$('#typed').value;if(!t.trim())return;
+    if(isMatch(t,s)){mark('a:'+s.id);finish(true)}
+    else{A.tries++;$('#wres').innerHTML=`<div class="msg bad" style="margin-top:10px">조금 달라요. 빠진 단어를 확인하고 다시 써 봐요.</div>${diffHtml(t,s)}`}
+  };
+  $('#reveal').onclick=()=>finish(false);
+}
+
+/* ───────── 실전 서술형 ───────── */
+let E={i:0};
+function exam(i){
+  screen='exam';$('#back').hidden=false;window.scrollTo(0,0);
+  if(typeof i!=='number'){i=EX.findIndex(e=>!prog['s:'+e.sid]);if(i<0)i=0}
+  const e=EX[i],s=byId(e.sid);E={i,e,s,built:[]};
+  const no=e.mission?'':`서술형 ${i+1} · `;
+  const head=e.mission?'📝 오늘의 미션 · 서술형 제출':`${no}${e.kind}`;
+  let body='';
+  if(e.tiles){body=`<div class="wtiles" id="wt">${e.tiles.map((t,k)=>`<button class="wtile" data-k="${k}">${esc(t)}</button>`).join('')}</div>
+    <div class="built" id="built"><span class="muted small">✏️ 낱말을 눌러 순서대로 배열하세요</span></div>`}
+  else{
+    if(e.cond){const c=e.cond;body=`<div class="cond" id="cond"><b>&lt;조건&gt;</b><span data-c="use">· ${esc(c.use)} 사용</span> ${c.words?`<span data-c="words">· ${c.words}단어</span>`:''} ${c.last?`<span data-c="last">· 마지막 단어 ${esc(c.last)}</span>`:''} <span>· ${esc(c.note)}</span></div>`}
+    else body=`<div class="cond">✂ 끊기 → 🧭 순서 잡기 → 👕 옷 입히기</div>`;
+    body+=`<textarea id="typed" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="✏️ 영작하세요" style="margin-top:10px"></textarea>`;
+  }
+  main.innerHTML=`<div class="progress"><span>실전 서술형 · 내신 기출 스타일</span><span>${i+1} / ${EX.length}</span></div>
+  <section class="paper exam">
+    <div class="hdr"><span>${esc(head)}</span>${e.mission?'':'<span class="pts">(5점)</span>'}</div>
+    <div style="margin-top:8px">다음 우리말을 영작하시오.</div>
+    <div class="q">"${esc(koOf(s))}"</div>
+    ${body}
+    <div id="xres"></div>
+    <div class="actions" id="xact">${e.tiles?'<button class="btn ghost" id="reset">다시 배열</button>':''}<button class="btn pri" id="chk">${e.mission?'답안 제출':'채점'}</button><button class="btn ghost" id="reveal">정답 보기</button></div>
+  </section>
+  <div class="actions"><button class="btn ghost" id="prev" ${i===0?'disabled':''}>← 이전 문제</button><button class="btn ghost" id="skip" ${i===EX.length-1?'disabled':''}>다음 문제 →</button></div>`;
+  $('#prev').onclick=()=>exam(i-1);$('#skip').onclick=()=>exam(i+1);
+  if(e.tiles){
+    const draw=()=>{const bl=$('#built');
+      bl.innerHTML=E.built.length?E.built.map((k,n)=>`<button data-n="${n}">${esc(n===0?e.tiles[k][0].toUpperCase()+e.tiles[k].slice(1):e.tiles[k])}</button>`).join('')+'<span>.</span>':'<span class="muted small">✏️ 낱말을 눌러 순서대로 배열하세요</span>';
+      main.querySelectorAll('.wtile').forEach(b=>b.classList.toggle('used',E.built.includes(+b.dataset.k)));
+      bl.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{E.built.splice(+b.dataset.n,1);draw()})};
+    main.querySelectorAll('.wtile').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(!E.built.includes(k)){E.built.push(k);draw()}});
+    $('#reset').onclick=()=>{E.built=[];draw()};
+  }
+  const typedText=()=>e.tiles?E.built.map(k=>e.tiles[k]).join(' '):$('#typed').value;
+  $('#chk').onclick=()=>{
+    const t=typedText();if(!t.trim())return;
+    const ok=isMatch(t,s);
+    let condHtml='';
+    if(e.cond){const raw=t.trim().replace(/[.!?]+$/,'').split(/\s+/);const c=e.cond;
+      const chk={use:norm(t).includes(c.use),words:!c.words||raw.length===c.words,last:!c.last||norm(t).slice(-1)[0]===c.last};
+      main.querySelectorAll('#cond [data-c]').forEach(x=>{x.className=chk[x.dataset.c]?'good':'bad'});
+      if(!chk.words)condHtml+=`<div class="small" style="color:var(--red)">지금 ${raw.length}단어예요. ${c.words}단어로 맞춰요.</div>`;
+    }
+    if(ok){finishExam(true)}
+    else $('#xres').innerHTML=`<div class="msg bad" style="margin-top:10px">감점! 빨간펜 체크 포인트를 확인해요.</div>${condHtml}${diffHtml(t,s)}`;
+  };
+  $('#reveal').onclick=()=>finishExam(false);
+}
+function finishExam(ok){
+  const {e,s,i}=E;const ans=fullEn(s);
+  const before=grade();
+  if(ok)mark('s:'+e.sid);
+  const up=ok&&grade()<before?`<span class="up">⬆ ${grade()}등급!</span>`:'';
+  $('#xres').innerHTML=`<div class="result">${ok?'<div class="stamp">100</div>':''}<div><div class="ans ${ok?'circled':''}">✏️ ${esc(ans)}</div><div class="tip small" style="margin-top:6px">💡 ${esc(s.tip||'')}</div>${up?`<div style="margin-top:8px">${up}</div>`:''}</div></div>`;
+  $('#xact').innerHTML=`<button class="btn red" id="say">따라 말해 보세요! ▶</button>${ok?'':'<button class="btn" id="again">다시 풀기</button>'}${i+1<EX.length?'<button class="btn pri" id="nx">다음 문제 →</button>':'<button class="btn pri" id="fin">성적통지표 보기</button>'}`;
+  $('#say').onclick=()=>speak(ans);
+  if($('#again'))$('#again').onclick=()=>exam(i);
+  if($('#nx'))$('#nx').onclick=()=>exam(i+1);
+  if($('#fin'))$('#fin').onclick=report;
+  speak(ans);
+}
+function report(){
+  const d=EX.filter(e=>prog['s:'+e.sid]).length;
+  main.innerHTML=`<section class="paper"><div class="hdr" style="display:flex;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:6px;font-weight:800"><span>📋 성적통지표 · 영어</span><span>내신 ${grade()}등급</span></div>
+  <div class="stack" style="margin-top:14px"><div class="cond" style="border-style:solid;border-color:var(--blue)">서술형 영작 · ${d} / ${EX.length} 만점 ${d===EX.length?'💯':''}</div>
+  <div class="cond" style="border-style:solid;border-color:var(--blue)">${d===EX.length?'어순 · 관사 · 소유격 · 감점 없음 ✅':'아직 남은 문제가 있어요. 빨간펜 감점 찾기로 약점을 채워요.'}</div></div>
+  <p class="hand" style="margin-top:16px">이제 영작은 즐거운 조립 놀이!</p>
+  <div class="actions"><button class="btn pri" id="h">처음으로</button><button class="btn" id="r">빨간펜 감점 찾기</button></div></section>`;
+  $('#h').onclick=()=>go('home');$('#r').onclick=()=>go('red');
+}
+
+/* ───────── 빨간펜 ───────── */
+function red(i){
+  screen='red';$('#back').hidden=false;window.scrollTo(0,0);
+  if(typeof i!=='number'){i=RED.findIndex((_,k)=>!prog['r:'+k]);if(i<0)i=0}
+  const [w,ko,type,right,why]=RED[i];
+  main.innerHTML=`<div class="progress"><span>🚨 빨간펜 감점 TOP 4 · 관사 · 소유격 · 어순 · 복수</span><span>${i+1} / ${RED.length}</span></div>
+  <section class="paper"><div class="muted small">우리말: ${esc(ko)}</div>
+  <div class="wrong" id="w" style="margin-top:8px">✏️ ${esc(w)}</div>
+  <p class="muted small" style="margin:10px 0 0">어디서 감점됐을까요?</p>
+  <div class="types">${['관사','소유격','어순','복수'].map(t=>`<button data-t="${t}">${t}</button>`).join('')}</div>
+  <div id="rres" style="margin-top:12px"></div>
+  <div class="actions"><button class="btn ghost" id="prev" ${i===0?'disabled':''}>← 이전</button><button class="btn pri" id="nx" ${i===RED.length-1?'disabled':''}>다음 →</button></div></section>`;
+  $('#prev').onclick=()=>red(i-1);$('#nx').onclick=()=>red(i+1);
+  main.querySelectorAll('.types button').forEach(b=>b.onclick=()=>{
+    const ok=b.dataset.t===type;
+    main.querySelectorAll('.types button').forEach(x=>{x.disabled=true;if(x.dataset.t===type)x.classList.add('right')});
+    if(!ok)b.classList.add('picked');else mark('r:'+i);
+    $('#w').classList.add('x');
+    $('#rres').innerHTML=`<div class="msg ${ok?'good':'bad'}">${ok?'정답! 감점 포인트를 찾았어요.':`아쉬워요. 정답은 「${type}」이에요.`}</div>
+      <div class="fix">→ ${esc(right)}</div><div class="hand" style="font-size:24px;margin-top:4px">${esc(why)}</div>
+      <div class="actions" style="margin-top:8px"><button class="btn ghost" id="say">🔊 듣기</button></div>`;
+    $('#say').onclick=()=>speak(right);
+  });
+}
+
+/* ───────── 조사법 퀴즈 ───────── */
+function josa(i){
+  screen='josa';$('#back').hidden=false;window.scrollTo(0,0);
+  if(typeof i!=='number'){i=JOSA.findIndex((_,k)=>!prog['j:'+k]);if(i<0)i=0}
+  const [k,en,lv,ex]=JOSA[i];
+  const others=shuffle([...new Set(JOSA.map(j=>j[1]).filter(x=>x!==en))]).slice(0,3);
+  const opts=shuffle([en,...others]);
+  const fromVideo=i<9;
+  main.innerHTML=`<div class="progress"><span>👕 조사법 · 조사 = 영어 문법 단어로 변신!</span><span>${i+1} / ${JOSA.length}</span></div>
+  <section class="paper"><div class="row"><span class="tag ${lv==='A'?'amber':lv==='B'?'blue':'green'}">${JOSA_LV[lv]}</span><span class="src">${fromVideo?'영상 조사법 표':'영상 서술형 · 강의안 문장에서'}</span></div>
+  <div class="ko-big" style="margin-top:10px;font-size:clamp(24px,6vw,32px)">${esc(k)} → ?</div>
+  <div class="opts" style="margin-top:14px">${opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+  <div id="jres" style="margin-top:12px"></div>
+  <div class="actions"><button class="btn ghost" id="prev" ${i===0?'disabled':''}>← 이전</button><button class="btn pri" id="nx" ${i===JOSA.length-1?'disabled':''}>다음 →</button></div></section>`;
+  $('#prev').onclick=()=>josa(i-1);$('#nx').onclick=()=>josa(i+1);
+  main.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const ok=b.dataset.o===en;
+    main.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.o===en){x.style.background='var(--green)';x.style.borderColor='var(--green)';x.style.color='#fff'}});
+    if(!ok){b.style.background='var(--red)';b.style.borderColor='var(--red)';b.style.color='#fff'}else mark('j:'+i);
+    $('#jres').innerHTML=`<div class="msg ${ok?'good':'bad'}">${ok?'정답!':`정답은 ${esc(en)}`}</div><div class="fix" style="font-size:18px">예) ${esc(ex)}</div>`;
+  });
+}
+
+/* ───────── 개념 카드 ───────── */
+function cards(i=0){
+  screen='cards';$('#back').hidden=false;window.scrollTo(0,0);
+  const [f,b]=CARDS[i];let flipped=false;
+  main.innerHTML=`<div class="progress"><span>📇 개념 카드 · 눌러서 뒤집기</span><span>${i+1} / ${CARDS.length}</span></div>
+  <button class="paper rings card" id="card"><div class="front">${esc(f).replace(/\n/g,'<br>')}</div><div class="flip">눌러서 정답 보기</div></button>
+  <div class="actions"><button class="btn ghost" id="prev" ${i===0?'disabled':''}>← 이전</button><button class="btn pri" id="nx" ${i===CARDS.length-1?'disabled':''}>다음 →</button></div>`;
+  $('#card').onclick=()=>{flipped=!flipped;$('#card').innerHTML=flipped?`<div class="hand" style="font-size:22px">${esc(f.replace(/\n/g,' '))}</div><div class="back">${esc(b)}</div>`:`<div class="front">${esc(f).replace(/\n/g,'<br>')}</div><div class="flip">눌러서 정답 보기</div>`};
+  $('#prev').onclick=()=>cards(i-1);$('#nx').onclick=()=>cards(i+1);
+}
+
+updateGrade();
+home();
+</script>
+
+</body></html>

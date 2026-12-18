@@ -1,0 +1,398 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>영디슨 영한법 훈련소</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="ydsn-theme" content="brick">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gothic+A1:wght@400;500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Layout: 가운데 720px. 홈(영한법 7계명 · 계명 고르기) → 한 문장 3단계 변환 훈련(영한어 → 단어 힌트 → 영어) → 세션 정리.
+   공통 색·글꼴은 trainer-core.js가 넣는다. */
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--f-disp);font-size:18px}
+.flow span{background:rgba(255,255,255,.1);border-radius:8px;padding:4px 10px}
+.flow span.k{background:var(--hl);color:#2B2100}
+.laws{display:flex;flex-direction:column}
+.law{border-bottom:1px solid var(--line)}
+.law:last-child{border-bottom:0}
+.law summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 2px}
+.law summary::-webkit-details-marker{display:none}
+.law .no{font-family:var(--f-disp);font-size:24px;color:var(--hl-ink);background:var(--hl-l);border-radius:10px;text-align:center;line-height:40px}
+.law .nm{font-weight:700}
+.law .sub{display:block;font-size:13px;color:var(--soft);font-weight:400}
+.law .rate{font-size:12.5px;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.law .body{padding:0 2px 14px 52px;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+.conv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:14.5px;background:var(--bg);border-radius:10px;padding:10px 12px}
+.conv b{font-size:12px;color:var(--soft);white-space:nowrap}
+.conv .e{display:flex;gap:8px;align-items:center;font-family:var(--f-en);font-weight:700}
+.steps{display:flex;gap:6px}
+.steps span{flex:1;text-align:center;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 6px;background:var(--line);color:var(--soft)}
+.steps span.on{background:var(--hl);color:#2B2100}
+.steps span.ok{background:var(--ok-l);color:var(--ok)}
+.kor{font-size:20px;font-weight:700}
+.lawtag{display:flex;gap:6px;flex-wrap:wrap}
+.lawtag span{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--navy);color:var(--navy-ink)}
+.words{display:flex;gap:6px;flex-wrap:wrap}
+.words span{font-family:var(--f-en);font-weight:700;border:2px dashed var(--navy);border-radius:8px;padding:3px 10px;background:var(--page)}
+.msg.james{white-space:pre-wrap}
+.msg.me.kr{font-family:var(--f-ui)}
+</style>
+
+<div class="wrap">
+  <header>
+    <button class="brand" id="brand" type="button"><small>영디슨 AI 트레이너 시리즈 · 04</small><b>영디슨 영한법 훈련소</b></button>
+    <span class="row" style="gap:6px;flex-wrap:nowrap"><button class="navbtn" id="voiceBtn" type="button">🔊 목소리</button><button class="navbtn" id="notesBtn" type="button">📒 노트</button></span>
+  </header>
+  <main id="app" class="wrap"></main>
+</div>
+<div class="toast" id="toast" hidden></div>
+<div class="sheet" id="sheet" hidden></div>
+
+<script src="native-voice.js"></script>
+<script src="trainer-core.js"></script>
+<script>
+const {esc, toast} = Y;
+const $app = document.getElementById('app');
+
+/* ===================== 영한법 7계명 ===================== */
+const LAWS = [
+  {n: 1, name: '주어의 법칙', sub: '사람(주인공)을 찾아라', why: '한국어는 주어가 없거나 상황이 주어예요. 영어는 반드시 책임지는 사람이 나와요.', ko: '(너) 머리 예쁜데?', yh: '나는 / 좋아한다 / 너의 헤어스타일을', en: 'I like your hairstyle.'},
+  {n: 2, name: '서술어의 법칙', sub: '기본 동사 5개로 천하통일', why: '어려운 동사 대신 have, get, take, make, put과 be동사로 해결해요.', ko: '나 감기 걸렸어.', yh: '나는 / 가지고 있다 / 감기 하나를', en: 'I have a cold.'},
+  {n: 3, name: '구조의 법칙', sub: '부사+동사 → 형용사+명사', why: '"많이 아프다" 같은 부사+동사를 "끔찍한 복통을 가지다" 같은 형용사+명사로 바꿔요.', ko: '배가 많이 아파.', yh: '나는 / 가지고 있다 / 끔찍한 복통을', en: 'I have a terrible stomachache.'},
+  {n: 4, name: '필수요소의 법칙', sub: '누구 것? 특정? 몇 개?', why: '영어는 명사의 소유격(my), 관사(a/the), 단수·복수를 꼭 챙겨요.', ko: '차 대놓고 올게.', yh: '나는 / 주차할 것이다 / 나의 차를', en: 'I will park my car.'},
+  {n: 5, name: '표현의 법칙', sub: '유치원생도 알게 풀어라', why: '1:1 대응어를 찾지 말고 쉬운 말로 풀어서(paraphrasing) 말해요.', ko: '김 대리 오늘 외근이야.', yh: '그는 / 나갔다 / 사무실 밖으로', en: 'He went out of the office.'},
+  {n: 6, name: '수식어 압축의 법칙', sub: '주인공 먼저, 꾸밈은 뒤에', why: '주인공부터 말하고, 꾸미는 말은 전치사로 압축해 뒤에 붙여요.', ko: '청바지 입은 저 소년', yh: '저 소년 / 청바지 안에 있는', en: 'the boy in blue jeans'},
+  {n: 7, name: '부가어 압축의 법칙', sub: '접속사 대신 전치사로 퉁치기', why: '"~하니까" 처럼 길게 설명하지 말고 with, to 같은 전치사 하나로 압축해요.', ko: '바람이 부니까 춥다.', yh: '그것은 / 춥다 / 그 바람과 함께', en: 'It is cold with the wind.'}
+];
+const BANK = [
+  ['(너) 머리 예쁜데?', [1], 'I like your hairstyle.'], ['이 집 음식 맛있다.', [1], 'I love the food here.'], ['이 노래 좋다.', [1], 'I like this song.'],
+  ['나 감기 걸렸어.', [2, 4], 'I have a cold.'], ['약 먹었어?', [2, 1], 'Did you take your medicine?'], ['샤워 좀 하고 올게.', [2], 'I will take a shower.'], ['버스 타고 왔어.', [2], 'I took a bus.'],
+  ['배가 많이 아파.', [3, 2], 'I have a terrible stomachache.'], ['어젯밤에 푹 잤어.', [3, 2], 'I had a good sleep last night.'], ['그는 노래를 잘해.', [3, 1], 'He is a good singer.'],
+  ['차 대놓고 올게.', [4, 2], 'I will park my car.'], ['숙제 다 했어?', [4, 1], 'Did you finish your homework?'], ['어제 친구 만났어.', [4], 'I met a friend yesterday.'],
+  ['김 대리 오늘 외근이야.', [5, 1], 'He is out of the office today.'], ['나 이번 학기에 복학했어.', [5], 'I went back to school this semester.'], ['얼른 승차하세요.', [5, 2], 'Please get in quickly.'],
+  ['청바지 입은 저 소년이 내 동생이야.', [6], 'The boy in blue jeans is my brother.'], ['안경 쓴 여자가 우리 선생님이야.', [6], 'The woman with glasses is my teacher.'], ['창가 자리에 앉은 남자 알아?', [6], 'Do you know the man by the window?'],
+  ['바람이 부니까 춥다.', [7], 'It is cold with the wind.'], ['오랜만에 친구 만나서 기분 좋아.', [7, 1], 'I am happy to see my friend after a long time.'], ['비 때문에 집에 있었어.', [7], 'I stayed home because of the rain.']
+];
+const LAWTEXT = LAWS.map(l => `${l.n}계명 ${l.name}(${l.sub}): ${l.why} 예) ${l.ko} → 영한어: ${l.yh} → ${l.en}`).join('\n');
+
+/* ===================== 저장 ===================== */
+const KEY = 'ydsn-younghan-v1';
+const ST = Y.load(KEY, {law: {}, notes: [], days: [], done: 0, focus: 0});
+const save = () => Y.save(KEY, ST);
+const rate = n => { const a = ST.law[n]; return a && a[1] ? Math.round(a[0] / a[1] * 100) + '%' : '–'; };
+
+/* ===================== 홈 ===================== */
+function home() {
+  Y.cancel(); S = null;
+  $app.innerHTML = `
+  <section class="hero">
+    <span class="eyebrow">YOUNGDISON 영한법 TRAINER</span>
+    <h1>번역하지 말고 <mark>변환</mark>하라</h1>
+    <p>한국어 문장을 그대로 영어로 옮기지 마세요. 코치가 영한법 7계명으로 진단하고, 먼저 <b>영어 어순의 우리말(영한어)</b>로 바꾸게 한 뒤, 단어 힌트를 주고 영어로 완성하게 해요. 코치는 답을 바로 주지 않아요. 생각하게 만들어요.</p>
+    <div class="flow"><span>한국어</span>→<span class="k">[영한어]</span>→<span>영어</span></div>
+  </section>
+  ${Y.statusHtml()}
+  <section class="card">
+    <h2>오늘의 훈련</h2>
+    <p class="muted">계명을 고르면 그 계명이 들어간 문장으로 훈련해요.</p>
+    <div class="chips" id="focus"><button type="button" class="chip" data-f="0" aria-pressed="${ST.focus === 0}">🎲 7계명 섞어서</button>${LAWS.map(l => `<button type="button" class="chip" data-f="${l.n}" aria-pressed="${ST.focus === l.n}">${l.n}. ${esc(l.name)}</button>`).join('')}</div>
+    <div class="row"><button class="btn hl" type="button" id="go">🧠 영한법 훈련 시작하기</button></div>
+    <div class="field"><label for="own">내가 말하고 싶은 문장으로 해도 돼요</label><div class="inrow"><input id="own" maxlength="80" placeholder="예) 오늘 회의 때문에 너무 피곤해"><button type="button" class="mic sm" id="micOwn" aria-label="한국어로 말하기">🎤</button><button class="btn sub" type="button" id="goOwn">이 문장으로</button></div></div>
+    <div id="speakArea"></div>
+  </section>
+  <section class="card">
+    <h2>영한법 7계명</h2>
+    <div class="laws">${LAWS.map(l => `<details class="law"><summary><span class="no">${l.n}</span><span class="nm">${esc(l.name)}<span class="sub">${esc(l.sub)}</span></span><span class="rate">정답률 ${rate(l.n)}</span></summary>
+      <div class="body"><p>${esc(l.why)}</p><div class="conv"><b>한국어</b><span>${esc(l.ko)}</span><b>영한어</b><span>${esc(l.yh)}</span><b>영어</b><span class="e">${esc(l.en)}${Y.sayBtn(l.en)}</span></div></div></details>`).join('')}</div>
+    <p class="note">변환 훈련 ${ST.done}문장 · 훈련한 날 ${ST.days.length}일. 기록은 이 기기에만 저장돼요.</p>
+  </section>`;
+  document.querySelectorAll('#focus .chip').forEach(b => b.onclick = () => { ST.focus = +b.dataset.f; save(); document.querySelectorAll('#focus .chip').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  const own = document.getElementById('own');
+  Y.attachMic({ta: own, btn: document.getElementById('micOwn'), area: document.getElementById('speakArea'), lang: 'ko-KR', auto: false});
+  document.getElementById('go').onclick = () => { if (Y.needAI()) start(null); };
+  document.getElementById('goOwn').onclick = () => { const v = own.value.trim(); if (!v) { toast('말하고 싶은 문장을 한국어로 써 주세요'); own.focus(); return; } if (Y.needAI()) start(v.slice(0, 80)); };
+  own.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); document.getElementById('goOwn').click(); } };
+  Y.toTop();
+}
+
+/* ===================== 3단계 변환 훈련 ===================== */
+let S = null;          // 세션: 여러 문장
+let Q = null;          // 지금 문장
+function pickSentence() {
+  const pool = BANK.filter(b => !ST.focus || b[1].includes(ST.focus)).filter(b => !S.used.includes(b[0]));
+  const list = pool.length ? pool : BANK.filter(b => !ST.focus || b[1].includes(ST.focus));
+  const b = list[Math.floor(Math.random() * list.length)];
+  S.used.push(b[0]); return b;
+}
+function start(own) {
+  S = {used: [], results: [], own};
+  if (!ST.days.includes(Y.today())) { ST.days.push(Y.today()); ST.days = ST.days.slice(-400); save(); }
+  nextSentence(own);
+}
+async function nextSentence(own) {
+  const b = own ? [own, [], ''] : pickSentence();
+  if (Q) clearTimeout(Q.idleT);
+  Q = {ko: b[0], hintLaws: b[1], ref: b[2], stage: 'diag', yhTries: 0, enTries: 0, laws: [], yhOk: null, enOk: null, best: '', busy: false, hint: {yh: 0, en: 0}, hintUsed: 0, idleT: 0};
+  $app.innerHTML = `
+  <div class="bar"><div class="barrow"><span class="pill">🧠 ${S.results.length + 1}번째 문장</span><span class="steps" style="flex:1"><span id="s1">① 영한어</span><span id="s2">② 단어 힌트</span><span id="s3">③ 영어 완성</span></span></div></div>
+  <section class="card" style="padding:14px 18px"><span class="muted">이 한국어를 영어로 말하고 싶어요</span><p class="kor">${esc(Q.ko)}</p><div class="lawtag" id="lawTag"></div></section>
+  <section class="chat" id="chat" aria-live="polite"></section>
+  <div class="composer" id="composer"></div>`;
+  Y.toTop();
+  james(`${Y.dots('코치가 문장을 진단하고 있어요')}`, true);
+  const prompt = `You are the AI 영디슨 영한법 코치 (Youngdison's 영한법 AI trainer). Never give yourself a personal name. You rewire a Korean learner's brain to think in English. Motto: "번역(Translate)하지 말고 변환(Transform)하라!" Korean → [영한어: Korean words rearranged in ENGLISH order and logic, separated by " / "] → English.
+The 영한법 7계명:
+${LAWTEXT}
+
+The learner wants to say: "${Q.ko}"${Q.ref ? `\nA reference English answer (for you): "${Q.ref}"` : ''}
+Diagnose which 계명 matter most for this sentence (1-3 of them) and coach like the example: "🚨 잠깐! 한국어 그대로 번역하려 하셨죠?" then one short line per 계명 as a QUESTION or hint that makes the learner think (e.g. "1법칙(주어): 누가 기분 좋죠? → '나'를 주어로!"). Do NOT give the 영한어 or the English answer.
+Also prepare (hidden from the learner for now) one model 영한어 and one natural model English sentence.
+Korean in friendly 해요체.
+Return ONLY JSON: {"laws":[numbers],"diagnosis_ko":"multi-line Korean coaching","ask_ko":"자, 먼저 [영한어] 순서로 적어 보세요. (form tip like: 나는 / ~한다 / ~을)","model_yh":"","model_en":""}`;
+  const me = Q;
+  try {
+    const r = await Y.ask(prompt, 'quick');
+    if (Q !== me) return;
+    Q.laws = (Array.isArray(r.laws) ? r.laws : Q.hintLaws).map(Number).filter(n => n >= 1 && n <= 7).slice(0, 3);
+    Q.modelYh = String(r.model_yh || ''); Q.modelEn = String(r.model_en || Q.ref || '');
+    document.getElementById('lawTag').innerHTML = Q.laws.map(n => `<span>${n}계명 ${esc(LAWS[n - 1].name)}</span>`).join('');
+    james(`${esc(r.diagnosis_ko || '')}\n\n<b>${esc(r.ask_ko || '자, 먼저 [영한어] 순서로 적어 보세요.')}</b>`, true);
+    stage('yh');
+  } catch (e) {
+    if (Q !== me || (e && e.code === 'cancelled')) return;
+    james(`잠깐 멈췄어요. ${esc(Y.errMsg(e))}`, true);
+    S.used.pop();
+    document.getElementById('composer').innerHTML = `<div class="row"><button class="btn" type="button" id="retry">다시 시도</button><button class="btn sub" type="button" onclick="home()">처음으로</button></div>`;
+    document.getElementById('retry').onclick = () => nextSentence(own);
+  }
+}
+function addHtml(html) { const c = document.getElementById('chat'); if (!c) return null; c.insertAdjacentHTML('beforeend', html); const el = c.lastElementChild; el.scrollIntoView({behavior: 'smooth', block: 'end'}); return el; }
+function james(html, replaceLast) {
+  const c = document.getElementById('chat'); if (!c) return;
+  const last = c.lastElementChild;
+  if (replaceLast && last && last.dataset.wait) last.remove();
+  const el = addHtml(`<div class="msg ai james"><span class="who">🧠 영한법 코치</span><div>${html}</div></div>`);
+  if (/thinking/.test(html)) el.dataset.wait = '1';
+}
+/* ===================== 단계별 힌트 (방향 → 원리 → 절차 → 정답과 설명) ===================== */
+const HINT_NAME = ['', '방향', '원리', '절차'];
+function chunksOf(s) { return String(s || '').split('/').map(x => x.trim()).filter(Boolean); }
+function hintText(st, lv) {
+  const lawList = Q.laws.map(n => `${n}계명 ${LAWS[n - 1].name}`).join(', ');
+  if (st === 'yh') {
+    if (lv === 1) return `영어 문장은 맨 앞에 <b>‘누가 어쨌다’</b>가 와요. 이 문장에서 ‘누가’와 ‘어쨌다’에 해당하는 말을 먼저 찾아볼까요?`;
+    if (lv === 2) return `우리말에서는 서술어가 맨 끝에 있죠? 영한어에서는 <b>주어 바로 뒤</b>로 옮겨요. 주어는 절대 빼지 마세요.${lawList ? `\n이 문장에 걸린 계명: ${esc(lawList)}` : ''}`;
+    const c = chunksOf(Q.modelYh), k = Math.min(2, Math.max(1, c.length - 1));
+    return c.length ? `앞부분은 이렇게 시작해요: <b>${esc(c.slice(0, k).join(' / '))} / …</b>\n남은 덩어리 ${c.length - k}개를 질문(뭘? 어디? 언제? 왜? …)으로 하나씩 붙여 보세요.` : `‘누가 / 어쨌다’를 쓴 다음, “뭘? 어디? 언제?”를 차례로 물으며 덩어리를 하나씩 붙여 보세요.`;
+  }
+  if (lv === 1) return `영한어 덩어리 순서는 이미 맞았어요. <b>그 순서 그대로</b> 한 덩어리씩 영어로 바꿔 이어 붙여 보세요.`;
+  if (lv === 2) return `명사 앞에 <b>누구 것(my·your) · 특정(the) · 하나(a)</b>를 챙겼나요? 그리고 언제 일인지 <b>동사의 때(시제)</b>를 확인해 보세요.`;
+  const w = String(Q.modelEn || '').split(/\s+/).filter(Boolean), k = Math.max(1, Math.floor(w.length / 2));
+  return w.length ? `첫 부분은 이렇게 시작해요: <b>${esc(w.slice(0, k).join(' '))} …</b>\n나머지 ${w.length - k}단어를 이어 보세요.` : '덩어리마다 영어 단어 하나씩 바꿔 이어 보세요.';
+}
+function hintLabel(st) { const lv = Q.hint[st] + 1; return lv >= 4 ? (st === 'yh' ? '💡 영한어 보기' : '💡 정답과 설명') : `💡 힌트 ${lv}단계`; }
+function giveHint(auto) {
+  if (!Q || Q.busy || (Q.stage !== 'yh' && Q.stage !== 'en')) return;
+  const st = Q.stage, tries = st === 'yh' ? Q.yhTries : Q.enTries;
+  if (!auto && Q.hint[st] >= 1 && tries === 0) { toast('다음 힌트를 보기 전에 한 번 직접 써 보세요!'); document.getElementById('ci')?.focus(); return; }
+  let lv = Q.hint[st];
+  if (lv === 0 && (ST.streak || 0) >= 3) lv = 1; // 잘하는 학생은 방향 힌트를 건너뛴다
+  lv++;
+  if (lv >= 4) { reveal(); return; }
+  Q.hint[st] = lv; Q.hintUsed++;
+  james(`<span class="hintbox" style="display:block">💡 <b>힌트 ${lv}단계 · ${HINT_NAME[lv]}</b>\n${hintText(st, lv)}</span>`);
+  const hb = document.getElementById('hintBtn'); if (hb) hb.textContent = hintLabel(st);
+  armIdle();
+}
+function armIdle() {
+  clearTimeout(Q.idleT);
+  const me = Q, st = Q.stage;
+  if (st !== 'yh' && st !== 'en') return;
+  Q.idleT = setTimeout(() => {
+    const ci = document.getElementById('ci');
+    if (Q !== me || Q.stage !== st || Q.busy || Q.hint[st] || (ci && ci.value.trim())) return;
+    if ((st === 'yh' ? Q.yhTries : Q.enTries) === 0) giveHint(true);
+  }, 40000);
+}
+function stage(st) {
+  Q.stage = st; clearTimeout(Q.idleT);
+  const s1 = document.getElementById('s1'), s2 = document.getElementById('s2'), s3 = document.getElementById('s3');
+  const late = st === 'en' || st === 'explain';
+  s1.className = st === 'yh' ? 'on' : 'ok'; s2.className = late ? 'on' : st === 'done' ? 'ok' : ''; s3.className = late ? 'on' : st === 'done' ? 'ok' : '';
+  const comp = document.getElementById('composer');
+  if (st === 'explain') {
+    comp.innerHTML = `<form id="cf"><textarea id="ci" rows="2" lang="ko" placeholder="왜 이 순서인지 내 말로 한 줄 써 보세요" aria-label="내 말로 설명하기" autocomplete="off"></textarea><button class="send" type="submit" id="sendBtn">보내기</button></form>`;
+    const ci = document.getElementById('ci');
+    ci.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); explainSubmit(); } };
+    document.getElementById('cf').onsubmit = e => { e.preventDefault(); explainSubmit(); };
+    ci.focus();
+    return;
+  }
+  if (st === 'done') {
+    comp.innerHTML = `<div class="row"><button class="btn hl" type="button" id="nx">다음 문장 →</button><button class="btn sub" type="button" id="fin">오늘 훈련 정리</button></div>`;
+    document.getElementById('nx').onclick = () => nextSentence(null);
+    document.getElementById('fin').onclick = summary;
+    return;
+  }
+  const yh = st === 'yh';
+  comp.innerHTML = `<div id="speakArea"></div>
+    <div class="quick"><button type="button" class="fb" id="hintBtn">${hintLabel(st)}</button><button type="button" id="giveUp">${yh ? '영한어 보기' : '정답 보기'}</button><button type="button" id="quit">그만하기</button></div>
+    <form id="cf"><button type="button" class="mic" id="micBtn" aria-label="말로 대답하기">🎤</button><textarea id="ci" rows="1" ${yh ? 'lang="ko"' : 'class="en" lang="en"'} placeholder="${yh ? '영한어로 써 보세요. 예) 나는 / 행복하다 / ~해서' : '영어 문장으로 완성해 보세요'}" aria-label="${yh ? '영한어' : '영어 문장'}" autocomplete="off" spellcheck="false"></textarea><button class="send" type="submit" id="sendBtn">보내기</button></form>`;
+  const ci = document.getElementById('ci');
+  ci.addEventListener('input', () => { ci.style.height = 'auto'; ci.style.height = Math.min(ci.scrollHeight, 140) + 'px'; });
+  ci.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); submit(); } };
+  document.getElementById('cf').onsubmit = e => { e.preventDefault(); submit(); };
+  document.getElementById('giveUp').onclick = reveal;
+  document.getElementById('hintBtn').onclick = () => giveHint(false);
+  ci.addEventListener('input', () => armIdle());
+  armIdle();
+  document.getElementById('quit').onclick = () => { if (S.results.length) summary(); else home(); };
+  Y.attachMic({ta: ci, btn: document.getElementById('micBtn'), area: document.getElementById('speakArea'), lang: yh ? 'ko-KR' : 'en-US', auto: true, done: submit, ready: () => Q && !Q.busy});
+  ci.focus();
+}
+function setBusy(b) { Q.busy = b; ['sendBtn', 'giveUp', 'hintBtn'].forEach(id => { const el = document.getElementById(id); if (el) el.disabled = b; }); }
+async function submit() {
+  if (!Q || Q.busy || (Q.stage !== 'yh' && Q.stage !== 'en')) return;
+  const ci = document.getElementById('ci'), v = ci.value.trim();
+  if (!v) return;
+  ci.value = ''; ci.style.height = 'auto';
+  const yh = Q.stage === 'yh';
+  addHtml(`<div class="msg me${yh ? ' kr' : ''}">${esc(v.slice(0, 200))}</div>`);
+  setBusy(true); james(Y.dots('코치가 확인하고 있어요'));
+  const lawList = Q.laws.map(n => `${n}계명 ${LAWS[n - 1].name}`).join(', ');
+  const prompt = yh
+    ? `You are the AI 영디슨 영한법 코치 (Youngdison's 영한법 trainer). Never give yourself a personal name. The learner is converting Korean into 영한어 (Korean words in ENGLISH order and logic, separated by " / ").
+The 영한법 7계명:
+${LAWTEXT}
+Korean: "${Q.ko}". Key laws: ${lawList}. One good 영한어 (for you): "${Q.modelYh}". Model English (for you): "${Q.modelEn}".
+Learner's 영한어: "${v}"
+ok = true if it follows English order and the key laws well enough (it need not match the model). If ok, give "word_hints": the English chunks in order, in base form like "I am / happy / see / friend / a long time" (do not give the full sentence).
+feedback_ko: short Korean 해요체. If ok start with "Perfect! 💯" style praise and say "이제 영어 단어 힌트 나갑니다. 합쳐서 말해 보세요!". If not ok, point out which 계명 is broken with a guiding question; do not give the answer.
+Return ONLY JSON: {"ok":true,"feedback_ko":"","word_hints":["",""]}`
+    : `You are the AI 영디슨 영한법 코치 (Youngdison's 영한법 trainer). Never give yourself a personal name. The learner has written 영한어 and now says it in English.
+The 영한법 7계명:
+${LAWTEXT}
+Korean: "${Q.ko}". Key laws: ${lawList}. Model English (for you): "${Q.modelEn}".
+Learner's English: "${v}"
+ok = true if it is grammatical, natural and keeps the meaning (it need not match the model). best_en = the most natural version (the learner's own sentence if already natural).
+feedback_ko: short Korean 해요체. If ok, praise and name which 계명 they applied. If not ok, point to the problem with the 계명 name and a guiding question; do not give the full answer.
+Return ONLY JSON: {"ok":true,"feedback_ko":"","best_en":""}`;
+  const me = Q;
+  try {
+    const r = await Y.ask(prompt, 'quick');
+    if (Q !== me) return;
+    setBusy(false);
+    if (yh) {
+      Q.yhTries++;
+      if (r.ok) {
+        if (Q.yhOk === null) Q.yhOk = Q.yhTries === 1 && !Q.hint.yh;
+        const w = (Array.isArray(r.word_hints) ? r.word_hints : []).map(String).filter(Boolean);
+        james(`${esc(r.feedback_ko || 'Perfect! 💯')}${w.length ? `<div class="words" style="margin-top:8px">${w.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}`, true);
+        stage('en');
+      } else {
+        james(esc(r.feedback_ko || '조금만 더! 영어 순서로 다시 바꿔 볼까요?'), true);
+        if (Q.yhTries >= 2 && Q.hint.yh < 3) giveHint(true); else armIdle();
+      }
+    } else {
+      Q.enTries++;
+      if (r.ok) {
+        if (Q.enOk === null) Q.enOk = Q.enTries === 1 && !Q.hint.en;
+        Q.best = String(r.best_en || v);
+        james(`${esc(r.feedback_ko || '완벽해요!')}<div class="fixed" style="margin-top:8px"><span>${esc(Q.best)}</span>${Y.sayBtn(Q.best)}</div>`, true);
+        if (Y.ui.autoRead) Y.say(Q.best);
+        finishSentence();
+      } else {
+        james(esc(r.feedback_ko || '거의 다 왔어요! 다시 합쳐 볼까요?'), true);
+        if (Q.enTries >= 2 && Q.hint.en < 3) giveHint(true); else armIdle();
+      }
+    }
+  } catch (e) {
+    if (Q !== me) return;
+    setBusy(false);
+    if (e && e.code === 'cancelled') return;
+    james(`잠깐 멈췄어요. ${esc(Y.errMsg(e))}`, true);
+    document.getElementById('ci').value = v;
+  }
+}
+function reveal() {
+  if (!Q || Q.busy) return;
+  if (Q.stage === 'yh') {
+    Q.yhOk = false;
+    james(`좋아요, 이번엔 코치가 보여 줄게요.\n<b>영한어:</b> ${esc(Q.modelYh || '(준비 중)')}\n\n🤔 왜 서술어가 주어 바로 뒤에 왔는지 속으로 한 번 말해 보고, 이 순서대로 영어로 합쳐 보세요!`);
+    stage('en');
+  } else if (Q.stage === 'en') {
+    Q.enOk = false; Q.best = Q.modelEn;
+    james(`완성 문장은 이거예요. 소리 내어 3번 따라 말해 보세요.<div class="fixed" style="margin-top:8px"><span>${esc(Q.best)}</span>${Y.sayBtn(Q.best)}</div>\n\n<b>✍️ 마지막 한 가지!</b> 이 문장은 왜 이 순서일까요? ‘누가 어쨌다’와 나머지 덩어리를 떠올리며 <b>내 말로 한 줄</b> 설명해 보세요.`);
+    Y.say(Q.best);
+    stage('explain');
+  }
+}
+async function explainSubmit() {
+  if (!Q || Q.busy || Q.stage !== 'explain') return;
+  const ci = document.getElementById('ci'), v = ci.value.trim();
+  if (!v) { toast('한 줄이면 돼요. 내 말로 써 보세요!'); ci.focus(); return; }
+  ci.value = '';
+  addHtml(`<div class="msg me kr">${esc(v.slice(0, 200))}</div>`);
+  Q.busy = true; james(Y.dots('코치가 설명을 읽고 있어요'));
+  const me = Q;
+  const prompt = `You are the AI 영디슨 영한법 코치. Never give yourself a personal name.
+Korean: "${Q.ko}". 영한어: "${Q.modelYh}". English: "${Q.modelEn}". Key laws: ${Q.laws.map(n => `${n}계명 ${LAWS[n - 1].name}`).join(', ')}.
+The learner saw the answer and explains in their own words why the English is in this order: "${v}"
+ok = true if the explanation captures the main idea (subject + verb first, then the other chunks in question order, or the key 계명). feedback_ko: 1-2 short Korean 해요체 sentences: praise what is right; if something is missing, add it in one short line. Do not lecture.
+Return ONLY JSON: {"ok":true,"feedback_ko":""}`;
+  let fb = '좋아요! 스스로 설명해 본 것이 가장 큰 공부예요.';
+  try { const r = await Y.ask(prompt, 'quick'); if (r && r.feedback_ko) fb = String(r.feedback_ko); } catch (e) {}
+  if (Q !== me) return;
+  Q.busy = false;
+  james(esc(fb), true);
+  finishSentence();
+}
+function finishSentence() {
+  const ok = Q.yhOk === true && Q.enOk === true;
+  Q.laws.forEach(n => { const a = ST.law[n] || [0, 0]; a[1]++; if (ok) a[0]++; ST.law[n] = a; });
+  ST.done++;
+  ST.streak = ok ? (ST.streak || 0) + 1 : 0;
+  if (Q.best && !ST.notes.some(x => x.en === Q.best)) ST.notes.unshift({en: Q.best, ko: Q.ko, laws: Q.laws, t: Date.now()});
+  ST.notes = ST.notes.slice(0, 300); save();
+  S.results.push({ko: Q.ko, en: Q.best, laws: Q.laws, yh: Q.yhOk, enOk: Q.enOk, hints: Q.hintUsed});
+  stage('done');
+}
+
+/* ===================== 오늘 훈련 정리 ===================== */
+function summary() {
+  Y.cancel();
+  const R = S ? S.results : [];
+  if (!R.length) return home();
+  const clean = R.filter(r => r.yh && r.enOk).length;
+  const cnt = {}; R.forEach(r => r.laws.forEach(n => { const a = cnt[n] || [0, 0]; a[1]++; if (r.yh && r.enOk) a[0]++; cnt[n] = a; }));
+  const weak = Object.entries(cnt).filter(([, a]) => a[0] < a[1]).sort((x, y) => x[1][0] / x[1][1] - y[1][0] / y[1][1]).map(([n]) => +n);
+  $app.innerHTML = `
+  <section class="card">
+    <div class="score"><div class="big" style="color:var(--ok)">${clean}<small>/${R.length}</small></div><div style="min-width:0"><h2>오늘의 뇌 포맷 결과</h2><p class="muted">힌트 없이 한 번에 영한어와 영어를 모두 맞힌 문장 · 사용한 힌트 ${R.reduce((s, r) => s + (r.hints || 0), 0)}개</p></div></div>
+    ${weak.length ? `<p class="hintbox">🔧 더 연습할 계명: ${weak.map(n => `${n}계명 ${LAWS[n - 1].name}`).join(', ')}</p>` : '<p class="verdict great" style="margin:0"><span class="h">🏆 오늘 계명 모두 통과!</span></p>'}
+  </section>
+  <section class="card"><h2>변환한 문장</h2>
+    ${R.map(r => `<div class="up"><span class="muted" style="font-size:12.5px">${esc(r.ko)} · ${r.laws.map(n => n + '계명').join(' ')} ${r.yh && r.enOk ? '✅' : '🔩'}</span><div class="better"><span>${esc(r.en)}</span>${Y.sayBtn(r.en)}</div></div>`).join('')}
+    <div class="row"><button class="btn hl" type="button" id="more">${weak.length ? weak[0] + '계명 더 훈련하기' : '한 번 더 훈련하기'}</button><button class="btn sub" type="button" onclick="home()">처음으로</button></div>
+  </section>`;
+  document.getElementById('more').onclick = () => { if (weak.length) { ST.focus = weak[0]; save(); } start(null); };
+  S = null; Q = null; Y.toTop();
+}
+
+/* ===================== 노트 ===================== */
+function notes() {
+  Y.cancel(); S = null; Q = null;
+  $app.innerHTML = `<section class="card"><div class="row" style="justify-content:space-between;align-items:baseline"><h2>📒 변환 노트</h2><span class="muted">${ST.notes.length}문장</span></div>
+    <p class="muted">한국어 → 영어로 변환한 문장이 모여요. 한국어를 보고 먼저 말해 본 뒤 🔊로 확인해 보세요.</p>
+    ${ST.notes.length ? ST.notes.map((n, i) => `<div class="up"><span class="muted" style="font-size:12.5px">${esc(n.ko)} · ${(n.laws || []).map(x => x + '계명').join(' ')}</span><div class="better"><span>${esc(n.en)}</span>${Y.sayBtn(n.en)}<button type="button" class="say" aria-label="노트에서 지우기" onclick="delNote(${i})">✕</button></div></div>`).join('')
+      : '<p class="empty">아직 비어 있어요. 코치와 문장을 변환하면 여기에 모여요.</p>'}
+    <div class="row"><button class="btn" type="button" onclick="home()">훈련하러 가기</button></div></section>`;
+  Y.toTop();
+}
+function delNote(i) { ST.notes.splice(i, 1); save(); notes(); }
+
+document.getElementById('brand').onclick = () => { if (S && S.results.length) summary(); else home(); };
+document.getElementById('notesBtn').onclick = notes;
+home();
+</script>
+
+</body></html>

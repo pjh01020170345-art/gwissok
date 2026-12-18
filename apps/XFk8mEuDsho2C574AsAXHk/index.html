@@ -1,0 +1,521 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>영디슨 기초문법 훈련소</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&family=Lexend:wght@400;600;700&display=swap">
+<style>
+/* Layout: 모눈종이 책상 위 640px 한 줄. 단원마다 색 인덱스 탭이 붙은 암기 카드, 정답은 형광 밑줄로 표시. */
+:root{
+  --desk:#F4F7FB; --grid:#E3EAF3; --card:#FFFFFF; --ink:#1E2430; --soft:#667085; --line:#E4E8EE;
+  --ok:#16A06A; --ok-l:#E2F6EC; --no:#E5484D; --no-l:#FDEBEC; --hl:#FFE680;
+  --c1:#3D7BF7; --c2:#7B5CF5; --c3:#E0559A; --c4:#F08A24; --c5:#1EA7A0; --c6:#E5484D; --c7:#2E9E4F; --c8:#B7791F; --c9:#5B6B82;
+  --f-disp:'Black Han Sans','Noto Sans KR',sans-serif; --f-ui:'Noto Sans KR',system-ui,sans-serif; --f-en:'Lexend','Noto Sans KR',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{background:var(--desk)}
+body{color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.55;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 56px;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--desk)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--desk);display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:12px}
+.brand{font-family:var(--f-disp);font-size:21px;text-align:left;line-height:1.15;font-weight:400}
+.brand small{display:block;font-family:var(--f-ui);font-size:12px;color:var(--soft)}
+.pill{font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+main{display:flex;flex-direction:column;gap:14px}
+h1,h2,h3{margin:0;line-height:1.3;text-wrap:balance}
+h1{font-family:var(--f-disp);font-weight:400;font-size:26px}
+h2{font-size:19px} h3{font-size:16px}
+p{margin:0}
+.muted{color:var(--soft);font-size:14px}
+.en{font-family:var(--f-en)}
+.card{background:var(--card);border-radius:12px;border:1px solid var(--line);box-shadow:0 2px 0 var(--line);padding:18px;position:relative}
+.card.tab{border-top:6px solid var(--uc,var(--c1))}
+.btn{background:var(--uc,var(--c1));color:#fff;font-weight:700;border-radius:10px;padding:12px 18px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+.btn:active{transform:translateY(1px)}
+.btn.sub{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn[disabled]{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>.btn{flex:1 1 140px}
+.back{color:var(--soft);font-size:14px;align-self:flex-start;padding:4px 0}
+
+/* 홈 */
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.unit{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:4px;position:relative;overflow:hidden;min-width:0}
+.unit::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--uc)}
+.unit .k{font-family:var(--f-en);font-weight:700;font-size:13px;color:var(--uc);letter-spacing:.02em}
+.unit b{font-size:16px;line-height:1.3}
+.unit .ex{font-family:var(--f-en);font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.unit .st{font-size:12px;color:var(--soft);margin-top:4px;font-variant-numeric:tabular-nums}
+.unit .st b{font-size:12px;color:var(--ok)}
+.mix{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+/* 규칙 카드 */
+.rules{display:flex;flex-direction:column;gap:10px}
+.rule{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.rule h3{display:flex;gap:8px;align-items:baseline}
+.rule h3 .n{font-family:var(--f-en);color:var(--uc);font-weight:700}
+.rule p{font-size:14.5px}
+.exs{display:flex;flex-wrap:wrap;gap:6px}
+.ex{font-family:var(--f-en);font-size:14px;background:var(--desk);border:1px solid var(--line);border-radius:8px;padding:3px 9px;display:inline-flex;gap:4px;align-items:center}
+.ex mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;padding:0}
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-family:var(--f-en);font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 8px;text-align:center}
+th{background:var(--desk);font-family:var(--f-ui);font-weight:700;font-size:13px}
+
+/* 문제 */
+.qtop{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--uc,var(--c1));transition:width .3s}
+.round{font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--desk);white-space:nowrap}
+.round.re{background:var(--no-l);color:var(--no)}
+.qno{font-variant-numeric:tabular-nums;font-size:14px;color:var(--soft)}
+.ask{font-size:14px;color:var(--soft);font-weight:500}
+.prompt{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center;min-height:96px;padding:6px 0}
+.prompt .big{font-family:var(--f-en);font-weight:700;font-size:clamp(30px,9vw,44px);line-height:1.15}
+.prompt .mean{font-size:15px;color:var(--soft);width:100%}
+.prompt .sent{font-family:var(--f-en);font-weight:600;font-size:clamp(20px,5.6vw,26px);line-height:1.4;width:100%}
+.prompt .sent .blank{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--uc);margin:0 4px;color:var(--uc)}
+.prompt .reply{font-family:var(--f-en);font-size:16px;color:var(--soft);width:100%}
+.spk{flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:var(--desk);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center}
+.spk svg{width:20px;height:20px}
+.inputs{display:flex;flex-direction:column;gap:10px}
+.inp{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center}
+.inp label{font-size:14px;font-weight:700;color:var(--soft)}
+.inp input{border:2px solid var(--line);border-radius:10px;padding:11px 12px;font-family:var(--f-en);font-size:19px;background:var(--card);min-width:0;width:100%}
+.inp input:focus{border-color:var(--uc);outline:none}
+.inp input.ok{border-color:var(--ok);background:var(--ok-l)}
+.inp input.no{border-color:var(--no);background:var(--no-l)}
+.choices{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.ch{font-family:var(--f-en);font-weight:600;font-size:19px;border:2px solid var(--line);border-radius:10px;padding:10px 16px;min-width:76px;background:var(--card)}
+.ch.ok{border-color:var(--ok);background:var(--ok-l)}
+.ch.no{border-color:var(--no);background:var(--no-l)}
+.fb{border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.fb.ok{background:var(--ok-l)} .fb.no{background:var(--no-l)}
+.fb .h{font-weight:700}
+.fb.ok .h{color:var(--ok)} .fb.no .h{color:var(--no)}
+.fb .a{font-family:var(--f-en);font-size:18px;font-weight:600}
+.fb .why{font-size:14px;background:var(--card);border-radius:8px;padding:6px 10px}
+
+/* 결과 */
+.score{display:flex;align-items:center;gap:16px}
+.ring{width:110px;height:110px;flex:0 0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--f-disp);font-size:36px;color:var(--uc);background:conic-gradient(var(--uc) calc(var(--p)*1%),var(--line) 0);position:relative}
+.ring::before{content:"";position:absolute;inset:10px;border-radius:50%;background:var(--card)}
+.ring span{position:relative}
+.wl{display:flex;flex-direction:column}
+.wl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:14.5px}
+.wl .en{font-weight:600}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:9px 18px;font-size:14px;z-index:20}
+@media (max-width:420px){.inp{grid-template-columns:1fr;gap:4px}.ring{width:92px;height:92px;font-size:30px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <button class="brand" id="brand" type="button">영디슨 기초문법 훈련소<small>외워야 하는 기초 문법, 100점 될 때까지</small></button>
+    <span class="pill" id="pill">완성 0/9</span>
+  </header>
+  <main id="app"></main>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="native-voice.js"></script>
+<script>
+/* ===================== 데이터 ===================== */
+const REG = 'walk walked|play played|want wanted|help helped|clean cleaned|open opened|watch watched|finish finished|visit visited|enjoy enjoyed|stay stayed|like liked|live lived|love loved|hope hoped|dance danced|close closed|arrive arrived|use used|move moved|study studied|cry cried|try tried|carry carried|worry worried|marry married|hurry hurried|stop stopped|plan planned|drop dropped|shop shopped|hug hugged|rob robbed|prefer preferred|admit admitted|jump jumped|cook cooked|start started|listen listened|travel traveled/travelled';
+const IRR = [
+ ['AAA','cut cut cut 자르다|put put put 놓다|set set set 놓다, 정하다|hit hit hit 치다|hurt hurt hurt 다치게 하다|let let let ~하게 하다|shut shut shut 닫다|cost cost cost (비용이) 들다|quit quit quit 그만두다|spread spread spread 펼치다|read read read 읽다'],
+ ['ABA','come came come 오다|become became become ~이 되다|run ran run 달리다'],
+ ['ABB','buy bought bought 사다|bring brought brought 가져오다|think thought thought 생각하다|teach taught taught 가르치다|catch caught caught 잡다|fight fought fought 싸우다|build built built 짓다|send sent sent 보내다|spend spent spent 쓰다|lend lent lent 빌려주다|lose lost lost 잃다|feel felt felt 느끼다|keep kept kept 유지하다|sleep slept slept 자다|meet met met 만나다|leave left left 떠나다|mean meant meant 의미하다|hear heard heard 듣다|make made made 만들다|say said said 말하다|pay paid paid 지불하다|sell sold sold 팔다|tell told told 말하다|find found found 찾다|hold held held 잡다|stand stood stood 서다|understand understood understood 이해하다|sit sat sat 앉다|win won won 이기다|get got got/gotten 얻다|have had had 가지다|lead led led 이끌다|feed fed fed 먹이다|hang hung hung 걸다|shoot shot shot 쏘다|dig dug dug 파다|light lit lit 불을 붙이다'],
+ ['ABC','be was/were been ~이다, 있다|begin began begun 시작하다|break broke broken 깨다|choose chose chosen 고르다|do did done 하다|draw drew drawn 그리다|drink drank drunk 마시다|drive drove driven 운전하다|eat ate eaten 먹다|fall fell fallen 떨어지다|fly flew flown 날다|forget forgot forgotten 잊다|freeze froze frozen 얼다|give gave given 주다|go went gone 가다|grow grew grown 자라다|hide hid hidden 숨기다|know knew known 알다|ride rode ridden 타다|ring rang rung 울리다|rise rose risen 오르다|see saw seen 보다|shake shook shaken 흔들다|show showed shown 보여 주다|sing sang sung 노래하다|speak spoke spoken 말하다|steal stole stolen 훔치다|swim swam swum 수영하다|take took taken 가지고 가다|tear tore torn 찢다|throw threw thrown 던지다|wake woke woken 깨다|wear wore worn 입다|write wrote written 쓰다|bite bit bitten 물다|blow blew blown 불다|lie lay lain 눕다']
+];
+const S3 = 'play plays|go goes|do does|watch watches|wash washes|fix fixes|pass passes|study studies|fly flies|cry cries|buy buys|enjoy enjoys|have has|teach teaches|catch catches|kiss kisses|mix mixes|push pushes|try tries|carry carries|worry worries|say says|read reads|like likes|come comes|eat eats|finish finishes|miss misses|touch touches|relax relaxes|brush brushes|stay stays|copy copies|guess guesses|want wants';
+const S3S = 'She ___ (play) the piano every day.|plays|My dad ___ (wash) his car on Sundays.|washes|He ___ (study) English hard.|studies|The baby ___ (cry) at night.|cries|Tom ___ (have) two sisters.|has|It ___ (rain) a lot in summer.|rains|My mom ___ (go) to work by bus.|goes|The store ___ (close) at 10.|closes|I ___ (like) pizza.|like|They ___ (live) in Seoul.|live|Jisu ___ (do) her homework after dinner.|does|The dog ___ (catch) the ball.|catches|We ___ (watch) movies on Fridays.|watch|He ___ (fix) computers.|fixes';
+const PL = 'book books|cat cats|dog dogs|apple apples|bus buses|box boxes|dish dishes|watch watches|glass glasses|fox foxes|class classes|baby babies|city cities|story stories|lady ladies|boy boys|day days|toy toys|key keys|leaf leaves|knife knives|wife wives|wolf wolves|life lives|half halves|thief thieves|roof roofs|chief chiefs|potato potatoes|tomato tomatoes|hero heroes|piano pianos|photo photos|radio radios|zoo zoos|man men|woman women|child children|foot feet|tooth teeth|goose geese|mouse mice|ox oxen|person people|sheep sheep|fish fish|deer deer';
+const CMP = 'tall taller tallest|long longer longest|fast faster fastest|old older oldest|young younger youngest|small smaller smallest|short shorter shortest|high higher highest|strong stronger strongest|cheap cheaper cheapest|large larger largest|nice nicer nicest|wise wiser wisest|safe safer safest|big bigger biggest|hot hotter hottest|thin thinner thinnest|fat fatter fattest|sad sadder saddest|wet wetter wettest|easy easier easiest|happy happier happiest|busy busier busiest|early earlier earliest|heavy heavier heaviest|pretty prettier prettiest|funny funnier funniest|beautiful more_beautiful most_beautiful|famous more_famous most_famous|interesting more_interesting most_interesting|important more_important most_important|difficult more_difficult most_difficult|expensive more_expensive most_expensive|popular more_popular most_popular|careful more_careful most_careful|useful more_useful most_useful|slowly more_slowly most_slowly|good better best|well better best|bad worse worst|many more most|much more most|little less least|far farther/further farthest/furthest';
+const IRRCMP = ['good', 'well', 'bad', 'many', 'much', 'little', 'far'];
+const BE = `I ___ hungry now.|am|주어 I + 지금(현재) → am
+She ___ my sister.|is|3인칭 단수(he/she/it) + 현재 → is
+They ___ at school now.|are|복수 주어 + 현재 → are
+We ___ good friends.|are|we는 복수 → are
+You ___ very tall.|are|you는 한 명이어도 are
+It ___ cold today.|is|it + 현재 → is
+My parents ___ teachers.|are|parents(복수) → are
+Tom and I ___ classmates.|are|A and B는 복수 → are
+The book ___ on the desk.|is|the book(단수) → is
+There ___ two cats in the box.|are|There + 복수 명사 → are
+There ___ a park near my house.|is|There + 단수 명사 → is
+The children ___ in the playground.|are|children은 child의 복수 → are
+My brother ___ ten years old.|is|my brother(단수) → is
+I ___ sick yesterday.|was|yesterday(과거) + I → was
+They ___ in Busan last week.|were|last week(과거) + 복수 → were
+She ___ late for school this morning.|was|과거 + 3인칭 단수 → was
+We ___ at the park two hours ago.|were|ago(과거) + we → were
+The movie ___ boring last night.|was|last night(과거) + 단수 → was
+You ___ very kind to me yesterday.|were|you의 과거는 언제나 were
+It ___ sunny last Sunday.|was|과거 + it → was
+My friends ___ busy last weekend.|were|과거 + 복수 → were
+He ___ not a doctor.|is|부정문: be동사 뒤에 not
+I ___ not tired now.|am|I + 현재 → am not
+They ___ not at home yesterday.|were|과거 + 복수 → were not
+___ you ready?|Are|의문문: be동사가 맨 앞으로
+___ she your mom?|Is|she + 현재 → Is she ~?
+___ they your friends?|Are|they + 현재 → Are they ~?
+___ it rainy yesterday?|Was|yesterday(과거) + it → Was it ~?
+___ you at the library last night?|Were|과거 + you → Were you ~?
+___ I late?|Am|I + 현재 → Am I ~?
+The water ___ very hot.|is|셀 수 없는 명사(water)는 단수 → is
+My glasses ___ on the table.|are|glasses(안경)는 복수 → are
+Everyone ___ happy now.|is|everyone은 단수 취급 → is
+There ___ many people at the concert yesterday.|were|과거 + 복수(people) → were
+Mina and her sister ___ at home last night.|were|과거 + A and B(복수) → were
+This ___ my bag.|is|this(단수) → is`;
+const WH = `___ is your name?|My name is Jisu.|What|이름·물건 → What(무엇)
+___ is that boy?|He is my brother.|Who|사람 → Who(누구)
+___ is your birthday?|It's May 5th.|When|날짜·때 → When(언제)
+___ do you live?|I live in Seoul.|Where|장소 → Where(어디)
+___ are you sad?|Because I lost my dog.|Why|이유(Because) → Why(왜)
+___ are you?|I'm fine, thanks.|How|상태·안부 → How(어떻게)
+___ bag is yours, the red one or the blue one?|The red one.|Which|정해진 것 중 고르기 → Which(어느 것)
+___ bag is this?|It's Mina's.|Whose|주인 → Whose(누구의)
+___ old are you?|I'm 14 years old.|How|나이 → How old
+___ many books do you have?|I have five.|How|개수 → How many
+___ much is this pen?|It's two dollars.|How|가격·양 → How much
+___ time is it?|It's 3 o'clock.|What|시각 → What time
+___ day is it today?|It's Monday.|What|요일 → What day
+___ do you go to school?|By bus.|How|방법 → How(어떻게)
+___ did you meet yesterday?|I met Tom.|Who|사람 → Who
+___ did you buy?|I bought a cap.|What|물건 → What
+___ is the bathroom?|It's on the second floor.|Where|장소 → Where
+___ does the class start?|At 9.|When|때 → When
+___ often do you exercise?|Twice a week.|How|횟수 → How often
+___ long is the bridge?|It's 300 meters long.|How|길이 → How long
+___ tall is he?|He's 180 centimeters tall.|How|키 → How tall
+___ color do you like?|I like blue.|What|색깔 → What color
+___ is your favorite subject?|It's math.|What|물건·과목 → What
+___ season do you like better, summer or winter?|Summer.|Which|둘 중 고르기 → Which
+___ shoes are these?|They're mine.|Whose|주인 → Whose
+___ are you late?|Because I missed the bus.|Why|이유 → Why
+___ was the weather?|It was sunny.|How|날씨 상태 → How
+___ does your dad do?|He's a doctor.|What|직업 → What does ~ do?
+___ is calling?|It's Jane.|Who|사람 → Who
+___ did you go last weekend?|I went to the beach.|Where|장소 → Where
+___ did you get up?|At 7.|When|때 → When
+___ far is it?|It's 2 kilometers.|How|거리 → How far`;
+const PRON = [['I', 'my', 'me', 'mine'], ['you', 'your', 'you', 'yours'], ['he', 'his', 'him', 'his'], ['she', 'her', 'her', 'hers'], ['it', 'its', 'it', ''], ['we', 'our', 'us', 'ours'], ['they', 'their', 'them', 'theirs']];
+const PFORM = ['주격 (~는)', '소유격 (~의)', '목적격 (~를)', '소유대명사 (~의 것)'];
+const PRS = `This is ___ (I) book.|my|명사 앞 → 소유격 (나의)
+Please help ___ (I).|me|동사 뒤 → 목적격 (나를)
+That bag is ___ (she).|hers|~의 것 → 소유대명사
+I love ___ (they).|them|동사 뒤 → 목적격
+___ (we) teacher is kind.|Our|명사 앞 → 소유격
+He calls ___ (she) every day.|her|동사 뒤 → 목적격
+These shoes are ___ (you).|yours|~의 것 → 소유대명사
+The dog wagged ___ (it) tail.|its|명사 앞 → 소유격 (it's 아님!)
+Is this pen ___ (he)?|his|~의 것 → 소유대명사
+Can you see ___ (we)?|us|동사 뒤 → 목적격
+___ (they) house is big.|Their|명사 앞 → 소유격
+I know ___ (he) name.|his|명사 앞 → 소유격
+Look at ___ (he).|him|전치사 뒤 → 목적격
+This is for ___ (you).|you|전치사 뒤 → 목적격
+___ (she) eyes are blue.|Her|명사 앞 → 소유격
+The red car is ___ (I).|mine|~의 것 → 소유대명사`;
+const AAN = `apple|an|첫소리 '애' (모음) → an
+book|a|첫소리 '브' (자음) → a
+egg|an|첫소리 모음 → an
+orange|an|첫소리 모음 → an
+umbrella|an|첫소리 '엄' (모음) → an
+hour|an|h를 읽지 않아 '아워'(모음) → an
+honest man|an|h를 읽지 않아 '아니스트' → an
+university|a|u지만 '유'(자음 소리) → a
+uniform|a|'유니폼' → 자음 소리 → a
+European country|a|'유러피언' → 자음 소리 → a
+MP3 player|an|'엠피쓰리' → 모음 소리 → an
+one-way ticket|a|'원'은 w 소리(자음) → a
+old man|an|첫소리 '오' (모음) → an
+new car|a|첫소리 자음 → a
+elephant|an|첫소리 모음 → an
+ice cream|an|첫소리 '아이' (모음) → an
+dog|a|첫소리 자음 → a
+useful tool|a|'유스풀' → 자음 소리 → a
+ugly duck|an|첫소리 '어' (모음) → an
+interesting book|an|첫소리 모음 → an
+big apple|a|apple이 아니라 big의 첫소리를 봐요 → a
+easy test|an|첫소리 모음 → an
+X-ray|an|'엑스레이' → 모음 소리 → an
+hamburger|a|h를 읽어요 → 자음 → a
+idea|an|첫소리 '아이' (모음) → an
+year|a|'이어'지만 y는 자음 소리 → a
+onion|an|첫소리 '어' (모음) → an
+owl|an|첫소리 '아' (모음) → an
+unique gift|a|'유니크' → 자음 소리 → a
+English teacher|an|첫소리 '잉' (모음) → an`;
+
+/* ===================== 문제 만들기 ===================== */
+const sp = s => s.replace(/_/g, ' ');
+const alts = s => sp(s).split('/');
+function edWhy(b, f) {
+  if (/ied$/.test(f)) return '자음 + y로 끝나면 → y를 i로 바꾸고 +ed';
+  if (/[aeiou]y$/.test(b)) return '모음 + y로 끝나면 → 그대로 +ed';
+  if (/e$/.test(b) && f === b + 'd') return 'e로 끝나면 → +d만';
+  if (f === b + b.slice(-1) + 'ed') return '단모음 + 단자음으로 끝나면 → 끝 자음 한 번 더 +ed';
+  if (b === 'travel') return '대부분 +ed (영국식은 travelled)';
+  return '대부분의 동사 → +ed';
+}
+function sWhy(b, f) {
+  if (b === 'have') return '불규칙: have → has';
+  if (/ies$/.test(f)) return '자음 + y로 끝나면 → y를 i로 바꾸고 +es';
+  if (/[aeiou]y$/.test(b)) return '모음 + y로 끝나면 → 그대로 +s';
+  if (f === b + 'es') return '-s, -x, -sh, -ch, -o로 끝나면 → +es';
+  return '대부분의 동사 → +s';
+}
+function plWhy(b, f) {
+  if (b === f) return '단수와 복수가 같은 모양 (그대로)';
+  if (['roof', 'chief'].includes(b)) return '예외: f로 끝나도 그냥 +s';
+  if (/ves$/.test(f) && /(f|fe)$/.test(b)) return '-f, -fe로 끝나면 → f(e)를 v로 바꾸고 +es';
+  if (['piano', 'photo', 'radio', 'zoo'].includes(b)) return '예외: o로 끝나도 그냥 +s';
+  if (/oes$/.test(f)) return '자음 + o로 끝나면 → +es';
+  if (/ies$/.test(f)) return '자음 + y로 끝나면 → y를 i로 바꾸고 +es';
+  if (/[aeiou]y$/.test(b)) return '모음 + y로 끝나면 → 그대로 +s';
+  if (f === b + 'es') return '-s, -x, -sh, -ch로 끝나면 → +es';
+  if (f === b + 's') return '대부분의 명사 → +s';
+  return '불규칙: 통째로 외워요';
+}
+function cmpWhy(b, c) {
+  if (IRRCMP.includes(b)) return '불규칙: 통째로 외워요';
+  if (/^more /.test(c)) return /ly$/.test(b) ? '-ly 부사 → more / most' : '긴 단어(2~3음절 이상) → more / most';
+  if (/ier$/.test(c)) return '자음 + y로 끝나면 → y를 i로 바꾸고 +er / +est';
+  if (c === b + b.slice(-1) + 'er') return '단모음 + 단자음 → 끝 자음 한 번 더 +er / +est';
+  if (/e$/.test(b)) return 'e로 끝나면 → +r / +st';
+  return '짧은 단어 → +er / +est';
+}
+const fill = (s, a) => s.replace('___', a).replace(/\s*\([^)]*\)/, '');
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+const UNITS = [];
+function U(o) { UNITS.push(o); return o; }
+U({id: 'reg', c: 'c1', k: 'Verb ①', t: '동사 규칙 변화', ex: 'play – played – played', type: 'type',
+  rules: [
+    {h: '대부분의 동사 → +ed', ex: ['play → play<mark>ed</mark>', 'walk → walk<mark>ed</mark>', 'help → help<mark>ed</mark>']},
+    {h: 'e로 끝나면 → +d만', ex: ['like → like<mark>d</mark>', 'live → live<mark>d</mark>', 'dance → dance<mark>d</mark>']},
+    {h: '자음 + y → y를 i로 바꾸고 +ed', ex: ['study → stud<mark>ied</mark>', 'cry → cr<mark>ied</mark>', 'try → tr<mark>ied</mark>'], d: '모음 + y는 그대로 +ed: play<mark>ed</mark>, enjoy<mark>ed</mark>'},
+    {h: '단모음 + 단자음 → 끝 자음 한 번 더 +ed', ex: ['stop → stop<mark>ped</mark>', 'plan → plan<mark>ned</mark>', 'prefer → prefer<mark>red</mark>'], d: '모음 하나 + 자음 하나로 끝나고, 끝을 세게 읽는 단어예요.'},
+    {h: '규칙 동사는 과거형 = 과거분사', ex: ['walk – walked – walked']}],
+  items: () => REG.split('|').map(x => { const [b, f] = x.split(' '); return {q: b, ask: '과거형 = 과거분사를 쓰세요', ins: [['과거형', alts(f)]], sayQ: b, sayA: b + ', ' + alts(f)[0], why: edWhy(b, alts(f)[0]), list: [b, alts(f)[0]]}; })});
+U({id: 'irr', c: 'c2', k: 'Verb ②', t: '동사 불규칙 변화', ex: 'go – went – gone', type: 'type',
+  rules: [
+    {h: 'A-A-A형: 세 개가 모두 같아요', ex: ['cut – cut – cut', 'put – put – put', 'read – read – read'], d: 'read의 과거·과거분사는 철자는 같지만 [레드]로 읽어요.'},
+    {h: 'A-B-A형: 현재와 과거분사가 같아요', ex: ['come – came – come', 'run – ran – run', 'become – became – become']},
+    {h: 'A-B-B형: 과거와 과거분사가 같아요', ex: ['buy – bought – bought', 'make – made – made', 'teach – taught – taught']},
+    {h: 'A-B-C형: 세 개가 모두 달라요', ex: ['go – went – gone', 'eat – ate – eaten', 'see – saw – seen']}],
+  items: () => IRR.flatMap(([ty, s]) => s.split('|').map(x => { const p = x.split(' '); const [b, pa, pp] = p, m = p.slice(3).join(' ');
+    return {q: b, mean: m, ask: '과거형과 과거분사를 쓰세요', ins: [['과거형', alts(pa).concat(pa.includes('/') ? [pa] : [])], ['과거분사', alts(pp).concat(pp.includes('/') ? [pp] : [])]], sayQ: b, sayA: [b, alts(pa)[0], alts(pp)[0]].join(', '), why: ty.split('').join('-') + '형 · ' + m, list: [b, alts(pa)[0], alts(pp)[0]]}; }))});
+U({id: 's3', c: 'c3', k: 'He / She / It', t: '3인칭 단수 -s / -es', ex: 'go → goes, study → studies', type: 'type',
+  rules: [
+    {h: '주어가 3인칭 단수 + 현재일 때 동사에 -s', ex: ['He play<mark>s</mark>', 'She like<mark>s</mark>', 'My dog run<mark>s</mark>'], d: 'I, you, we, they와 복수 주어에는 붙이지 않아요: I play, They play'},
+    {h: '-s, -x, -sh, -ch, -o로 끝나면 → +es', ex: ['go → go<mark>es</mark>', 'watch → watch<mark>es</mark>', 'fix → fix<mark>es</mark>']},
+    {h: '자음 + y → y를 i로 바꾸고 +es', ex: ['study → stud<mark>ies</mark>', 'fly → fl<mark>ies</mark>'], d: '모음 + y는 그대로 +s: play<mark>s</mark>, buy<mark>s</mark>'},
+    {h: '불규칙: have → has', ex: ['He <mark>has</mark> a dog.']}],
+  items: () => S3.split('|').map(x => { const [b, f] = x.split(' '); return {q: b, ask: '3인칭 단수 현재형을 쓰세요', ins: [['he / she', [f]]], sayQ: b, sayA: b + ', ' + f, why: sWhy(b, f), list: [b, f]}; })
+    .concat(pairs(S3S).map(([s, a]) => ({sent: s, ask: '괄호 안 동사를 알맞게 바꿔 쓰세요', ins: [['정답', [a]]], sayA: fill(s, a), why: /^(I|They|We|You) /.test(s) ? '주어가 I / we / you / they면 동사원형 그대로' : sWhy(s.match(/\((\w+)\)/)[1], a)})))});
+U({id: 'pl', c: 'c4', k: 'Noun', t: '명사의 복수형', ex: 'box → boxes, child → children', type: 'type',
+  rules: [
+    {h: '대부분 → +s', ex: ['book → book<mark>s</mark>', 'dog → dog<mark>s</mark>']},
+    {h: '-s, -x, -sh, -ch로 끝나면 → +es', ex: ['bus → bus<mark>es</mark>', 'box → box<mark>es</mark>', 'dish → dish<mark>es</mark>']},
+    {h: '자음 + y → y를 i로 바꾸고 +es', ex: ['baby → bab<mark>ies</mark>', 'city → cit<mark>ies</mark>'], d: '모음 + y는 그대로 +s: boy<mark>s</mark>, key<mark>s</mark>'},
+    {h: '-f, -fe → v로 바꾸고 +es', ex: ['leaf → lea<mark>ves</mark>', 'knife → kni<mark>ves</mark>'], d: '예외: roof<mark>s</mark>, chief<mark>s</mark>'},
+    {h: '자음 + o → +es', ex: ['potato → potato<mark>es</mark>', 'hero → hero<mark>es</mark>'], d: '예외: piano<mark>s</mark>, photo<mark>s</mark>, radio<mark>s</mark>, zoo<mark>s</mark>'},
+    {h: '불규칙: 통째로 외우기', ex: ['man → <mark>men</mark>', 'child → <mark>children</mark>', 'foot → <mark>feet</mark>', 'mouse → <mark>mice</mark>', 'sheep → <mark>sheep</mark>']}],
+  items: () => PL.split('|').map(x => { const [b, f] = x.split(' '); return {q: b, ask: '복수형을 쓰세요', ins: [['복수형', [f]]], sayQ: b, sayA: b + ', ' + f, why: plWhy(b, f), list: [b, f]}; })});
+U({id: 'cmp', c: 'c5', k: 'Adjective', t: '비교급 · 최상급', ex: 'big – bigger – biggest', type: 'type',
+  rules: [
+    {h: '짧은 단어 → +er / +est', ex: ['tall – tall<mark>er</mark> – tall<mark>est</mark>', 'fast – fast<mark>er</mark> – fast<mark>est</mark>']},
+    {h: 'e로 끝나면 → +r / +st', ex: ['large – large<mark>r</mark> – large<mark>st</mark>', 'nice – nice<mark>r</mark> – nice<mark>st</mark>']},
+    {h: '자음 + y → y를 i로 바꾸고 +er / +est', ex: ['easy – eas<mark>ier</mark> – eas<mark>iest</mark>', 'happy – happ<mark>ier</mark> – happ<mark>iest</mark>']},
+    {h: '단모음 + 단자음 → 자음 한 번 더', ex: ['big – big<mark>ger</mark> – big<mark>gest</mark>', 'hot – hot<mark>ter</mark> – hot<mark>test</mark>']},
+    {h: '긴 단어 · -ly 부사 → more / most', ex: ['beautiful – <mark>more</mark> beautiful – <mark>most</mark> beautiful', 'slowly – <mark>more</mark> slowly – <mark>most</mark> slowly']},
+    {h: '불규칙: 통째로 외우기', ex: ['good / well – <mark>better</mark> – <mark>best</mark>', 'bad – <mark>worse</mark> – <mark>worst</mark>', 'many / much – <mark>more</mark> – <mark>most</mark>', 'little – <mark>less</mark> – <mark>least</mark>']}],
+  items: () => CMP.split('|').map(x => { const [b, c, s] = x.split(' '); return {q: b, ask: '비교급과 최상급을 쓰세요', ins: [['비교급', alts(c)], ['최상급', alts(s)]], sayQ: b, sayA: [b, alts(c)[0], alts(s)[0]].join(', '), why: cmpWhy(b, sp(c)), list: [b, alts(c)[0], alts(s)[0]]}; })});
+U({id: 'be', c: 'c6', k: 'be Verb', t: 'be동사 넣기', ex: 'am / is / are / was / were', type: 'pick',
+  rules: [
+    {h: '현재: 주어에 따라 am / is / are', ex: ['I <mark>am</mark>', 'He / She / It <mark>is</mark>', 'You / We / They <mark>are</mark>']},
+    {h: '과거: was / were', ex: ['I / He / She / It <mark>was</mark>', 'You / We / They <mark>were</mark>'], d: 'yesterday, last ~, ~ ago가 보이면 과거예요.'},
+    {h: '부정문: be동사 + not', ex: ['He <mark>is not</mark> a doctor.', 'They <mark>were not</mark> home.']},
+    {h: '의문문: be동사를 맨 앞으로', ex: ['<mark>Are</mark> you ready?', '<mark>Was</mark> it rainy?']},
+    {h: '헷갈리는 주어', ex: ['Tom and I → <mark>are</mark>', 'everyone → <mark>is</mark>', 'glasses → <mark>are</mark>', 'water → <mark>is</mark>']}],
+  items: () => BE.split('\n').map(l => { const [s, a, w] = l.split('|'); const start = s.startsWith('___'); return {sent: s, ask: '빈칸에 알맞은 be동사를 고르세요', pick: ['am', 'is', 'are', 'was', 'were'].map(x => start ? cap(x) : x), ans: a, sayA: fill(s, a), why: w}; })});
+U({id: 'wh', c: 'c7', k: 'Wh- Question', t: '알맞은 의문사', ex: 'What / Who / When / Where …', type: 'pick',
+  rules: [
+    {h: '무엇 What · 누구 Who · 누구의 Whose', ex: ['<mark>What</mark> is this?', '<mark>Who</mark> is he?', '<mark>Whose</mark> bag is this?']},
+    {h: '언제 When · 어디 Where · 왜 Why', ex: ['<mark>When</mark> is your birthday?', '<mark>Where</mark> do you live?', '<mark>Why</mark> are you sad?'], d: '대답이 Because로 시작하면 Why예요.'},
+    {h: '어떻게 How · 어느 것 Which', ex: ['<mark>How</mark> are you?', '<mark>Which</mark> do you like, A or B?']},
+    {h: 'How + 형용사', ex: ['How <mark>old</mark> (나이)', 'How <mark>many</mark> (개수)', 'How <mark>much</mark> (가격·양)', 'How <mark>often</mark> (횟수)', 'How <mark>long</mark> / <mark>tall</mark> / <mark>far</mark>']},
+    {h: 'What + 명사', ex: ['What <mark>time</mark> (시각)', 'What <mark>day</mark> (요일)', 'What <mark>color</mark> (색깔)']}],
+  items: () => WH.split('\n').map(l => { const [s, r, a, w] = l.split('|'); return {sent: s, reply: r, ask: '대답을 보고 알맞은 의문사를 고르세요', pick: ['What', 'Who', 'Whose', 'When', 'Where', 'Why', 'How', 'Which'], ans: a, sayA: fill(s, a) + ' ' + r, why: w}; })});
+U({id: 'pron', c: 'c8', k: 'Pronoun', t: '인칭대명사 격변화', ex: 'I – my – me – mine', type: 'type',
+  rules: [
+    {h: '인칭대명사 표', table: true},
+    {h: '자리로 고르기', ex: ['문장 맨 앞(주어) → <mark>I</mark>, <mark>he</mark>', '명사 앞 → <mark>my</mark> book', '동사·전치사 뒤 → help <mark>me</mark>', '~의 것 → It\'s <mark>mine</mark>.'], d: 'its(그것의)와 it\'s(it is)를 헷갈리지 마세요.'}],
+  items: () => PRON.flatMap(r => [1, 2, 3].filter(i => r[i] && !(r[0] === 'you' && i === 2)).map(i => ({q: r[0], ask: PFORM[i].split(' ')[0] + '을(를) 쓰세요', mean: PFORM[i], ins: [[PFORM[i].split(' ')[0], [r[i]]]], sayQ: r[0], sayA: r[0] + ', ' + r[i], why: r.filter(Boolean).join(' – '), list: [r[0], r[i]]})))
+    .concat(pairs3(PRS).map(([s, a, w]) => ({sent: s, ask: '괄호 안 대명사를 알맞게 바꿔 쓰세요', ins: [['정답', [a]]], sayA: fill(s, a), why: w})))});
+U({id: 'aan', c: 'c9', k: 'Article', t: 'a / an 고르기', ex: 'an apple, a university', type: 'pick',
+  rules: [
+    {h: '첫 "소리"가 자음이면 a, 모음이면 an', ex: ['<mark>a</mark> book', '<mark>an</mark> apple', '<mark>an</mark> egg']},
+    {h: '철자가 아니라 소리로 판단해요', ex: ['<mark>an</mark> hour (h를 안 읽음)', '<mark>a</mark> university (유~)', '<mark>an</mark> MP3 (엠~)', '<mark>a</mark> one-way (원~)']},
+    {h: '형용사가 있으면 형용사의 첫소리', ex: ['<mark>a</mark> big apple', '<mark>an</mark> old man']}],
+  items: () => AAN.split('\n').map(l => { const [n, a, w] = l.split('|'); return {sent: '___ ' + n, ask: 'a와 an 중 알맞은 것을 고르세요', pick: ['a', 'an'], ans: a, sayA: a + ' ' + n, why: w}; })});
+function pairs(s) { const p = s.split('|'), o = []; for (let i = 0; i < p.length; i += 2) o.push([p[i], p[i + 1]]); return o; }
+function pairs3(s) { return s.split('\n').map(l => l.split('|')); }
+UNITS.forEach(u => { u.list = u.items(); });
+
+/* ===================== 저장 · 도구 ===================== */
+const KEY = 'ydsn-grammar-v1';
+let P = {rec: {}};
+try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j) P = Object.assign(P, j); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
+const $app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const toTop = () => window.scrollTo(0, 0);
+const say = t => { try { if (t) NV.say(t); } catch (e) {} };
+const norm = s => String(s).toLowerCase().replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim();
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function toast(t) { const el = document.getElementById('toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 2000); }
+const uvar = u => `--uc:var(--${u.c})`;
+function pill() { document.getElementById('pill').textContent = '완성 ' + UNITS.filter(u => (P.rec[u.id] || {}).done).length + '/' + UNITS.length; }
+// 원어민 녹음 목록을 만들 때 쓰는 함수 (앱 안에서 읽는 영어 전부)
+const exSay = e => e.replace(/<[^>]+>/g, '').replace(/\s*\(.*?\)/g, '').replace(/[→–\/]/g, ',').replace(/\s*,\s*/g, ', ').replace(/^, |, $/g, '').trim();
+window.allSpeech = () => { const s = new Set(); UNITS.forEach(u => { u.list.forEach(it => { [it.sayQ, it.sayA].forEach(x => x && s.add(x)); (it.list || []).forEach(x => s.add(x)); }); u.rules.forEach(r => (r.ex || []).forEach(e => s.add(exSay(e)))); }); return [...s]; };
+
+/* ===================== 홈 ===================== */
+function home() {
+  pill();
+  $app.innerHTML = `
+  <section class="card mix">
+    <div style="min-width:0;flex:1 1 260px"><h1>외워야 하는 기초 문법</h1>
+    <p class="muted">규칙 카드로 먼저 보고, 문제를 풀어요. 틀린 문제는 100점이 될 때까지 다시 나와요.</p></div>
+    <button class="btn" type="button" onclick="mixStart()" style="flex:0 0 auto">전체 섞어서 20문제</button>
+  </section>
+  <div class="units">${UNITS.map((u, i) => { const r = P.rec[u.id];
+    return `<button type="button" class="unit" style="${uvar(u)}" onclick="unit(${i})"><span class="k">${u.k}</span><b>${u.t}</b><span class="ex">${esc(u.ex)}</span>
+      <span class="st">${u.list.length}문제 · ${r ? (r.done ? `<b>완성 ${r.done}번</b> · ` : '') + '최고 ' + r.best + '점' : '아직 안 풀었어요'}</span></button>`; }).join('')}</div>`;
+  toTop();
+}
+
+/* ===================== 단원: 규칙 카드 ===================== */
+function unit(i) {
+  const u = UNITS[i];
+  $app.innerHTML = `
+  <button class="back" type="button" onclick="home()">← 처음으로</button>
+  <section class="card tab" style="${uvar(u)}">
+    <p class="en" style="color:var(--uc);font-weight:700;font-size:13px">${u.k}</p>
+    <h1>${u.t}</h1>
+    <p class="muted" style="margin-bottom:12px">규칙을 먼저 읽고 예시를 눌러 발음을 들어 보세요.</p>
+    <div class="rules">${u.rules.map((r, k) => `<div class="rule"><h3><span class="n">${k + 1}</span>${r.h}</h3>
+      ${r.table ? pronTable() : ''}
+      ${r.ex ? `<div class="exs">${r.ex.map(e => `<button type="button" class="ex" data-say="${esc(exSay(e))}">${e}</button>`).join('')}</div>` : ''}
+      ${r.d ? `<p class="muted">${r.d}</p>` : ''}</div>`).join('')}</div>
+    <div class="row" style="margin-top:16px"><button class="btn" type="button" onclick="startUnit(${i},20)">20문제 훈련</button><button class="btn sub" type="button" onclick="startUnit(${i},0)">전체 ${u.list.length}문제</button></div>
+  </section>`;
+  $app.querySelectorAll('[data-say]').forEach(b => b.onclick = () => say(b.dataset.say));
+  toTop();
+}
+function pronTable() {
+  return `<div class="tbl-wrap"><table><tr><th>주격<br>~는</th><th>소유격<br>~의</th><th>목적격<br>~를</th><th>소유대명사<br>~의 것</th></tr>${PRON.map(r => `<tr>${r.map(x => `<td>${x || '–'}</td>`).join('')}</tr>`).join('')}</table></div>`;
+}
+
+/* ===================== 훈련 ===================== */
+let R = null;
+function startUnit(i, n) {
+  const u = UNITS[i];
+  const list = shuf(u.list.map((it, k) => ({u: i, k})));
+  run(n ? list.slice(0, n) : list, u, 'unit');
+}
+function mixStart() {
+  const all = UNITS.flatMap((u, i) => u.list.map((it, k) => ({u: i, k})));
+  run(shuf(all).slice(0, 20), null, 'mix');
+}
+function run(list, u, kind) { R = {list, u, kind, pos: 0, round: 1, wrong: [], first: null, total: list.length}; qShow(); }
+function cur() { const x = R.list[R.pos]; return {it: UNITS[x.u].list[x.k], un: UNITS[x.u]}; }
+function qShow() {
+  const {it, un} = cur(), n = R.list.length;
+  R.answered = false;
+  let prompt = '';
+  if (it.sent) {
+    prompt = `<span class="sent">${esc(it.sent).replace('___', '<span class="blank">?</span>')}</span>${it.reply ? `<span class="reply">— ${esc(it.reply)}</span>` : ''}`;
+  } else {
+    prompt = `<span class="big">${esc(it.q)}</span><button type="button" class="spk" aria-label="발음 듣기" onclick="say(${esc(JSON.stringify(it.sayQ))})">${SPK}</button>${it.mean ? `<span class="mean">${esc(it.mean)}</span>` : ''}`;
+  }
+  let ans = '';
+  if (it.pick) ans = `<div class="choices">${it.pick.map(c => `<button type="button" class="ch" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>`;
+  else ans = `<form id="af" class="inputs" autocomplete="off">${it.ins.map((x, k) => `<div class="inp"><label for="in${k}">${x[0]}</label><input id="in${k}" autocapitalize="off" autocorrect="off" spellcheck="false"></div>`).join('')}<button class="btn" type="submit">확인</button></form>`;
+  $app.innerHTML = `<button class="back" type="button" onclick="${R.kind === 'unit' ? 'unit(' + UNITS.indexOf(R.u) + ')' : 'home()'}">✕ 그만하기</button>
+  <section class="card tab" style="${uvar(un)}">
+    <div class="qtop"><span class="round${R.round > 1 ? ' re' : ''}">${R.round === 1 ? '1차' : '다시 ' + (R.round - 1) + '회'}</span><span class="bar"><i style="width:${R.pos / n * 100}%"></i></span><span class="qno">${R.pos + 1} / ${n}</span></div>
+    <p class="ask" style="margin-top:12px">${R.kind === 'mix' ? `<b style="color:var(--uc)">${un.t}</b> · ` : ''}${it.ask}</p>
+    <div class="prompt">${prompt}</div>
+    ${ans}
+    <div id="fb" style="margin-top:12px"></div>
+  </section>`;
+  if (it.sayQ) say(it.sayQ);
+  if (it.pick) $app.querySelectorAll('.ch').forEach(b => b.onclick = () => check(b.dataset.c));
+  else { const f = document.getElementById('af'); document.getElementById('in0').focus(); f.onsubmit = e => { e.preventDefault(); const v = it.ins.map((x, k) => document.getElementById('in' + k).value); if (v.some(x => !x.trim())) { toast('빈칸을 모두 채워 주세요'); return; } check(v); }; }
+}
+function check(v) {
+  if (R.answered) return;
+  const {it} = cur();
+  let ok;
+  if (it.pick) {
+    ok = v === it.ans;
+    $app.querySelectorAll('.ch').forEach(b => { b.disabled = true; if (b.dataset.c === it.ans) b.classList.add('ok'); else if (b.dataset.c === v) b.classList.add('no'); });
+  } else {
+    const res = it.ins.map((x, k) => x[1].some(a => norm(a) === norm(v[k])));
+    ok = res.every(Boolean);
+    res.forEach((r, k) => { const el = document.getElementById('in' + k); el.disabled = true; el.classList.add(r ? 'ok' : 'no'); });
+    document.querySelector('#af .btn').disabled = true;
+  }
+  R.answered = true;
+  if (!ok) R.wrong.push(R.list[R.pos]);
+  const answer = it.pick ? fill(it.sent, it.ans) : it.ins.map(x => x[1][0]).join(' – ');
+  document.getElementById('fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><span class="h">${ok ? '정답이에요!' : '틀렸어요. 정답을 확인해요'}</span>
+    <span class="a">${it.q && !it.pick ? esc(it.q) + ' – ' : ''}${esc(answer)}</span><span class="why">💡 ${esc(it.why)}</span>
+    <div class="row" style="margin-top:4px"><button class="btn sub" type="button" onclick="say(${esc(JSON.stringify(it.sayA))})">🔊 다시 듣기</button><button class="btn" type="button" id="nx">${R.pos + 1 < R.list.length ? '다음' : '채점 결과'}</button></div></div>`;
+  document.getElementById('nx').onclick = next;
+  document.getElementById('nx').focus();
+  say(it.sayA);
+}
+function next() { R.pos++; if (R.pos < R.list.length) qShow(); else roundEnd(); }
+document.addEventListener('keydown', e => { if (R && R.answered && e.key === 'Enter' && document.activeElement.id !== 'nx') { e.preventDefault(); next(); } });
+function roundEnd() {
+  const n = R.list.length, wrong = R.wrong, right = n - wrong.length, sc = Math.round(right / n * 100);
+  if (R.round === 1) R.first = sc;
+  const u = R.u || {c: 'c1'};
+  if (!wrong.length) {
+    if (R.kind === 'unit') { const r = P.rec[R.u.id] || {best: 0, done: 0}; r.best = Math.max(r.best, R.first); r.done++; P.rec[R.u.id] = r; save(); }
+    $app.innerHTML = `<section class="card tab" style="${uvar(u)}">
+      <div class="score"><div class="ring" style="--p:100"><span>100</span></div><div><h1>100점 완성!</h1><p>${R.round === 1 ? '한 번에 모두 맞혔어요.' : `처음 ${R.first}점 → ${R.round - 1}번 다시 풀어서 100점이 됐어요.`}</p></div></div>
+      <div class="row" style="margin-top:16px">${R.kind === 'unit' ? `<button class="btn" type="button" onclick="startUnit(${UNITS.indexOf(R.u)},20)">한 번 더</button>` : `<button class="btn" type="button" onclick="mixStart()">한 번 더</button>`}<button class="btn sub" type="button" onclick="home()">처음으로</button></div>
+    </section>`;
+    pill(); toTop(); return;
+  }
+  if (R.round === 1 && R.kind === 'unit') { const r = P.rec[R.u.id] || {best: 0, done: 0}; r.best = Math.max(r.best, sc); P.rec[R.u.id] = r; save(); }
+  $app.innerHTML = `<section class="card tab" style="${uvar(u)}">
+    <div class="score"><div class="ring" style="--p:${sc}"><span>${sc}</span></div><div><h2>${n}문제 중 ${right}개 맞았어요</h2><p class="muted">틀린 ${wrong.length}문제를 다시 풀어서 100점을 만들어요.</p></div></div>
+    <h3 style="margin:16px 0 6px">틀린 문제</h3>
+    <div class="wl">${wrong.map(x => { const it = UNITS[x.u].list[x.k]; return `<div><span class="en">${esc(it.sent ? it.sent : it.q)}</span><span class="en">${esc(it.pick ? it.ans : it.ins.map(y => y[1][0]).join(' – '))}</span></div>`; }).join('')}</div>
+    <div class="row" style="margin-top:16px"><button class="btn" type="button" onclick="again()">틀린 ${wrong.length}문제 다시 풀기</button></div>
+  </section>`;
+  toTop();
+}
+function again() { R.list = shuf(R.wrong); R.wrong = []; R.pos = 0; R.round++; qShow(); }
+
+document.getElementById('brand').onclick = home;
+home();
+</script>
+
+</body></html>
